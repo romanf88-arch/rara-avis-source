@@ -55,3 +55,7 @@ To look at a build on your computer, serve `dist/` and open http://localhost:883
 - Parts written by AI are labeled "Written by AI". A part is labeled with a source only when the app got it from that source.
 - The app keeps its words in the browser database `rara-avis-v1` and its caches under `rara-avis-…`, and never clears anything else. This matters on GitHub Pages, where all your projects share one browser storage area.
 - The pictures in `place/` were drawn for this app with ChatGPT's image tool. Dictionary text and pictures come from their sources with the credits the app shows.
+
+## License
+
+The code, the place game's pictures in `place/`, and the guides are under the MIT License (see [LICENSE](LICENSE)). Some files hold content from other sources under their own licenses. The sample words (`src/data/demo-seed.json`) and the test files (`tests/fixtures/`) quote text from Wiktionary (CC BY-SA 4.0). They also hold data from Wikimedia Commons and the Free Dictionary API, and each picture's entry names its own license and author. The libraries bundled into a build are listed with their licenses in `LICENSES.txt`, which the build writes.
