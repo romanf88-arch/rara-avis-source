@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rara Avis</title>
+<meta name="description" content="A dictionary that teaches you the words you save.">
+<meta name="theme-color" content="#1B3C9E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rara Avis">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=__V__">
+</head>
+<body data-mode="list">
+<a class="skip ui-dim ui-focus" href="#main">Skip to the main part</a>
+<div id="app">
+  <nav id="nav" class="nav" aria-label="Main"></nav>
+  <main id="main" class="panes" tabindex="-1">
+    <section id="list" class="pane" aria-label="Your words"></section>
+    <section id="view" class="pane" tabindex="-1" aria-label="Entry"></section>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">Rara Avis needs JavaScript to run.</p></noscript>
+<script src="interaction-kit.js?v=__V__"></script>
+<script type="module" src="app.js?v=__V__"></script>
+</body>
+</html>

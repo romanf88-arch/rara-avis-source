@@ -1,0 +1,656 @@
+{
+  "abacus": {
+    "v": "f0f9ebb4",
+    "w": 78,
+    "h": 71,
+    "standin": false
+  },
+  "anchor": {
+    "v": "e606ae2e",
+    "w": 418,
+    "h": 631,
+    "standin": false
+  },
+  "apartment": {
+    "v": "dcde3549",
+    "w": 2000,
+    "h": 508,
+    "standin": false
+  },
+  "apartment-large": {
+    "v": "7ce5e6eb",
+    "w": 1461,
+    "h": 987,
+    "standin": false
+  },
+  "apothecary": {
+    "v": "ba29f51f",
+    "w": 900,
+    "h": 1285,
+    "standin": false
+  },
+  "armchair": {
+    "v": "37f7346a",
+    "w": 340,
+    "h": 328,
+    "standin": false
+  },
+  "armillary": {
+    "v": "f869ee38",
+    "w": 296,
+    "h": 559,
+    "standin": false
+  },
+  "astrolabe": {
+    "v": "81aa0f65",
+    "w": 56,
+    "h": 77,
+    "standin": false
+  },
+  "bakery": {
+    "v": "84f3b38b",
+    "w": 900,
+    "h": 1337,
+    "standin": false
+  },
+  "barometer": {
+    "v": "13862832",
+    "w": 100,
+    "h": 209,
+    "standin": false
+  },
+  "bed": {
+    "v": "fb6fd567",
+    "w": 438,
+    "h": 210,
+    "standin": false
+  },
+  "bench": {
+    "v": "0643c085",
+    "w": 600,
+    "h": 280,
+    "standin": false
+  },
+  "birdbath": {
+    "v": "4467ae69",
+    "w": 262,
+    "h": 349,
+    "standin": false
+  },
+  "book-row": {
+    "v": "d47faddd",
+    "w": 90,
+    "h": 70,
+    "standin": false
+  },
+  "book-stack": {
+    "v": "e5854bd8",
+    "w": 90,
+    "h": 52,
+    "standin": false
+  },
+  "bookcase": {
+    "v": "e99e598a",
+    "w": 330,
+    "h": 602,
+    "standin": false
+  },
+  "bookshelf": {
+    "v": "fd534a09",
+    "w": 330,
+    "h": 612,
+    "standin": false
+  },
+  "bookshop": {
+    "v": "8e52848e",
+    "w": 900,
+    "h": 1170,
+    "standin": false
+  },
+  "boots": {
+    "v": "7e22b9ba",
+    "w": 108,
+    "h": 141,
+    "standin": false
+  },
+  "bread": {
+    "v": "6242c783",
+    "w": 90,
+    "h": 35,
+    "standin": false
+  },
+  "bronze-deer": {
+    "v": "fc9f0311",
+    "w": 392,
+    "h": 560,
+    "standin": false
+  },
+  "bust": {
+    "v": "9863943e",
+    "w": 72,
+    "h": 106,
+    "standin": false
+  },
+  "butterflies": {
+    "v": "b46dc8f2",
+    "w": 182,
+    "h": 140,
+    "standin": false
+  },
+  "cabinet": {
+    "v": "0a1ada28",
+    "w": 250,
+    "h": 429,
+    "standin": false
+  },
+  "cafe": {
+    "v": "7018a6a5",
+    "w": 900,
+    "h": 1268,
+    "standin": false
+  },
+  "candlesticks": {
+    "v": "81fac363",
+    "w": 90,
+    "h": 78,
+    "standin": false
+  },
+  "case-clock": {
+    "v": "edc94506",
+    "w": 210,
+    "h": 701,
+    "standin": false
+  },
+  "cat": {
+    "v": "253cf593",
+    "w": 170,
+    "h": 105,
+    "standin": false
+  },
+  "cello": {
+    "v": "76f2eae6",
+    "w": 158,
+    "h": 440,
+    "standin": false
+  },
+  "chair": {
+    "v": "20ff1792",
+    "w": 194,
+    "h": 431,
+    "standin": false
+  },
+  "cherry-tree": {
+    "v": "6023b7d5",
+    "w": 600,
+    "h": 978,
+    "standin": false
+  },
+  "chess-set": {
+    "v": "09bfdef9",
+    "w": 66,
+    "h": 49,
+    "standin": false
+  },
+  "chest": {
+    "v": "acfe4628",
+    "w": 340,
+    "h": 282,
+    "standin": false
+  },
+  "clockmaker": {
+    "v": "87b29518",
+    "w": 785,
+    "h": 1901,
+    "standin": false
+  },
+  "coins": {
+    "v": "c801bf00",
+    "w": 90,
+    "h": 40,
+    "standin": false
+  },
+  "crown": {
+    "v": "9393953b",
+    "w": 90,
+    "h": 56,
+    "standin": false
+  },
+  "crystals": {
+    "v": "308b0b8c",
+    "w": 50,
+    "h": 52,
+    "standin": false
+  },
+  "cypress": {
+    "v": "7b297aa8",
+    "w": 331,
+    "h": 1490,
+    "standin": false
+  },
+  "desk": {
+    "v": "2e5c0234",
+    "w": 362,
+    "h": 263,
+    "standin": false
+  },
+  "dining-table": {
+    "v": "1f190785",
+    "w": 600,
+    "h": 255,
+    "standin": false
+  },
+  "double-lamp": {
+    "v": "c0ff44a3",
+    "w": 600,
+    "h": 1274,
+    "standin": false
+  },
+  "dresser": {
+    "v": "d7e22d9d",
+    "w": 340,
+    "h": 140,
+    "standin": false
+  },
+  "easel": {
+    "v": "2a1e3c69",
+    "w": 250,
+    "h": 415,
+    "standin": false
+  },
+  "fern": {
+    "v": "f9f7ae14",
+    "w": 214,
+    "h": 195,
+    "standin": false
+  },
+  "fig-tree": {
+    "v": "b7b191e3",
+    "w": 192,
+    "h": 526,
+    "standin": false
+  },
+  "florist": {
+    "v": "13887b75",
+    "w": 900,
+    "h": 1410,
+    "standin": false
+  },
+  "flower-cart": {
+    "v": "0b15bf05",
+    "w": 600,
+    "h": 321,
+    "standin": false
+  },
+  "flower-tub": {
+    "v": "35b08801",
+    "w": 340,
+    "h": 420,
+    "standin": false
+  },
+  "flower-vase": {
+    "v": "d11378cc",
+    "w": 90,
+    "h": 124,
+    "standin": false
+  },
+  "fountain": {
+    "v": "997f8e57",
+    "w": 600,
+    "h": 328,
+    "standin": false
+  },
+  "globe": {
+    "v": "2198b5bd",
+    "w": 170,
+    "h": 352,
+    "standin": false
+  },
+  "hanging-plant": {
+    "v": "e7ae13ba",
+    "w": 84,
+    "h": 193,
+    "standin": false
+  },
+  "heart-model": {
+    "v": "e6295117",
+    "w": 40,
+    "h": 71,
+    "standin": false
+  },
+  "hourglass": {
+    "v": "0f2e919f",
+    "w": 46,
+    "h": 77,
+    "standin": false
+  },
+  "house": {
+    "v": "195c3b8e",
+    "w": 1516,
+    "h": 1006,
+    "standin": false
+  },
+  "inkwell": {
+    "v": "d9742ec2",
+    "w": 30,
+    "h": 61,
+    "standin": false
+  },
+  "letters": {
+    "v": "f81c2134",
+    "w": 90,
+    "h": 34,
+    "standin": false
+  },
+  "magnifier": {
+    "v": "33f0b975",
+    "w": 50,
+    "h": 50,
+    "standin": false
+  },
+  "mannequin": {
+    "v": "05af7205",
+    "w": 248,
+    "h": 560,
+    "standin": false
+  },
+  "map": {
+    "v": "48dfcadc",
+    "w": 200,
+    "h": 125,
+    "standin": false
+  },
+  "market-stall": {
+    "v": "fd9d9104",
+    "w": 600,
+    "h": 612,
+    "standin": false
+  },
+  "microscope": {
+    "v": "4e670120",
+    "w": 40,
+    "h": 103,
+    "standin": false
+  },
+  "mirror": {
+    "v": "f9142616",
+    "w": 134,
+    "h": 140,
+    "standin": false
+  },
+  "music-box": {
+    "v": "a3efa184",
+    "w": 42,
+    "h": 48,
+    "standin": false
+  },
+  "music-shop": {
+    "v": "76dbe02d",
+    "w": 900,
+    "h": 1204,
+    "standin": false
+  },
+  "obelisk": {
+    "v": "57fe61c1",
+    "w": 200,
+    "h": 697,
+    "standin": false
+  },
+  "oil-lamp": {
+    "v": "f7a310ed",
+    "w": 40,
+    "h": 103,
+    "standin": false
+  },
+  "poet-bust": {
+    "v": "4573ee09",
+    "w": 200,
+    "h": 668,
+    "standin": false
+  },
+  "portrait": {
+    "v": "855627d2",
+    "w": 166,
+    "h": 210,
+    "standin": false
+  },
+  "postbox": {
+    "v": "8cf69191",
+    "w": 204,
+    "h": 524,
+    "standin": false
+  },
+  "poster-column": {
+    "v": "b2734566",
+    "w": 454,
+    "h": 1227,
+    "standin": false
+  },
+  "reader-floor": {
+    "v": "9928045f",
+    "w": 220,
+    "h": 299,
+    "standin": false
+  },
+  "room": {
+    "v": "d3a270cb",
+    "w": 1528,
+    "h": 866,
+    "standin": false
+  },
+  "round-rug": {
+    "v": "236c02dc",
+    "w": 490,
+    "h": 142,
+    "standin": false
+  },
+  "rug": {
+    "v": "e2ff37b6",
+    "w": 598,
+    "h": 134,
+    "standin": false
+  },
+  "runner-rug": {
+    "v": "f2a78403",
+    "w": 600,
+    "h": 92,
+    "standin": false
+  },
+  "scales": {
+    "v": "f6a34c52",
+    "w": 90,
+    "h": 75,
+    "standin": false
+  },
+  "shells": {
+    "v": "e4a35cae",
+    "w": 66,
+    "h": 43,
+    "standin": false
+  },
+  "ship-bottle": {
+    "v": "fb31ee3a",
+    "w": 90,
+    "h": 45,
+    "standin": false
+  },
+  "side-table": {
+    "v": "85373de1",
+    "w": 188,
+    "h": 209,
+    "standin": false
+  },
+  "sofa": {
+    "v": "91a21bc5",
+    "w": 498,
+    "h": 280,
+    "standin": false
+  },
+  "spinning-wheel": {
+    "v": "ce4c4c70",
+    "w": 314,
+    "h": 332,
+    "standin": false
+  },
+  "standing-lamp": {
+    "v": "286db3ec",
+    "w": 170,
+    "h": 548,
+    "standin": false
+  },
+  "statue-scholar": {
+    "v": "09867cdd",
+    "w": 254,
+    "h": 702,
+    "standin": false
+  },
+  "stone-lion": {
+    "v": "67023208",
+    "w": 600,
+    "h": 366,
+    "standin": false
+  },
+  "street-clock": {
+    "v": "b5d47358",
+    "w": 354,
+    "h": 1398,
+    "standin": false
+  },
+  "street-ground": {
+    "v": "12a2c88d",
+    "w": 1536,
+    "h": 301,
+    "standin": false
+  },
+  "street-lamp": {
+    "v": "3627481b",
+    "w": 236,
+    "h": 1473,
+    "standin": false
+  },
+  "street-sky": {
+    "v": "386be1db",
+    "w": 8,
+    "h": 256,
+    "standin": false
+  },
+  "street-tree": {
+    "v": "7b30b060",
+    "w": 600,
+    "h": 1062,
+    "standin": false
+  },
+  "sundial": {
+    "v": "37a053c7",
+    "w": 182,
+    "h": 387,
+    "standin": false
+  },
+  "sword": {
+    "v": "a18079e2",
+    "w": 200,
+    "h": 46,
+    "standin": false
+  },
+  "tapestry": {
+    "v": "d96c5665",
+    "w": 200,
+    "h": 192,
+    "standin": false
+  },
+  "tea-table": {
+    "v": "e6617969",
+    "w": 232,
+    "h": 245,
+    "standin": false
+  },
+  "telescope": {
+    "v": "958cd78f",
+    "w": 208,
+    "h": 491,
+    "standin": false
+  },
+  "temple-model": {
+    "v": "98c7a4c3",
+    "w": 90,
+    "h": 73,
+    "standin": false
+  },
+  "townhouse": {
+    "v": "0c1e1d9a",
+    "w": 729,
+    "h": 1689,
+    "standin": false
+  },
+  "urn": {
+    "v": "9bb6d8e0",
+    "w": 310,
+    "h": 454,
+    "standin": false
+  },
+  "violin": {
+    "v": "74021122",
+    "w": 80,
+    "h": 210,
+    "standin": false
+  },
+  "walker-1": {
+    "v": "d5e5d82b",
+    "w": 336,
+    "h": 593,
+    "standin": false
+  },
+  "walker-2": {
+    "v": "46b89098",
+    "w": 362,
+    "h": 596,
+    "standin": false
+  },
+  "walker-3": {
+    "v": "2b3f4086",
+    "w": 600,
+    "h": 500,
+    "standin": false
+  },
+  "walker-4": {
+    "v": "3ccba065",
+    "w": 330,
+    "h": 595,
+    "standin": false
+  },
+  "walker-5": {
+    "v": "e24aac80",
+    "w": 338,
+    "h": 594,
+    "standin": false
+  },
+  "walker-6": {
+    "v": "441731bf",
+    "w": 332,
+    "h": 593,
+    "standin": false
+  },
+  "wall-clock": {
+    "v": "d432147e",
+    "w": 120,
+    "h": 123,
+    "standin": false
+  },
+  "wall-shelf": {
+    "v": "a308b8b9",
+    "w": 200,
+    "h": 50,
+    "standin": false
+  },
+  "wardrobe": {
+    "v": "1b2a0978",
+    "w": 250,
+    "h": 629,
+    "standin": false
+  },
+  "well": {
+    "v": "51fc0661",
+    "w": 548,
+    "h": 770,
+    "standin": false
+  }
+}

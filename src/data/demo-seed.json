@@ -1,0 +1,1813 @@
+[
+  {
+    "id": "palimpsest",
+    "head": "palimpsest",
+    "asLooked": "palimpsest",
+    "forms": [
+      "Palimpseste"
+    ],
+    "kind": "word",
+    "lang": "Greek",
+    "topic": null,
+    "pos": "noun",
+    "sense": {
+      "text": "A manuscript or document that has been erased or scraped clean, for reuse of the paper, parchment, vellum, or other medium on which it was written.",
+      "src": "freedict"
+    },
+    "otherSenses": [
+      {
+        "pos": "noun",
+        "text": "Monumental brasses that have been reused by engraving of the blank back side.",
+        "src": "freedict"
+      },
+      {
+        "pos": "noun",
+        "text": "Circular features believed to be lunar craters that have been obliterated by later volcanic activity.",
+        "src": "freedict"
+      },
+      {
+        "pos": "noun",
+        "text": "Geological features thought to be related to features or effects below the surface.",
+        "src": "freedict"
+      },
+      {
+        "pos": "noun",
+        "text": "Memory that has been erased and re-written.",
+        "src": "freedict"
+      },
+      {
+        "pos": "noun",
+        "text": "(cultural studies) The partial erasure of or superimposition on an older society or culture by a newer one.",
+        "src": "freedict"
+      },
+      {
+        "pos": "noun",
+        "text": "Something bearing the traces of an earlier, erased form.",
+        "src": "freedict"
+      },
+      {
+        "pos": "verb",
+        "text": "To scrape clean, as in parchment, for reuse.",
+        "src": "freedict"
+      },
+      {
+        "pos": "verb",
+        "text": "On paper: to reuse, often by erasure or change of pen direction or color. Especially fueled by Earth Day.",
+        "src": "freedict"
+      }
+    ],
+    "literal": null,
+    "say": {
+      "respell": "",
+      "ipa": "/ˈpælɪmpsɛst/",
+      "audio": null,
+      "audioSrc": null,
+      "audioChecked": "2026-12-06T12:00:00.000Z"
+    },
+    "origin": {
+      "text": "Ultimately from Ancient Greek παλίμψηστος (palímpsēstos).",
+      "src": "wiktionary",
+      "firstUse": null,
+      "firstUseSrc": null
+    },
+    "root": null,
+    "related": [],
+    "facts": [],
+    "examples": [],
+    "seen": null,
+    "picture": {
+      "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Galens%27_Palimpsest_1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Galens%27_Palimpsest_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "A picture for palimpsest",
+      "caption": "",
+      "credit": "\"The Galen Syriac Palimpsest\", OPenn, Hosted by the University of Pennsylvania L",
+      "license": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Galens%27_Palimpsest_1.jpg",
+      "src": "commons",
+      "w": 722,
+      "h": 541
+    },
+    "pictureChoices": [
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Galens%27_Palimpsest_1.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Galens%27_Palimpsest_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for palimpsest",
+        "caption": "",
+        "credit": "\"The Galen Syriac Palimpsest\", OPenn, Hosted by the University of Pennsylvania L",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Galens%27_Palimpsest_1.jpg",
+        "src": "commons",
+        "w": 722,
+        "h": 541
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/GNOME_Disks_40.0_%28released_in_2021-03%29.png/960px-GNOME_Disks_40.0_%28released_in_2021-03%29.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/GNOME_Disks_40.0_%28released_in_2021-03%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for palimpsest",
+        "caption": "",
+        "credit": "The GNOME Project",
+        "license": "GPL",
+        "page": "https://commons.wikimedia.org/wiki/File:GNOME_Disks_40.0_(released_in_2021-03).png",
+        "src": "commons",
+        "w": 3036,
+        "h": 1764
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/72/Composite_images_Or._6581_palimpsest_fragments.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Composite_images_Or._6581_palimpsest_fragments.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for palimpsest",
+        "caption": "",
+        "credit": "British Library",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Composite_images_Or._6581_palimpsest_fragments.jpg",
+        "src": "commons",
+        "w": 576,
+        "h": 215
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Three_palimpsest_fragments_Or._6581.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Three_palimpsest_fragments_Or._6581.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for palimpsest",
+        "caption": "",
+        "credit": "British Library",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Three_palimpsest_fragments_Or._6581.jpg",
+        "src": "commons",
+        "w": 576,
+        "h": 204
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Palimpsest_Helena%26K.W._w_X.jpg/960px-Palimpsest_Helena%26K.W._w_X.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Palimpsest_Helena%26K.W._w_X.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for palimpsest",
+        "caption": "",
+        "credit": "Kamil Wilgocki",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Palimpsest_Helena%26K.W._w_X.jpg",
+        "src": "commons",
+        "w": 2736,
+        "h": 3648
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Palimpsest_of_Street_Posters_-_Pondicherry_-_India.JPG/960px-Palimpsest_of_Street_Posters_-_Pondicherry_-_India.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Palimpsest_of_Street_Posters_-_Pondicherry_-_India.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for palimpsest",
+        "caption": "",
+        "credit": "Adam Jones Adam63",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Palimpsest_of_Street_Posters_-_Pondicherry_-_India.JPG",
+        "src": "commons",
+        "w": 2304,
+        "h": 3072
+      }
+    ],
+    "drill": {
+      "wrongDefs": [],
+      "wrongWords": [],
+      "blanks": [],
+      "uses": [],
+      "models": []
+    },
+    "confusables": [],
+    "made": {
+      "by": "free",
+      "at": "2026-12-06T12:00:00.000Z"
+    },
+    "level": 0,
+    "card": null,
+    "due": null,
+    "reviews": 0,
+    "upStreak": 0,
+    "seenRewards": [],
+    "retired": false,
+    "savedAt": "2026-12-06T12:00:00.000Z",
+    "updatedAt": "2026-12-06T12:00:00.000Z",
+    "quotes": []
+  },
+  {
+    "id": "verdigris",
+    "head": "verdigris",
+    "asLooked": "verdigris",
+    "forms": [
+      "verdigrises"
+    ],
+    "kind": "word",
+    "lang": "French",
+    "topic": null,
+    "pos": "noun",
+    "sense": {
+      "text": "A blue-green patina or rust that forms on copper-containing metals.",
+      "src": "freedict"
+    },
+    "otherSenses": [
+      {
+        "pos": "noun",
+        "text": "Copper acetate.",
+        "src": "freedict"
+      },
+      {
+        "pos": "noun",
+        "text": "The colour of this patina or material.",
+        "src": "freedict"
+      },
+      {
+        "pos": "verb",
+        "text": "To cover, or coat, with verdigris.",
+        "src": "freedict"
+      }
+    ],
+    "literal": null,
+    "say": {
+      "respell": "",
+      "ipa": "/ˈvɝ.də.ɡɹis/",
+      "audio": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/be/LL-Q1860_%28eng%29-Vealhurl-verdigris.wav/LL-Q1860_%28eng%29-Vealhurl-verdigris.wav.mp3",
+      "audioSrc": "commons",
+      "audioCredit": "Vealhurl",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioPage": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-verdigris.wav",
+      "audioChecked": "2026-12-06T12:00:00.000Z"
+    },
+    "origin": {
+      "text": "From Middle English vertegrece, verdegres, from Old French verte grez (literally “acidic green”), an alteration of older verte de Grece (literally “green of Greece”). The modern French writing of this word is vert-de-gris (literally “green of gray”).",
+      "src": "wiktionary",
+      "firstUse": null,
+      "firstUseSrc": null
+    },
+    "root": null,
+    "related": [],
+    "facts": [],
+    "examples": [
+      {
+        "text": "The Lethrblaka's blood, to Eragon's astonishment, was a metallic blue-green, not unlike the verdigris that forms on aged copper.",
+        "src": "wiktionary",
+        "cite": "Christopher Paolini, Brisingr, 2008",
+        "year": "2008"
+      },
+      {
+        "text": "Jeremiah found himself indoors, perfecting his Draftsmanship, bending all day over the work-table, grinding and mixing his own Inks,— siftings and splashes ev'rywhere of King's Yellow, Azure, red Orpiment, Indian lake, Verdigris, Indigo, and Umber.",
+        "src": "wiktionary",
+        "cite": "Thomas Pynchon, Mason & Dixon, 1997",
+        "year": "1997"
+      },
+      {
+        "text": "Let's to[sic] the museum. Cannon-balls; arrow-heads; Roman glass and a forceps green with verdigris.",
+        "src": "wiktionary",
+        "cite": "Virginia Woolf, Jacob’s Room, 1922",
+        "year": "1922"
+      },
+      {
+        "text": "An old verdigrised brass bugle. — Hawthorne.",
+        "src": "freedict"
+      }
+    ],
+    "seen": null,
+    "picture": {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Verdigris.JPG/960px-Verdigris.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Verdigris.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "A picture for verdigris",
+      "caption": "",
+      "credit": "No machine-readable author provided. Nartoun assumed (based on copyright claims)",
+      "license": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:Verdigris.JPG",
+      "src": "commons",
+      "w": 2816,
+      "h": 2112
+    },
+    "pictureChoices": [
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Verdigris_Oklahoma_Town_Hall.jpg/960px-Verdigris_Oklahoma_Town_Hall.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Verdigris_Oklahoma_Town_Hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for verdigris",
+        "caption": "",
+        "credit": "JB Lamb",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Verdigris_Oklahoma_Town_Hall.jpg",
+        "src": "commons",
+        "w": 3560,
+        "h": 2205
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Verdigris.JPG/960px-Verdigris.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Verdigris.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for verdigris",
+        "caption": "",
+        "credit": "No machine-readable author provided. Nartoun assumed (based on copyright claims)",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Verdigris.JPG",
+        "src": "commons",
+        "w": 2816,
+        "h": 2112
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Brazier_Detail_at_Sunrise.jpg/960px-Brazier_Detail_at_Sunrise.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Brazier_Detail_at_Sunrise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for verdigris",
+        "caption": "",
+        "credit": "Tessa Bury",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Brazier_Detail_at_Sunrise.jpg",
+        "src": "commons",
+        "w": 2720,
+        "h": 2176
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7d/ALaRonde%CC%A0_OctagonChair_Conservation_Paint_Layers_Digital_Micropscope_NT_CCBYSA_open.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/ALaRonde%CC%A0_OctagonChair_Conservation_Paint_Layers_Digital_Micropscope_NT_CCBYSA_open.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for verdigris",
+        "caption": "",
+        "credit": "Nicola Shreeve, conservator for National Trust",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:ALaRonde%CC%A0_OctagonChair_Conservation_Paint_Layers_Digital_Micropscope_NT_CCBYSA_open.png",
+        "src": "commons",
+        "w": 800,
+        "h": 1000
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Sunrise_over_Fort_Greene_Park.jpg/960px-Sunrise_over_Fort_Greene_Park.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Sunrise_over_Fort_Greene_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for verdigris",
+        "caption": "",
+        "credit": "Tessa Bury",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Sunrise_over_Fort_Greene_Park.jpg",
+        "src": "commons",
+        "w": 8056,
+        "h": 6040
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Prison_Ship_Monument.jpg/960px-Prison_Ship_Monument.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Prison_Ship_Monument.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for verdigris",
+        "caption": "",
+        "credit": "Tessa Bury",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Prison_Ship_Monument.jpg",
+        "src": "commons",
+        "w": 3593,
+        "h": 4491
+      }
+    ],
+    "drill": {
+      "wrongDefs": [],
+      "wrongWords": [],
+      "blanks": [],
+      "uses": [],
+      "models": []
+    },
+    "confusables": [],
+    "made": {
+      "by": "free",
+      "at": "2026-12-06T12:00:00.000Z"
+    },
+    "level": 0,
+    "card": null,
+    "due": null,
+    "reviews": 0,
+    "upStreak": 0,
+    "seenRewards": [],
+    "retired": false,
+    "savedAt": "2026-12-06T12:01:00.000Z",
+    "updatedAt": "2026-12-06T12:01:00.000Z",
+    "quotes": [
+      {
+        "text": "The Lethrblaka's blood, to Eragon's astonishment, was a metallic blue-green, not unlike the verdigris that forms on aged copper.",
+        "word": "verdigris",
+        "cite": "Christopher Paolini, Brisingr, 2008",
+        "year": "2008"
+      },
+      {
+        "text": "Jeremiah found himself indoors, perfecting his Draftsmanship, bending all day over the work-table, grinding and mixing his own Inks,— siftings and splashes ev'rywhere of King's Yellow, Azure, red Orpiment, Indian lake, Verdigris, Indigo, and Umber.",
+        "word": "Verdigris",
+        "cite": "Thomas Pynchon, Mason & Dixon, 1997",
+        "year": "1997"
+      },
+      {
+        "text": "Let's to[sic] the museum. Cannon-balls; arrow-heads; Roman glass and a forceps green with verdigris.",
+        "word": "verdigris",
+        "cite": "Virginia Woolf, Jacob’s Room, 1922",
+        "year": "1922"
+      }
+    ]
+  },
+  {
+    "id": "filigree",
+    "head": "filigree",
+    "asLooked": "filigree",
+    "forms": [
+      "filigrees"
+    ],
+    "kind": "word",
+    "lang": "French",
+    "topic": null,
+    "pos": "noun",
+    "sense": {
+      "text": "A delicate and intricate ornamentation made from gold or silver (or sometimes other metal) twisted wire.",
+      "src": "freedict"
+    },
+    "otherSenses": [
+      {
+        "pos": "noun",
+        "text": "A design resembling such intricate ornamentation.",
+        "src": "freedict"
+      },
+      {
+        "pos": "verb",
+        "text": "To decorate something with intricate ornamentation made from gold or silver twisted wire.",
+        "src": "freedict"
+      }
+    ],
+    "literal": null,
+    "say": {
+      "respell": "",
+      "ipa": "/ˈfɪl.ɪ.ɡɹiː/",
+      "audio": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/79/En-us-filigree.ogg/En-us-filigree.ogg.mp3",
+      "audioSrc": "commons",
+      "audioCredit": "Unknown author",
+      "audioLicense": "CC BY-SA 3.0",
+      "audioPage": "https://commons.wikimedia.org/wiki/File:En-us-filigree.ogg",
+      "audioChecked": "2026-12-06T12:00:00.000Z"
+    },
+    "origin": {
+      "text": "From French filigrane, from Italian filigrana, from Latin fīlum (“thread”) + grānum (“grain”).",
+      "src": "wiktionary",
+      "firstUse": null,
+      "firstUseSrc": null
+    },
+    "root": null,
+    "related": [],
+    "facts": [],
+    "examples": [
+      {
+        "text": "A polished rosewood box with golden filigree appeared in Psyche's hands.",
+        "src": "wiktionary",
+        "cite": "Rick Riordan, Percy Jackson's Greek Heroes, First American Paperback Edition, 2017",
+        "year": "2017"
+      },
+      {
+        "text": "Justh added considerable filigree in the course of the 66-minute performance, none sanctioned by the score, but captivating enough to justify its berth.",
+        "src": "wiktionary",
+        "cite": "Allan Kozinn, The New York Times, 2007",
+        "year": "2007"
+      },
+      {
+        "text": "His music is an unlikely mix, combining an openness and simplicity culled from folk traditions, harmonies that are haunting like Copland and triumphant like Brahms, ornaments and fillagrees that Schoenberg would have appreciated, and a treatment of lyrics that is Burkholder's own unique gift.",
+        "src": "wiktionary",
+        "cite": "Scott Brookie, Gay Community News, 1981",
+        "year": "1981"
+      }
+    ],
+    "seen": null,
+    "picture": {
+      "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/75/Portuguese_filigree_intricate_work.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Portuguese_filigree_intricate_work.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "A picture for filigree",
+      "caption": "",
+      "credit": "Ss.analuisa",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Portuguese_filigree_intricate_work.jpg",
+      "src": "commons",
+      "w": 960,
+      "h": 639
+    },
+    "pictureChoices": [
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Clematis_patens_filigree_evipo029.JPG/960px-Clematis_patens_filigree_evipo029.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Clematis_patens_filigree_evipo029.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for filigree",
+        "caption": "",
+        "credit": "Vegetal45",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Clematis_patens_filigree_evipo029.JPG",
+        "src": "commons",
+        "w": 4000,
+        "h": 3000
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Anello_con_filigrana%2C_VII-IX_sec.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Anello_con_filigrana%2C_VII-IX_sec.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for filigree",
+        "caption": "",
+        "credit": "sailko",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Anello_con_filigrana,_VII-IX_sec.JPG",
+        "src": "commons",
+        "w": 826,
+        "h": 660
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Clematis_patens_filigree_evipo029_2.JPG/960px-Clematis_patens_filigree_evipo029_2.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Clematis_patens_filigree_evipo029_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for filigree",
+        "caption": "",
+        "credit": "Vegetal45",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Clematis_patens_filigree_evipo029_2.JPG",
+        "src": "commons",
+        "w": 4000,
+        "h": 3000
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Clematis_patens_filigree_evipo029_3.JPG/960px-Clematis_patens_filigree_evipo029_3.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Clematis_patens_filigree_evipo029_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for filigree",
+        "caption": "",
+        "credit": "Vegetal45",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Clematis_patens_filigree_evipo029_3.JPG",
+        "src": "commons",
+        "w": 4000,
+        "h": 3000
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/75/Portuguese_filigree_intricate_work.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Portuguese_filigree_intricate_work.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for filigree",
+        "caption": "",
+        "credit": "Ss.analuisa",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Portuguese_filigree_intricate_work.jpg",
+        "src": "commons",
+        "w": 960,
+        "h": 639
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Ritualistic_bronze_vessel%2C_probably_Sino-Tibetan%2C_decorated_with_Nepalese_filigree_work_Provenance_unknown%2C_Baroda_Museum_and_Picture_Gallery.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Ritualistic_bronze_vessel%2C_probably_Sino-Tibetan%2C_decorated_with_Nepalese_filigree_work_Provenance_unknown%2C_Baroda_Museum_and_Picture_Gallery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for filigree",
+        "caption": "",
+        "credit": "SpeakingArch",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Ritualistic_bronze_vessel,_probably_Sino-Tibetan,_decorated_with_Nepalese_filigree_work_Provenance_unknown,_Baroda_Museum_and_Picture_Gallery.jpg",
+        "src": "commons",
+        "w": 862,
+        "h": 1024
+      }
+    ],
+    "drill": {
+      "wrongDefs": [],
+      "wrongWords": [],
+      "blanks": [],
+      "uses": [],
+      "models": []
+    },
+    "confusables": [],
+    "made": {
+      "by": "free",
+      "at": "2026-12-06T12:00:00.000Z"
+    },
+    "level": 0,
+    "card": null,
+    "due": null,
+    "reviews": 0,
+    "upStreak": 0,
+    "seenRewards": [],
+    "retired": false,
+    "savedAt": "2026-12-06T12:02:00.000Z",
+    "updatedAt": "2026-12-06T12:02:00.000Z",
+    "quotes": [
+      {
+        "text": "A polished rosewood box with golden filigree appeared in Psyche's hands.",
+        "word": "filigree",
+        "cite": "Rick Riordan, Percy Jackson's Greek Heroes, First American Paperback Edition, 2017",
+        "year": "2017"
+      },
+      {
+        "text": "Justh added considerable filigree in the course of the 66-minute performance, none sanctioned by the score, but captivating enough to justify its berth.",
+        "word": "filigree",
+        "cite": "Allan Kozinn, The New York Times, 2007",
+        "year": "2007"
+      },
+      {
+        "text": "His music is an unlikely mix, combining an openness and simplicity culled from folk traditions, harmonies that are haunting like Copland and triumphant like Brahms, ornaments and fillagrees that Schoenberg would have appreciated, and a treatment of lyrics that is Burkholder's own unique gift.",
+        "word": "fillagrees",
+        "cite": "Scott Brookie, Gay Community News, 1981",
+        "year": "1981"
+      },
+      {
+        "text": "After that, having studied herself gravely in a long glass, she took from one of the drawers of her dressing-table a black leather card-case cornered in silver filigree, but found it empty.",
+        "word": "filigree",
+        "cite": "Booth Tarkington, Alice Adams, 1921",
+        "year": "1921"
+      },
+      {
+        "text": "She examined and appraised with much interest the diamond-tipped arrow which had been pinned on May's bosom at the conclusion of the match, remarking that in her day a filigree brooch would have been thought enough, but that there was no denying that Beaufort did things handsomely.",
+        "word": "filigree",
+        "cite": "Edith Wharton, The Age of Innocence, 1920",
+        "year": "1920"
+      },
+      {
+        "text": "Her brown hair was waved in front and done up behind in a great twist, held by a tortoiseshell comb with gold filigree.",
+        "word": "filigree",
+        "cite": "Willa Sibert Cather, The Song of the Lark, 1915",
+        "year": "1915"
+      },
+      {
+        "text": "Only the hair as it arched so beautifully from her temples was mixed with silver, and the two simple plaits that lay on her shoulders were filigree of silver and brown.",
+        "word": "filigree",
+        "cite": "D H Lawrence, Sons and Lovers, 1913",
+        "year": "1913"
+      },
+      {
+        "text": "The trees grew so thickly and their foliage spread so widely that I could see nothing of the moon-light save that here and there the high branches made a tangled filigree against the starry sky.",
+        "word": "filigree",
+        "cite": "Arthur Conan Doyle, The Lost World, 1912",
+        "year": "1912"
+      }
+    ]
+  },
+  {
+    "id": "crepuscular",
+    "head": "crepuscular",
+    "asLooked": "crepuscular",
+    "forms": [],
+    "kind": "word",
+    "lang": "Latin",
+    "topic": null,
+    "pos": "adjective",
+    "sense": {
+      "text": "Of or resembling twilight; dim.",
+      "src": "freedict"
+    },
+    "otherSenses": [
+      {
+        "pos": "adjective",
+        "text": "Active at or around dusk, dawn or twilight.",
+        "src": "freedict"
+      }
+    ],
+    "literal": null,
+    "say": {
+      "respell": "",
+      "ipa": "/kɹɪˈpʌskjʊlə/",
+      "audio": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/En-us-crepuscular.ogg/En-us-crepuscular.ogg.mp3",
+      "audioSrc": "commons",
+      "audioCredit": "Unknown author",
+      "audioLicense": "CC BY-SA 3.0",
+      "audioPage": "https://commons.wikimedia.org/wiki/File:En-us-crepuscular.ogg",
+      "audioChecked": "2026-12-06T12:00:00.000Z"
+    },
+    "origin": {
+      "text": "Learned borrowing from Latin crepusculum + -ar.",
+      "src": "wiktionary",
+      "firstUse": null,
+      "firstUseSrc": null
+    },
+    "root": null,
+    "related": [],
+    "facts": [],
+    "examples": [
+      {
+        "text": "That's why cats are crepuscular — most active at dawn and dusk — because mice and rats forage for food during these hours when fewer of their natural enemies are around.",
+        "src": "wiktionary",
+        "cite": "J. Anne Helgren, Communicating with Your Cat, 1999",
+        "year": "1999"
+      }
+    ],
+    "seen": null,
+    "picture": {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Crepuscular_rays_09-11-2010_1.jpg/960px-Crepuscular_rays_09-11-2010_1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Crepuscular_rays_09-11-2010_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "A picture for crepuscular",
+      "caption": "",
+      "credit": "Brocken Inaglory",
+      "license": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Crepuscular_rays_09-11-2010_1.jpg",
+      "src": "commons",
+      "w": 2222,
+      "h": 1481
+    },
+    "pictureChoices": [
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Crepuscular_rays_09-11-2010_1.jpg/960px-Crepuscular_rays_09-11-2010_1.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Crepuscular_rays_09-11-2010_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for crepuscular",
+        "caption": "",
+        "credit": "Brocken Inaglory",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Crepuscular_rays_09-11-2010_1.jpg",
+        "src": "commons",
+        "w": 2222,
+        "h": 1481
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Crepuscular_rays_at_Sunset_near_Waterberg_Plateau.jpg/960px-Crepuscular_rays_at_Sunset_near_Waterberg_Plateau.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Crepuscular_rays_at_Sunset_near_Waterberg_Plateau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for crepuscular",
+        "caption": "",
+        "credit": "Alchemist-hp ( www.pse-mendelejew.de )",
+        "license": "FAL",
+        "page": "https://commons.wikimedia.org/wiki/File:Crepuscular_rays_at_Sunset_near_Waterberg_Plateau.jpg",
+        "src": "commons",
+        "w": 5610,
+        "h": 3738
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Crepuscular_rays_over_Plymouth_Sound_crop.jpg/960px-Crepuscular_rays_over_Plymouth_Sound_crop.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Crepuscular_rays_over_Plymouth_Sound_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for crepuscular",
+        "caption": "",
+        "credit": "Crepuscular_rays_over_Plymouth_Sound.jpg : Nilfanion derivative work: Herby talk",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Crepuscular_rays_over_Plymouth_Sound_crop.jpg",
+        "src": "commons",
+        "w": 3651,
+        "h": 1793
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Jeanne_d%27Arc_Joan_of_Arc_at_San_Francisco%27s_Palace_of_the_Legion_of_Honor_and_crepuscular_rays.jpg/960px-Jeanne_d%27Arc_Joan_of_Arc_at_San_Francisco%27s_Palace_of_the_Legion_of_Honor_and_crepuscular_rays.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Jeanne_d%27Arc_Joan_of_Arc_at_San_Francisco%27s_Palace_of_the_Legion_of_Honor_and_crepuscular_rays.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for crepuscular",
+        "caption": "",
+        "credit": "Brocken Inaglory",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeanne_d%27Arc_Joan_of_Arc_at_San_Francisco%27s_Palace_of_the_Legion_of_Honor_and_crepuscular_rays.jpg",
+        "src": "commons",
+        "w": 2777,
+        "h": 1698
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Crepuscular_rays_and_fog_in_the_early_morning%2C_Pozowice%2C_Lesser_Poland_Voivodeship%2C_20261025_0647_6708.jpg/960px-Crepuscular_rays_and_fog_in_the_early_morning%2C_Pozowice%2C_Lesser_Poland_Voivodeship%2C_20261025_0647_6708.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Crepuscular_rays_and_fog_in_the_early_morning%2C_Pozowice%2C_Lesser_Poland_Voivodeship%2C_20261025_0647_6708.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for crepuscular",
+        "caption": "",
+        "credit": "Jakub Hałun",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Crepuscular_rays_and_fog_in_the_early_morning,_Pozowice,_Lesser_Poland_Voivodeship,_20261025_0647_6708.jpg",
+        "src": "commons",
+        "w": 3560,
+        "h": 5340
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Water_reflection_of_the_mountains_of_Vang_Vieng_with_crepuscular_rays.jpg/960px-Water_reflection_of_the_mountains_of_Vang_Vieng_with_crepuscular_rays.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Water_reflection_of_the_mountains_of_Vang_Vieng_with_crepuscular_rays.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for crepuscular",
+        "caption": "",
+        "credit": "Basile Morin",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_the_mountains_of_Vang_Vieng_with_crepuscular_rays.jpg",
+        "src": "commons",
+        "w": 6320,
+        "h": 3950
+      }
+    ],
+    "drill": {
+      "wrongDefs": [],
+      "wrongWords": [],
+      "blanks": [],
+      "uses": [],
+      "models": []
+    },
+    "confusables": [],
+    "made": {
+      "by": "free",
+      "at": "2026-12-06T12:00:00.000Z"
+    },
+    "level": 0,
+    "card": null,
+    "due": null,
+    "reviews": 0,
+    "upStreak": 0,
+    "seenRewards": [],
+    "retired": false,
+    "savedAt": "2026-12-06T12:03:00.000Z",
+    "updatedAt": "2026-12-06T12:03:00.000Z",
+    "quotes": [
+      {
+        "text": "That's why cats are crepuscular — most active at dawn and dusk — because mice and rats forage for food during these hours when fewer of their natural enemies are around.",
+        "word": "crepuscular",
+        "cite": "J. Anne Helgren, Communicating with Your Cat, 1999",
+        "year": "1999"
+      }
+    ]
+  },
+  {
+    "id": "halcyon",
+    "head": "halcyon",
+    "asLooked": "halcyon",
+    "forms": [],
+    "kind": "word",
+    "lang": "Latin",
+    "topic": null,
+    "pos": "noun",
+    "sense": {
+      "text": "A kingfisher said in classical mythology to nest on the sea, thereby calming the waters.",
+      "src": "freedict"
+    },
+    "otherSenses": [
+      {
+        "pos": "noun",
+        "text": "A tropical kingfisher of the genus Halcyon, such as the sacred kingfisher (Halcyon sancta) of Australia.",
+        "src": "freedict"
+      },
+      {
+        "pos": "adjective",
+        "text": "Pertaining to the halcyon or kingfisher.",
+        "src": "freedict"
+      },
+      {
+        "pos": "adjective",
+        "text": "Calm, undisturbed, peaceful, serene.",
+        "src": "freedict"
+      }
+    ],
+    "literal": null,
+    "say": {
+      "respell": "",
+      "ipa": "/ˈhælsiːən/",
+      "audio": null,
+      "audioSrc": null,
+      "audioChecked": "2026-12-06T12:00:00.000Z"
+    },
+    "origin": {
+      "text": "Latin halcyon (“kingfisher”)",
+      "src": "wiktionary",
+      "firstUse": null,
+      "firstUseSrc": null
+    },
+    "root": null,
+    "related": [],
+    "facts": [],
+    "examples": [],
+    "seen": null,
+    "picture": {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/White-throated_kingfisher_%28Halcyon_smyrnensis_fusca%29_composite.jpg/960px-White-throated_kingfisher_%28Halcyon_smyrnensis_fusca%29_composite.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/White-throated_kingfisher_%28Halcyon_smyrnensis_fusca%29_composite.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "A picture for halcyon",
+      "caption": "",
+      "credit": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:White-throated_kingfisher_(Halcyon_smyrnensis_fusca)_composite.jpg",
+      "src": "commons",
+      "w": 15416,
+      "h": 2557
+    },
+    "pictureChoices": [
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/White-throated_kingfisher_%28Halcyon_smyrnensis_fusca%29_composite.jpg/960px-White-throated_kingfisher_%28Halcyon_smyrnensis_fusca%29_composite.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/White-throated_kingfisher_%28Halcyon_smyrnensis_fusca%29_composite.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for halcyon",
+        "caption": "",
+        "credit": "Charles J. Sharp",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:White-throated_kingfisher_(Halcyon_smyrnensis_fusca)_composite.jpg",
+        "src": "commons",
+        "w": 15416,
+        "h": 2557
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Halcyon_smyrnensis_-_Singapore_Botanic_Gardens.jpg/960px-Halcyon_smyrnensis_-_Singapore_Botanic_Gardens.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Halcyon_smyrnensis_-_Singapore_Botanic_Gardens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for halcyon",
+        "caption": "",
+        "credit": "JJ Harrison ( https://tiny.jjharrison.com.au/t/fhoz6vybF7VhDBEN )",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Halcyon_smyrnensis_-_Singapore_Botanic_Gardens.jpg",
+        "src": "commons",
+        "w": 3167,
+        "h": 2111
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Halcyon_pileata_-_Phra_Non.jpg/960px-Halcyon_pileata_-_Phra_Non.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Halcyon_pileata_-_Phra_Non.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for halcyon",
+        "caption": "",
+        "credit": "JJ Harrison ( https://www.jjharrison.com.au/ )",
+        "license": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Halcyon_pileata_-_Phra_Non.jpg",
+        "src": "commons",
+        "w": 1500,
+        "h": 1200
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/White-throated_kingfisher_%28Halcyon_smyrnensis%29_at_Roorkee%2C_Uttarakhand_01.jpg/960px-White-throated_kingfisher_%28Halcyon_smyrnensis%29_at_Roorkee%2C_Uttarakhand_01.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/White-throated_kingfisher_%28Halcyon_smyrnensis%29_at_Roorkee%2C_Uttarakhand_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for halcyon",
+        "caption": "",
+        "credit": "Satdeep Gill",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:White-throated_kingfisher_(Halcyon_smyrnensis)_at_Roorkee,_Uttarakhand_01.jpg",
+        "src": "commons",
+        "w": 3878,
+        "h": 2589
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/61/Halkyon_beginning._Somnium_sive_vita_Luciani.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Halkyon_beginning._Somnium_sive_vita_Luciani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for halcyon",
+        "caption": "",
+        "credit": "Pseudo-Plato",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Halkyon_beginning._Somnium_sive_vita_Luciani.jpg",
+        "src": "commons",
+        "w": 801,
+        "h": 1119
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Halcyon_smyrnensis%2C_Israel.jpg/960px-Halcyon_smyrnensis%2C_Israel.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Halcyon_smyrnensis%2C_Israel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for halcyon",
+        "caption": "",
+        "credit": "מינוזיג - MinoZig",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Halcyon_smyrnensis,_Israel.jpg",
+        "src": "commons",
+        "w": 2404,
+        "h": 1603
+      }
+    ],
+    "drill": {
+      "wrongDefs": [],
+      "wrongWords": [],
+      "blanks": [],
+      "uses": [],
+      "models": []
+    },
+    "confusables": [],
+    "made": {
+      "by": "free",
+      "at": "2026-12-06T12:00:00.000Z"
+    },
+    "level": 0,
+    "card": null,
+    "due": null,
+    "reviews": 0,
+    "upStreak": 0,
+    "seenRewards": [],
+    "retired": false,
+    "savedAt": "2026-12-06T12:04:00.000Z",
+    "updatedAt": "2026-12-06T12:04:00.000Z",
+    "quotes": []
+  },
+  {
+    "id": "petrichor",
+    "head": "petrichor",
+    "asLooked": "petrichor",
+    "forms": [],
+    "kind": "word",
+    "lang": null,
+    "topic": null,
+    "pos": "noun",
+    "sense": {
+      "text": "The distinctive scent, caused by geosmin, which accompanies the first rain after a long, warm, dry spell.",
+      "src": "freedict"
+    },
+    "otherSenses": [
+      {
+        "pos": "noun",
+        "text": "The yellow organic oil that yields this scent.",
+        "src": "freedict"
+      }
+    ],
+    "literal": null,
+    "say": {
+      "respell": "",
+      "ipa": "/ˈpɛtɹɪkɚ/",
+      "audio": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/En-ca-petrichor.ogg/En-ca-petrichor.ogg.mp3",
+      "audioSrc": "commons",
+      "audioCredit": "MonThrasher",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioPage": "https://commons.wikimedia.org/wiki/File:En-ca-petrichor.ogg",
+      "audioChecked": "2026-12-06T12:00:00.000Z"
+    },
+    "origin": {
+      "text": "From petr(o)- + ichor.",
+      "src": "wiktionary",
+      "firstUse": null,
+      "firstUseSrc": null
+    },
+    "root": null,
+    "related": [],
+    "facts": [],
+    "examples": [
+      {
+        "text": "The sources of the heavenly scent during and immediately after it rains are petrichor and geosmin. Petricor is an oil produced by plants then absorbed by rocks and soil and released into the air during rainfall.",
+        "src": "wiktionary",
+        "cite": "Diane Olson, A Nature Lover's Almanac, 2012",
+        "year": "2012"
+      },
+      {
+        "text": "Though it had yet to begin raining, the familiar smell of petrichor appeared to be already present and Neelam suddenly wished she was sitting at home with a nice cup of tea and a good book.",
+        "src": "wiktionary",
+        "cite": "Val Panesar, For the Sake of the Future, 2010",
+        "year": "2010"
+      }
+    ],
+    "seen": null,
+    "picture": {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Petrichor.jpg/960px-Petrichor.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Petrichor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "A picture for petrichor",
+      "caption": "",
+      "credit": "Yuna Izmaya",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Petrichor.jpg",
+      "src": "commons",
+      "w": 3060,
+      "h": 4080
+    },
+    "pictureChoices": [
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Petrichor.jpg/960px-Petrichor.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Petrichor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for petrichor",
+        "caption": "",
+        "credit": "Yuna Izmaya",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Petrichor.jpg",
+        "src": "commons",
+        "w": 3060,
+        "h": 4080
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/2023-01-09_The-after-rain-smell_by-David-Revoy.jpg/960px-2023-01-09_The-after-rain-smell_by-David-Revoy.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/2023-01-09_The-after-rain-smell_by-David-Revoy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for petrichor",
+        "caption": "",
+        "credit": "David Revoy",
+        "license": "CC BY 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2023-01-09_The-after-rain-smell_by-David-Revoy.jpg",
+        "src": "commons",
+        "w": 3840,
+        "h": 2047
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Canal_boat_Petrichor%2C_Grand_Union_Canal_-_geograph.org.uk_-_7147538.jpg/960px-Canal_boat_Petrichor%2C_Grand_Union_Canal_-_geograph.org.uk_-_7147538.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Canal_boat_Petrichor%2C_Grand_Union_Canal_-_geograph.org.uk_-_7147538.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for petrichor",
+        "caption": "",
+        "credit": "Ian S",
+        "license": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Canal_boat_Petrichor,_Grand_Union_Canal_-_geograph.org.uk_-_7147538.jpg",
+        "src": "commons",
+        "w": 1200,
+        "h": 798
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Petrichor_%28211812307%29.jpeg/960px-Petrichor_%28211812307%29.jpeg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Petrichor_%28211812307%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for petrichor",
+        "caption": "",
+        "credit": "Hamradio",
+        "license": "CC BY 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Petrichor_(211812307).jpeg",
+        "src": "commons",
+        "w": 2048,
+        "h": 1433
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Do_you_like_earthy_smells%5E_-_geograph.org.uk_-_6684353.jpg/960px-Do_you_like_earthy_smells%5E_-_geograph.org.uk_-_6684353.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Do_you_like_earthy_smells%5E_-_geograph.org.uk_-_6684353.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for petrichor",
+        "caption": "",
+        "credit": "Neil Owen",
+        "license": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Do_you_like_earthy_smells%5E_-_geograph.org.uk_-_6684353.jpg",
+        "src": "commons",
+        "w": 3296,
+        "h": 2472
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Petrichor_in_Jessore.jpg/960px-Petrichor_in_Jessore.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Petrichor_in_Jessore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for petrichor",
+        "caption": "",
+        "credit": "Bhodromeye",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Petrichor_in_Jessore.jpg",
+        "src": "commons",
+        "w": 3060,
+        "h": 4080
+      }
+    ],
+    "drill": {
+      "wrongDefs": [],
+      "wrongWords": [],
+      "blanks": [],
+      "uses": [],
+      "models": []
+    },
+    "confusables": [],
+    "made": {
+      "by": "free",
+      "at": "2026-12-06T12:00:00.000Z"
+    },
+    "level": 0,
+    "card": null,
+    "due": null,
+    "reviews": 0,
+    "upStreak": 0,
+    "seenRewards": [],
+    "retired": false,
+    "savedAt": "2026-12-06T12:05:00.000Z",
+    "updatedAt": "2026-12-06T12:05:00.000Z",
+    "quotes": [
+      {
+        "text": "The sources of the heavenly scent during and immediately after it rains are petrichor and geosmin. Petricor is an oil produced by plants then absorbed by rocks and soil and released into the air during rainfall.",
+        "word": "petrichor",
+        "cite": "Diane Olson, A Nature Lover's Almanac, 2012",
+        "year": "2012"
+      },
+      {
+        "text": "Though it had yet to begin raining, the familiar smell of petrichor appeared to be already present and Neelam suddenly wished she was sitting at home with a nice cup of tea and a good book.",
+        "word": "petrichor",
+        "cite": "Val Panesar, For the Sake of the Future, 2010",
+        "year": "2010"
+      }
+    ]
+  },
+  {
+    "id": "orrery",
+    "head": "orrery",
+    "asLooked": "orrery",
+    "forms": [
+      "orreries"
+    ],
+    "kind": "word",
+    "lang": null,
+    "topic": null,
+    "pos": "noun",
+    "sense": {
+      "text": "A clockwork model of any given solar system.",
+      "src": "freedict"
+    },
+    "otherSenses": [],
+    "literal": null,
+    "say": {
+      "respell": "",
+      "ipa": "/ˈɒ.ɹə.ɹi/",
+      "audio": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/80/LL-Q1860_%28eng%29-Vealhurl-orrery.wav/LL-Q1860_%28eng%29-Vealhurl-orrery.wav.mp3",
+      "audioSrc": "commons",
+      "audioCredit": "Vealhurl",
+      "audioLicense": "CC BY-SA 4.0",
+      "audioPage": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-orrery.wav",
+      "audioChecked": "2026-12-06T12:00:00.000Z"
+    },
+    "origin": {
+      "text": "Named after Charles Boyle, 4th Earl of Orrery (1676–1731), for whom such a device was made. The placename is from Irish Orbhraighe, originally the name of a tribe (Orbh-raighe (“Orb's people”)), and then of a territory and a barony.",
+      "src": "wiktionary",
+      "firstUse": null,
+      "firstUseSrc": null
+    },
+    "root": null,
+    "related": [],
+    "facts": [],
+    "examples": [
+      {
+        "text": "I have tried to give a sense of the orrery of disparate, concurrent spheres, to show a land in which mule trains coincided with railway trains, and where witches and explorers were still gainfully employed when Gustave Eiffel was changing the skyline of Paris.",
+        "src": "wiktionary",
+        "cite": "Graham Robb, The Discovery of France: A Historical Geography, 2007",
+        "year": "2007"
+      },
+      {
+        "text": "Ethelmer for a split second is gazing straight up into her nostrils, one of which now flares into pink illumination as Pitt’s Taper sets alight the central Lanthorn of the Orrery, representing the Sun.",
+        "src": "wiktionary",
+        "cite": "Thomas Pynchon, Mason & Dixon, 1997",
+        "year": "1997"
+      },
+      {
+        "text": "To which his answer was: why, that God is eternal motion, Lacy. This is his first orrery.",
+        "src": "wiktionary",
+        "cite": "John Fowles, A Maggot, 1985",
+        "year": "1985"
+      }
+    ],
+    "seen": null,
+    "picture": {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Wright_of_Derby%2C_The_Orrery.jpg/960px-Wright_of_Derby%2C_The_Orrery.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Wright_of_Derby%2C_The_Orrery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "A picture for orrery",
+      "caption": "",
+      "credit": "Joseph Wright of Derby",
+      "license": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:Wright_of_Derby,_The_Orrery.jpg",
+      "src": "commons",
+      "w": 6527,
+      "h": 4581
+    },
+    "pictureChoices": [
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Wright_of_Derby%2C_The_Orrery.jpg/960px-Wright_of_Derby%2C_The_Orrery.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Wright_of_Derby%2C_The_Orrery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for orrery",
+        "caption": "",
+        "credit": "Joseph Wright of Derby",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Wright_of_Derby,_The_Orrery.jpg",
+        "src": "commons",
+        "w": 6527,
+        "h": 4581
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Orrery-OA_10685-IMG_3578.JPG/960px-Orrery-OA_10685-IMG_3578.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Orrery-OA_10685-IMG_3578.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for orrery",
+        "caption": "",
+        "credit": "Rama",
+        "license": "CC BY-SA 3.0 fr",
+        "page": "https://commons.wikimedia.org/wiki/File:Orrery-OA_10685-IMG_3578.JPG",
+        "src": "commons",
+        "w": 3382,
+        "h": 5073
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Orrery-MnM_15_NA_13-IMG_6003-black.jpg/960px-Orrery-MnM_15_NA_13-IMG_6003-black.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Orrery-MnM_15_NA_13-IMG_6003-black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for orrery",
+        "caption": "",
+        "credit": "Rama",
+        "license": "CC BY-SA 3.0 fr",
+        "page": "https://commons.wikimedia.org/wiki/File:Orrery-MnM_15_NA_13-IMG_6003-black.jpg",
+        "src": "commons",
+        "w": 3563,
+        "h": 5345
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Orrery-OA_10685-IMG_3579.JPG/960px-Orrery-OA_10685-IMG_3579.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Orrery-OA_10685-IMG_3579.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for orrery",
+        "caption": "",
+        "credit": "Rama",
+        "license": "CC BY-SA 3.0 fr",
+        "page": "https://commons.wikimedia.org/wiki/File:Orrery-OA_10685-IMG_3579.JPG",
+        "src": "commons",
+        "w": 3744,
+        "h": 5616
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Orrery-MnM_15_NA_13-IMG_6375.JPG/960px-Orrery-MnM_15_NA_13-IMG_6375.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Orrery-MnM_15_NA_13-IMG_6375.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for orrery",
+        "caption": "",
+        "credit": "Rama",
+        "license": "CC BY-SA 3.0 fr",
+        "page": "https://commons.wikimedia.org/wiki/File:Orrery-MnM_15_NA_13-IMG_6375.JPG",
+        "src": "commons",
+        "w": 5616,
+        "h": 3744
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Orrery-MnM_15_NA_13-IMG_6377.JPG/960px-Orrery-MnM_15_NA_13-IMG_6377.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Orrery-MnM_15_NA_13-IMG_6377.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for orrery",
+        "caption": "",
+        "credit": "Rama",
+        "license": "CC BY-SA 3.0 fr",
+        "page": "https://commons.wikimedia.org/wiki/File:Orrery-MnM_15_NA_13-IMG_6377.JPG",
+        "src": "commons",
+        "w": 5616,
+        "h": 3744
+      }
+    ],
+    "drill": {
+      "wrongDefs": [],
+      "wrongWords": [],
+      "blanks": [],
+      "uses": [],
+      "models": []
+    },
+    "confusables": [],
+    "made": {
+      "by": "free",
+      "at": "2026-12-06T12:00:00.000Z"
+    },
+    "level": 0,
+    "card": null,
+    "due": null,
+    "reviews": 0,
+    "upStreak": 0,
+    "seenRewards": [],
+    "retired": false,
+    "savedAt": "2026-12-06T12:06:00.000Z",
+    "updatedAt": "2026-12-06T12:06:00.000Z",
+    "quotes": [
+      {
+        "text": "I have tried to give a sense of the orrery of disparate, concurrent spheres, to show a land in which mule trains coincided with railway trains, and where witches and explorers were still gainfully employed when Gustave Eiffel was changing the skyline of Paris.",
+        "word": "orrery",
+        "cite": "Graham Robb, The Discovery of France: A Historical Geography, 2007",
+        "year": "2007"
+      },
+      {
+        "text": "Ethelmer for a split second is gazing straight up into her nostrils, one of which now flares into pink illumination as Pitt’s Taper sets alight the central Lanthorn of the Orrery, representing the Sun.",
+        "word": "Orrery",
+        "cite": "Thomas Pynchon, Mason & Dixon, 1997",
+        "year": "1997"
+      },
+      {
+        "text": "To which his answer was: why, that God is eternal motion, Lacy. This is his first orrery.",
+        "word": "orrery",
+        "cite": "John Fowles, A Maggot, 1985",
+        "year": "1985"
+      },
+      {
+        "text": "In the mean time I have another trouble to give you, if you will oblige me in it; and that is to get me a sight of the famous Orrery, which I have heard you and others so often speak of; and which I think was made by Mr.",
+        "word": "Orrery",
+        "cite": "John Harris, Astronomical dialogues between a gentleman and a lady, 1719",
+        "year": "1719"
+      }
+    ]
+  },
+  {
+    "id": "fumarole",
+    "head": "fumarole",
+    "asLooked": "fumarole",
+    "forms": [
+      "Fumarolen"
+    ],
+    "kind": "word",
+    "lang": "Italian",
+    "topic": null,
+    "pos": "noun",
+    "sense": {
+      "text": "An opening in the ground that emits steam and gases due to volcanic activity.",
+      "src": "freedict"
+    },
+    "otherSenses": [],
+    "literal": null,
+    "say": {
+      "respell": "",
+      "ipa": "",
+      "audio": null,
+      "audioSrc": null,
+      "audioChecked": "2026-12-06T12:00:00.000Z"
+    },
+    "origin": {
+      "text": "Borrowed from Italian fumarole.",
+      "src": "wiktionary",
+      "firstUse": null,
+      "firstUseSrc": null
+    },
+    "root": null,
+    "related": [],
+    "facts": [],
+    "examples": [
+      {
+        "text": "2003: Masaya did not offer an opportunity to sample high-temperature fumaroles, but its neighbors, Momotombo and Cerro Negro volcanoes, are noted for their fumarolic activity — L.J. Wardell, P. Delmelle, T. Fischer, J.L. Lewicki, E. Malavassi, J. Stix, W. Strauch, Volcanic gas workshop features state-of-the-art measurement techniques.",
+        "src": "freedict"
+      }
+    ],
+    "seen": null,
+    "picture": {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/%D0%A4%D1%83%D0%BC%D0%B0%D1%80%D0%BE%D0%BB%D1%8B_%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%B0_%D0%9C%D1%83%D1%82%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.jpg/960px-%D0%A4%D1%83%D0%BC%D0%B0%D1%80%D0%BE%D0%BB%D1%8B_%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%B0_%D0%9C%D1%83%D1%82%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/%D0%A4%D1%83%D0%BC%D0%B0%D1%80%D0%BE%D0%BB%D1%8B_%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%B0_%D0%9C%D1%83%D1%82%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "A picture for fumarole",
+      "caption": "",
+      "credit": "Nimuel23",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%D0%A4%D1%83%D0%BC%D0%B0%D1%80%D0%BE%D0%BB%D1%8B_%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%B0_%D0%9C%D1%83%D1%82%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.jpg",
+      "src": "commons",
+      "w": 1920,
+      "h": 1440
+    },
+    "pictureChoices": [
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/%D0%A4%D1%83%D0%BC%D0%B0%D1%80%D0%BE%D0%BB%D1%8B_%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%B0_%D0%9C%D1%83%D1%82%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.jpg/960px-%D0%A4%D1%83%D0%BC%D0%B0%D1%80%D0%BE%D0%BB%D1%8B_%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%B0_%D0%9C%D1%83%D1%82%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/%D0%A4%D1%83%D0%BC%D0%B0%D1%80%D0%BE%D0%BB%D1%8B_%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%B0_%D0%9C%D1%83%D1%82%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for fumarole",
+        "caption": "",
+        "credit": "Nimuel23",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:%D0%A4%D1%83%D0%BC%D0%B0%D1%80%D0%BE%D0%BB%D1%8B_%D0%B2%D1%83%D0%BB%D0%BA%D0%B0%D0%BD%D0%B0_%D0%9C%D1%83%D1%82%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9.jpg",
+        "src": "commons",
+        "w": 1920,
+        "h": 1440
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Fumaroles_of_Furnas_Lake_3.jpg/960px-Fumaroles_of_Furnas_Lake_3.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Fumaroles_of_Furnas_Lake_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for fumarole",
+        "caption": "",
+        "credit": "Simiprof",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Fumaroles_of_Furnas_Lake_3.jpg",
+        "src": "commons",
+        "w": 4080,
+        "h": 1836
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Fumaroles_of_Furnas_Lake_1.jpg/960px-Fumaroles_of_Furnas_Lake_1.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Fumaroles_of_Furnas_Lake_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for fumarole",
+        "caption": "",
+        "credit": "Simiprof",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Fumaroles_of_Furnas_Lake_1.jpg",
+        "src": "commons",
+        "w": 4080,
+        "h": 1836
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Fumarole_in_Tateyama_20070730_141318.jpg/960px-Fumarole_in_Tateyama_20070730_141318.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Fumarole_in_Tateyama_20070730_141318.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for fumarole",
+        "caption": "",
+        "credit": "Ka23 13",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Fumarole_in_Tateyama_20070730_141318.jpg",
+        "src": "commons",
+        "w": 3072,
+        "h": 1728
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Fumaroles_of_Furnas_Lake_2.jpg/960px-Fumaroles_of_Furnas_Lake_2.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Fumaroles_of_Furnas_Lake_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for fumarole",
+        "caption": "",
+        "credit": "Simiprof",
+        "license": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Fumaroles_of_Furnas_Lake_2.jpg",
+        "src": "commons",
+        "w": 4080,
+        "h": 1836
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Mt_Redoubt_2009-03-21_1237756418_ak231.JPG/960px-Mt_Redoubt_2009-03-21_1237756418_ak231.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Mt_Redoubt_2009-03-21_1237756418_ak231.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for fumarole",
+        "caption": "",
+        "credit": "Cyrus Read, AVO/USGS",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Mt_Redoubt_2009-03-21_1237756418_ak231.JPG",
+        "src": "commons",
+        "w": 4288,
+        "h": 2848
+      }
+    ],
+    "drill": {
+      "wrongDefs": [],
+      "wrongWords": [],
+      "blanks": [],
+      "uses": [],
+      "models": []
+    },
+    "confusables": [],
+    "made": {
+      "by": "free",
+      "at": "2026-12-06T12:00:00.000Z"
+    },
+    "level": 0,
+    "card": null,
+    "due": null,
+    "reviews": 0,
+    "upStreak": 0,
+    "seenRewards": [],
+    "retired": false,
+    "savedAt": "2026-12-06T12:07:00.000Z",
+    "updatedAt": "2026-12-06T12:07:00.000Z",
+    "quotes": []
+  },
+  {
+    "id": "gnomon",
+    "head": "gnomon",
+    "asLooked": "gnomon",
+    "forms": [
+      "gnomons"
+    ],
+    "kind": "word",
+    "lang": "French",
+    "topic": null,
+    "pos": "noun",
+    "sense": {
+      "text": "An object such as a pillar or a rod that is used to tell time by the shadow it casts when the sun shines on it, especially the pointer on a sundial.",
+      "src": "freedict"
+    },
+    "otherSenses": [
+      {
+        "pos": "noun",
+        "text": "An object such as a pillar used by an observer to calculate the meridian altitude of the sun (that is, the altitude of the sun when it reaches the observer's meridian), for the purpose of determining the observer's latitude.",
+        "src": "freedict"
+      },
+      {
+        "pos": "noun",
+        "text": "The index of the hour circle of a globe.",
+        "src": "freedict"
+      },
+      {
+        "pos": "noun",
+        "text": "A plane figure formed by removing a parallelogram from a corner of a larger parallelogram.",
+        "src": "freedict"
+      },
+      {
+        "pos": "noun",
+        "text": "(by extension) A number representing the increment between two figurate numbers.",
+        "src": "freedict"
+      }
+    ],
+    "literal": null,
+    "say": {
+      "respell": "",
+      "ipa": "/-mən/",
+      "audio": null,
+      "audioSrc": null
+    },
+    "origin": {
+      "text": "Borrowed from French gnomon, or directly from its etymon Latin gnōmōn, or directly from its etymon Ancient Greek γνώμων (gnṓmōn, “discerner, interpreter; carpenter’s square; gnomon of a sundial; (geometry) gnomon”), from γιγνώσκω (gignṓskō, “to be aware of; to perceive; to know”), ultimately from Proto-Indo-European *ǵneh₃- (“to know”); the word is thus related to know.",
+      "src": "wiktionary",
+      "firstUse": null,
+      "firstUseSrc": null
+    },
+    "root": null,
+    "related": [],
+    "facts": [],
+    "examples": [],
+    "seen": null,
+    "picture": {
+      "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Alkerton_StMichaelAA_gnomon_SSE.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Alkerton_StMichaelAA_gnomon_SSE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "A picture for gnomon",
+      "caption": "",
+      "credit": "Motacilla",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Alkerton_StMichaelAA_gnomon_SSE.jpg",
+      "src": "commons",
+      "w": 720,
+      "h": 1280
+    },
+    "pictureChoices": [
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Alkerton_StMichaelAA_gnomon_SSE.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Alkerton_StMichaelAA_gnomon_SSE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gnomon",
+        "caption": "",
+        "credit": "Motacilla",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Alkerton_StMichaelAA_gnomon_SSE.jpg",
+        "src": "commons",
+        "w": 720,
+        "h": 1280
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Kineton_StPeter_gnomon_west.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Kineton_StPeter_gnomon_west.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gnomon",
+        "caption": "",
+        "credit": "Motacilla",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Kineton_StPeter_gnomon_west.jpg",
+        "src": "commons",
+        "w": 853,
+        "h": 1280
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Gnomon_babylonien.png/960px-Gnomon_babylonien.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Gnomon_babylonien.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gnomon",
+        "caption": "",
+        "credit": "Aubry Gérard",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Gnomon_babylonien.png",
+        "src": "commons",
+        "w": 2098,
+        "h": 1145
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Kineton_StPeter_gnomon_SW.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Kineton_StPeter_gnomon_SW.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gnomon",
+        "caption": "",
+        "credit": "Motacilla",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Kineton_StPeter_gnomon_SW.jpg",
+        "src": "commons",
+        "w": 853,
+        "h": 1280
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Gnomon_d%27Anaximandre.png/960px-Gnomon_d%27Anaximandre.png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Gnomon_d%27Anaximandre.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gnomon",
+        "caption": "",
+        "credit": "Aubry Gérard",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Gnomon_d%27Anaximandre.png",
+        "src": "commons",
+        "w": 2098,
+        "h": 1145
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Alkerton_StMichaelAA_gnomon_south.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Alkerton_StMichaelAA_gnomon_south.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gnomon",
+        "caption": "",
+        "credit": "Motacilla",
+        "license": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Alkerton_StMichaelAA_gnomon_south.jpg",
+        "src": "commons",
+        "w": 853,
+        "h": 1280
+      }
+    ],
+    "drill": {
+      "wrongDefs": [],
+      "wrongWords": [],
+      "blanks": [],
+      "uses": [],
+      "models": []
+    },
+    "confusables": [],
+    "made": {
+      "by": "free",
+      "at": "2026-12-06T12:00:00.000Z"
+    },
+    "level": 0,
+    "card": null,
+    "due": null,
+    "reviews": 0,
+    "upStreak": 0,
+    "seenRewards": [],
+    "retired": false,
+    "savedAt": "2026-12-06T12:08:00.000Z",
+    "updatedAt": "2026-12-06T12:08:00.000Z",
+    "quotes": []
+  },
+  {
+    "id": "gloaming",
+    "head": "gloaming",
+    "asLooked": "gloaming",
+    "forms": [
+      "gloamings"
+    ],
+    "kind": "word",
+    "lang": "Old English",
+    "topic": null,
+    "pos": "noun",
+    "sense": {
+      "text": "Twilight, as at early morning (dawn) or (especially) early evening; dusk.",
+      "src": "freedict"
+    },
+    "otherSenses": [
+      {
+        "pos": "noun",
+        "text": "Sullenness; melancholy.",
+        "src": "freedict"
+      }
+    ],
+    "literal": null,
+    "say": {
+      "respell": "",
+      "ipa": "/ˈɡləʊ.mɪŋ/",
+      "audio": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fc/En-us-gloaming.ogg/En-us-gloaming.ogg.mp3",
+      "audioSrc": "commons",
+      "audioCredit": "Dvortygirl",
+      "audioLicense": "CC BY-SA 3.0",
+      "audioPage": "https://commons.wikimedia.org/wiki/File:En-us-gloaming.ogg",
+      "audioChecked": "2026-12-06T12:00:00.000Z"
+    },
+    "origin": {
+      "text": "From Middle English gloming, from Old English glōmung, from Old English glōm (“twilight”). Related to glow.",
+      "src": "wiktionary",
+      "firstUse": null,
+      "firstUseSrc": null
+    },
+    "root": null,
+    "related": [],
+    "facts": [],
+    "examples": [
+      {
+        "text": "Your alarm bells, your alarm / They should be ringing, they should be ringing / This is the gloaming",
+        "src": "wiktionary",
+        "cite": "The Gloaming”, Hail to the Thief, 2003",
+        "year": "2003"
+      },
+      {
+        "text": "I clung to her nipples as she soared and swooped through the gloaming, scooping up insects, and I remember the shapes of things that she flew between, above, beneath.",
+        "src": "wiktionary",
+        "cite": "David Lodge, Thinks ..., 2001",
+        "year": "2001"
+      },
+      {
+        "text": "Where in purple hue, the hieland hills we view / And the moon coming out in the gloaming.",
+        "src": "wiktionary",
+        "cite": "c. 1841, Vocal Melodies of Scotland, 1841",
+        "year": "1841"
+      }
+    ],
+    "seen": null,
+    "picture": {
+      "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Summer_Gloaming_-_geograph.org.uk_-_466344.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Summer_Gloaming_-_geograph.org.uk_-_466344.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "A picture for gloaming",
+      "caption": "",
+      "credit": "Stuart Meek",
+      "license": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Summer_Gloaming_-_geograph.org.uk_-_466344.jpg",
+      "src": "commons",
+      "w": 640,
+      "h": 414
+    },
+    "pictureChoices": [
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/29/Gloaming.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Gloaming.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gloaming",
+        "caption": "",
+        "credit": "Unknown author Unknown author",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Gloaming.jpg",
+        "src": "commons",
+        "w": 601,
+        "h": 507
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Gloaming_1922_AJC_Craven_Plate_Randwick_Racecourse_Owner_George_D_Greenwood_Trainer_Richard_J_Mason.jpg/960px-Gloaming_1922_AJC_Craven_Plate_Randwick_Racecourse_Owner_George_D_Greenwood_Trainer_Richard_J_Mason.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Gloaming_1922_AJC_Craven_Plate_Randwick_Racecourse_Owner_George_D_Greenwood_Trainer_Richard_J_Mason.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gloaming",
+        "caption": "",
+        "credit": "Hall & Co Sydney",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Gloaming_1922_AJC_Craven_Plate_Randwick_Racecourse_Owner_George_D_Greenwood_Trainer_Richard_J_Mason.jpg",
+        "src": "commons",
+        "w": 3409,
+        "h": 2764
+      },
+      {
+        "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Randwick_Racecourse_Sydney_N.S.W._Champions_Beauford%2C_Eurythmic%2C_Cetigne%2C_Poitrel_and_Gloaming_1918_-_1922.jpg/960px-Randwick_Racecourse_Sydney_N.S.W._Champions_Beauford%2C_Eurythmic%2C_Cetigne%2C_Poitrel_and_Gloaming_1918_-_1922.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Randwick_Racecourse_Sydney_N.S.W._Champions_Beauford%2C_Eurythmic%2C_Cetigne%2C_Poitrel_and_Gloaming_1918_-_1922.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gloaming",
+        "caption": "",
+        "credit": "Hall & Co - Sydney",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Randwick_Racecourse_Sydney_N.S.W._Champions_Beauford,_Eurythmic,_Cetigne,_Poitrel_and_Gloaming_1918_-_1922.jpg",
+        "src": "commons",
+        "w": 5216,
+        "h": 1071
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Gloaming1915.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Gloaming1915.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gloaming",
+        "caption": "",
+        "credit": "Unknown author Unknown author",
+        "license": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Gloaming1915.jpg",
+        "src": "commons",
+        "w": 350,
+        "h": 272
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Summer_Gloaming_-_geograph.org.uk_-_466344.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Summer_Gloaming_-_geograph.org.uk_-_466344.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gloaming",
+        "caption": "",
+        "credit": "Stuart Meek",
+        "license": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Summer_Gloaming_-_geograph.org.uk_-_466344.jpg",
+        "src": "commons",
+        "w": 640,
+        "h": 414
+      },
+      {
+        "thumb": "https://upload.wikimedia.org/wikipedia/commons/5/55/Edinburgh_in_the_Gloaming_%28geograph_2168884%29.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Edinburgh_in_the_Gloaming_%28geograph_2168884%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "alt": "A picture for gloaming",
+        "caption": "",
+        "credit": "Anne Burgess",
+        "license": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Edinburgh_in_the_Gloaming_(geograph_2168884).jpg",
+        "src": "commons",
+        "w": 640,
+        "h": 465
+      }
+    ],
+    "drill": {
+      "wrongDefs": [],
+      "wrongWords": [],
+      "blanks": [],
+      "uses": [],
+      "models": []
+    },
+    "confusables": [],
+    "made": {
+      "by": "free",
+      "at": "2026-12-06T12:00:00.000Z"
+    },
+    "level": 0,
+    "card": null,
+    "due": null,
+    "reviews": 0,
+    "upStreak": 0,
+    "seenRewards": [],
+    "retired": false,
+    "savedAt": "2026-12-06T12:09:00.000Z",
+    "updatedAt": "2026-12-06T12:09:00.000Z",
+    "quotes": [
+      {
+        "text": "Your alarm bells, your alarm / They should be ringing, they should be ringing / This is the gloaming",
+        "word": "gloaming",
+        "cite": "The Gloaming”, Hail to the Thief, 2003",
+        "year": "2003"
+      },
+      {
+        "text": "I clung to her nipples as she soared and swooped through the gloaming, scooping up insects, and I remember the shapes of things that she flew between, above, beneath.",
+        "word": "gloaming",
+        "cite": "David Lodge, Thinks ..., 2001",
+        "year": "2001"
+      },
+      {
+        "text": "Where in purple hue, the hieland hills we view / And the moon coming out in the gloaming.",
+        "word": "gloaming",
+        "cite": "c. 1841, Vocal Melodies of Scotland, 1841",
+        "year": "1841"
+      }
+    ]
+  }
+]

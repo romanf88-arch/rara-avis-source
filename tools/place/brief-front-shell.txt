@@ -1,0 +1,11 @@
+Use your image generation tool to make one image. Do not search the web and do not write code.
+
+The attached image is the small room of a set of pictures, drawn straight from the front. Draw a bigger home for the same set, in exactly the same view and drawing style: soft warm colours, thin dark brown outlines, the same clean hand-drawn look, the same light from the upper left, the same kind of windows, windowsills, walls, and wooden floors.
+
+The home: {SUBJECT}
+
+The view is straight from the front, like a dollhouse with its front wall taken away. Every back wall faces the viewer squarely and is a flat rectangle. Each floor is a band along the bottom of its room, seen a little from above, and its back edge is one straight horizontal line where it meets the back wall. The outer side walls are seen at a slant at the left and right edges, as in the attached room. No furniture except what the description names as built in, no people, no text.
+
+The background outside the home must be fully transparent (a PNG with an alpha channel).
+
+Save the image as {ID}.png in the current working folder. Then reply with the full path of the file you saved.

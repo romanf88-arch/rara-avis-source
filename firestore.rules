@@ -1,0 +1,20 @@
+// Firestore rules for Rara Avis. This file is not published with the site.
+// It is published by pasting it into Firebase console > Firestore Database > Rules (SETUP.md, step 9).
+// Put your own account's id in the list, from Authentication > Users after your first sign-in. A second account of yours needs its id added.
+//
+// Each account can read and write only its own documents, and only the accounts in the list can use
+// the project at all. Without the list, anyone who signed in on the public site could store data here.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid && uid in ['YOUR-USER-ID'];
+    }
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+      match /{document=**} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+  }
+}

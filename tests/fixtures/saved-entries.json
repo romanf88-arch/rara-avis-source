@@ -1,0 +1,140 @@
+[
+  {
+    "id": "rara-avis",
+    "head": "rara avis",
+    "asLooked": "rarae aves",
+    "forms": [
+      "rarae aves"
+    ],
+    "kind": "phrase",
+    "lang": "Latin",
+    "topic": "language",
+    "pos": "noun",
+    "sense": {
+      "text": "a rare kind of person or thing",
+      "src": "ai"
+    },
+    "otherSenses": [],
+    "literal": {
+      "text": "rara: rare. avis: bird. The plural is rarae aves.",
+      "src": "wiktionary"
+    },
+    "say": {
+      "respell": "RAIR-uh AY-vis",
+      "ipa": "/ˌrɛərə ˈeɪvɪs/",
+      "audio": null,
+      "audioSrc": null
+    },
+    "origin": {
+      "text": "Borrowed unchanged from Latin rara avis, rare bird. It is a quotation from the sixth Satire of the Roman poet Juvenal: 'rara avis in terris, nigroque simillima cygno', a bird as rare upon the earth as a black swan.",
+      "src": "wiktionary",
+      "firstUse": "1607",
+      "firstUseSrc": "merriam-webster"
+    },
+    "root": "Latin avis",
+    "related": [
+      {
+        "word": "aviary",
+        "gloss": "a large cage or building for birds"
+      },
+      {
+        "word": "aviation",
+        "gloss": "flying, from the same Latin word for bird"
+      }
+    ],
+    "facts": [
+      {
+        "text": "Juvenal's rare bird was like a black swan, which to a Roman meant a thing that did not exist.",
+        "src": "wiktionary"
+      },
+      {
+        "text": "Europeans first saw real black swans in Australia in 1697.",
+        "src": "ai"
+      },
+      {
+        "text": "The English phrase rare bird is recorded earlier than the Latin one in English writing.",
+        "src": "wiktionary"
+      }
+    ],
+    "examples": [
+      {
+        "text": "A politician who admits a mistake is a rara avis.",
+        "src": "ai"
+      },
+      {
+        "text": "Editors like that were rarae aves even then.",
+        "src": "ai"
+      },
+      {
+        "text": "The shop is a rara avis, a bookseller that still repairs bindings.",
+        "src": "ai"
+      }
+    ],
+    "seen": null,
+    "picture": {
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Black_swan_%28Cygnus_atratus%29_Scottsdale.jpg/960px-Black_swan_%28Cygnus_atratus%29_Scottsdale.jpg",
+      "alt": "A black swan with a red bill swimming on rippled water",
+      "caption": "A black swan. Juvenal compared his rare bird to one.",
+      "credit": "Charles J. Sharp",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Black_swan_(Cygnus_atratus)_Scottsdale.jpg",
+      "src": "commons"
+    },
+    "drill": {
+      "wrongDefs": [
+        "the first among equals",
+        "a thing that must be present before something else can happen",
+        "a person who is no longer welcome"
+      ],
+      "wrongWords": [
+        "sine qua non",
+        "persona non grata",
+        "terra incognita"
+      ],
+      "blanks": [
+        "An honest memoir by a general is a ____.",
+        "A landlord who lowers the rent is a ____ in this city."
+      ],
+      "uses": [
+        {
+          "text": "A critic who praises his rivals is a rara avis.",
+          "ok": true,
+          "why": "Critics who do that are rare, which is the point of the phrase."
+        },
+        {
+          "text": "The rara avis of the committee chaired every meeting as its senior member.",
+          "ok": false,
+          "why": "The member who leads a group of equals is primus inter pares. A rara avis is someone rare."
+        },
+        {
+          "text": "A bus that runs on time is a rara avis in that town.",
+          "ok": true,
+          "why": "The phrase fits a thing as well as a person."
+        },
+        {
+          "text": "Sparrows are a rara avis here, and you see hundreds every day.",
+          "ok": false,
+          "why": "Something seen in the hundreds every day is common, not rare."
+        }
+      ],
+      "models": [
+        "A quiet restaurant in that part of town is a rara avis.",
+        "She was that rara avis, a boss who listened."
+      ]
+    },
+    "confusables": [],
+    "made": {
+      "by": "seed",
+      "at": "2026-12-04T00:00:00.000Z"
+    },
+    "level": 0,
+    "card": null,
+    "due": null,
+    "reviews": 0,
+    "upStreak": 0,
+    "seenRewards": [],
+    "retired": false,
+    "savedAt": "2026-12-03T18:05:00.000Z",
+    "updatedAt": "2026-12-03T18:05:00.000Z"
+  }
+]

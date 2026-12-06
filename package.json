@@ -1,0 +1,20 @@
+{
+  "name": "rara-avis",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dictionary and vocabulary study app",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "build": "node tools/build.mjs"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "ts-fsrs": "^6.0.1"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "fake-indexeddb": "^6.2.8"
+  }
+}

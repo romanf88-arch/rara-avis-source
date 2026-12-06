@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Four tiles on a wall: three still blue and white, one known and in color. -->
+  <rect width="512" height="512" fill="#D3DAE8"/>
+  <rect x="64" y="64" width="184" height="184" rx="10" fill="#1B3C9E"/>
+  <rect x="264" y="64" width="184" height="184" rx="10" fill="#FFFFFF"/>
+  <rect x="64" y="264" width="184" height="184" rx="10" fill="#FFFFFF"/>
+  <rect x="264" y="264" width="184" height="184" rx="10" fill="#F2C230"/>
+  <path d="M310 358l34 34 62-74" fill="none" stroke="#131A2C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="112,196 140,140 175,118 208,112 200,154 208,196 160,184" fill="#FFFFFF"/>
+</svg>

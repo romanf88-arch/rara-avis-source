@@ -1,0 +1,1624 @@
+{
+  "items": [
+    {
+      "id": "room",
+      "name": "the small room",
+      "draw": "a small empty room with pale pink walls and a wooden floor, one window with a deep windowsill in the back wall, left of the middle",
+      "from": 0,
+      "kind": "shell",
+      "fits": null,
+      "cls": 1,
+      "w": 1000,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "apartment",
+      "name": "the apartment",
+      "draw": "a small empty apartment: three rooms of the same size side by side, a living room on the left with pale pink walls, a study in the middle with pale green walls, and a bedroom on the right with pale blue walls, separated by thin inner walls with open doorways. Each room has one window with a deep windowsill near the left end of its back wall, like the window in the attached room, set high enough that a desk fits under it, so the right half of every back wall is plain wall. Wooden floors. The whole picture is about three times as wide as it is tall, each room has the same proportions as the attached room, and the two outer side walls are drawn exactly like the side walls of the attached room, with a flat ceiling line across the top",
+      "from": 0,
+      "kind": "shell",
+      "fits": null,
+      "cls": 1,
+      "w": 1000,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "apartment-large",
+      "name": "the large apartment",
+      "draw": "an empty apartment on two floors: two rooms of the same size on each floor. Downstairs a living room on the left and a kitchen on the right, with a built-in kitchen counter and a small stove along the right half of the kitchen's back wall; upstairs a bedroom on the left and a study on the right. A thick wooden floor between the two storeys, thin inner walls with open doorways, one window with a deep windowsill in the back wall of each room, wooden floors, and pale walls in a different soft colour in each room",
+      "from": 0,
+      "kind": "shell",
+      "fits": null,
+      "cls": 1,
+      "w": 1000,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "house",
+      "name": "the house",
+      "draw": "an empty two-storey house with a pitched tiled roof: three rooms of the same size on each floor (downstairs a study on the left, a living room in the middle, and a kitchen on the right with a built-in kitchen counter and a small stove along the right half of the kitchen's back wall; upstairs a bedroom on the left, a library in the middle, and a workroom on the right) and an attic room under the roof with a small round window. Thick wooden floors between the storeys, thin inner walls with open doorways, one window with a deep windowsill in the middle of the back wall of each room below the attic, set high enough that a desk fits under it, wooden floors, pale walls in a different soft colour in each room, and a narrow strip of green lawn with one round bush on each side of the house",
+      "from": 0,
+      "kind": "shell",
+      "fits": null,
+      "cls": 1,
+      "w": 1000,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "reader-floor",
+      "name": "you, reading on the floor",
+      "draw": "the same man as in the attached chair picture (short straight brown hair, no glasses, mustard cardigan, blue trousers, brown shoes), sitting on the floor with his legs crossed and his back to the viewer, reading a book, drawn with the same adult proportions and the same simple style as the attached chair picture",
+      "from": 0,
+      "kind": "reader",
+      "fits": null,
+      "cls": 1,
+      "w": 109,
+      "topic": "people",
+      "key": "magenta"
+    },
+    {
+      "id": "armchair",
+      "name": "an armchair",
+      "draw": "an armchair",
+      "from": 0,
+      "kind": "thing",
+      "fits": "small",
+      "cls": 3,
+      "w": 170,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "standing-lamp",
+      "name": "a standing lamp",
+      "draw": "a standing lamp",
+      "from": 0,
+      "kind": "thing",
+      "fits": "big",
+      "cls": 2,
+      "w": 85,
+      "topic": "technology",
+      "key": "magenta"
+    },
+    {
+      "id": "globe",
+      "name": "a globe on a wooden stand",
+      "draw": "a large globe on a tall wooden floor stand with three legs",
+      "from": 0,
+      "kind": "thing",
+      "fits": "small",
+      "cls": 3,
+      "w": 85,
+      "topic": "geography",
+      "key": "magenta"
+    },
+    {
+      "id": "fern",
+      "name": "a fern in a clay pot",
+      "draw": "a fern in a clay pot",
+      "from": 0,
+      "kind": "thing",
+      "fits": "small",
+      "cls": 1,
+      "w": 108,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "fig-tree",
+      "name": "a small fig tree in a large pot",
+      "draw": "a slender young fig tree, tall and narrow, in a large clay pot",
+      "from": 0,
+      "kind": "thing",
+      "fits": "big",
+      "cls": 3,
+      "w": 96,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "chest",
+      "name": "a chest of drawers",
+      "draw": "a chest of drawers",
+      "from": 0,
+      "kind": "thing",
+      "fits": "small",
+      "cls": 3,
+      "w": 170,
+      "topic": null,
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.3,
+          "y": 0.08,
+          "kind": "top"
+        },
+        {
+          "x": 0.7,
+          "y": 0.08,
+          "kind": "top"
+        }
+      ]
+    },
+    {
+      "id": "bookcase",
+      "name": "a tall bookcase full of books",
+      "draw": "a tall bookcase full of books",
+      "from": 0,
+      "kind": "thing",
+      "fits": "shelf",
+      "cls": 4,
+      "w": 165,
+      "topic": "literature",
+      "key": "magenta"
+    },
+    {
+      "id": "case-clock",
+      "name": "a tall wooden case clock",
+      "draw": "a tall wooden case clock",
+      "from": 0,
+      "kind": "thing",
+      "fits": "big",
+      "cls": 5,
+      "w": 105,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "cello",
+      "name": "a cello on a stand",
+      "draw": "a cello on a stand",
+      "from": 0,
+      "kind": "thing",
+      "fits": "big",
+      "cls": 4,
+      "w": 79,
+      "topic": "music",
+      "key": "magenta"
+    },
+    {
+      "id": "telescope",
+      "name": "a brass telescope on a wooden tripod",
+      "draw": "a brass telescope on a tall wooden tripod, seen from the side, pointing steeply up to the right, so the whole thing is tall and narrow",
+      "from": 0,
+      "kind": "thing",
+      "fits": "big",
+      "cls": 4,
+      "w": 104,
+      "topic": "science",
+      "key": "magenta"
+    },
+    {
+      "id": "easel",
+      "name": "an easel with a half-finished landscape",
+      "draw": "an easel with a half-finished landscape",
+      "from": 0,
+      "kind": "thing",
+      "fits": "big",
+      "cls": 3,
+      "w": 125,
+      "topic": "art",
+      "key": "magenta"
+    },
+    {
+      "id": "tea-table",
+      "name": "a small round table with a teapot and two cups",
+      "draw": "a small round table with a teapot and two cups",
+      "from": 0,
+      "kind": "thing",
+      "fits": "small",
+      "cls": 3,
+      "w": 116,
+      "topic": "food",
+      "key": "magenta"
+    },
+    {
+      "id": "cat",
+      "name": "a cat asleep on a round cushion",
+      "draw": "a cat asleep curled up on a round cushion",
+      "from": 0,
+      "kind": "thing",
+      "fits": "small",
+      "cls": 1,
+      "w": 85,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "spinning-wheel",
+      "name": "a wooden spinning wheel",
+      "draw": "a wooden spinning wheel, seen from the side so the whole wheel shows",
+      "from": 0,
+      "kind": "thing",
+      "fits": "small",
+      "cls": 3,
+      "w": 157,
+      "topic": "textiles",
+      "key": "magenta"
+    },
+    {
+      "id": "mannequin",
+      "name": "a dressmaker's form in a half-made dress",
+      "draw": "a dressmaker's form in a half-made dress",
+      "from": 0,
+      "kind": "thing",
+      "fits": "big",
+      "cls": 3,
+      "w": 124,
+      "topic": "clothing",
+      "key": "magenta"
+    },
+    {
+      "id": "boots",
+      "name": "a pair of leather boots",
+      "draw": "a pair of leather boots standing side by side",
+      "from": 0,
+      "kind": "thing",
+      "fits": "small",
+      "cls": 1,
+      "w": 54,
+      "topic": "clothing",
+      "key": "magenta"
+    },
+    {
+      "id": "map",
+      "name": "a framed old map",
+      "draw": "a framed old map",
+      "from": 0,
+      "kind": "thing",
+      "fits": "wall",
+      "cls": 2,
+      "w": 100,
+      "topic": "geography",
+      "key": "magenta"
+    },
+    {
+      "id": "portrait",
+      "name": "a framed portrait of a woman in a dark dress",
+      "draw": "a framed portrait of a woman in a dark dress",
+      "from": 0,
+      "kind": "thing",
+      "fits": "wall",
+      "cls": 2,
+      "w": 83,
+      "topic": "art",
+      "key": "magenta"
+    },
+    {
+      "id": "wall-clock",
+      "name": "a round wall clock",
+      "draw": "a round wall clock",
+      "from": 0,
+      "kind": "thing",
+      "fits": "wall",
+      "cls": 2,
+      "w": 60,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "hanging-plant",
+      "name": "a plant in a hanging pot",
+      "draw": "a trailing plant in a small pot hanging from a wall bracket",
+      "from": 0,
+      "kind": "thing",
+      "fits": "wall",
+      "cls": 1,
+      "w": 42,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "mirror",
+      "name": "a small round mirror in a gilt frame",
+      "draw": "a small round mirror in a gilt frame",
+      "from": 0,
+      "kind": "thing",
+      "fits": "wall",
+      "cls": 2,
+      "w": 67,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "butterflies",
+      "name": "a glass case of pinned butterflies",
+      "draw": "a glass case of pinned butterflies",
+      "from": 0,
+      "kind": "thing",
+      "fits": "wall",
+      "cls": 2,
+      "w": 91,
+      "topic": "science",
+      "key": "green"
+    },
+    {
+      "id": "tapestry",
+      "name": "a small woven tapestry with birds",
+      "draw": "a small woven tapestry with birds",
+      "from": 0,
+      "kind": "thing",
+      "fits": "wall",
+      "cls": 4,
+      "w": 100,
+      "topic": "textiles",
+      "key": "magenta"
+    },
+    {
+      "id": "barometer",
+      "name": "a wooden barometer",
+      "draw": "a wooden barometer",
+      "from": 0,
+      "kind": "thing",
+      "fits": "wall",
+      "cls": 2,
+      "w": 50,
+      "topic": "science",
+      "key": "magenta"
+    },
+    {
+      "id": "sword",
+      "name": "a sword on a wall mount",
+      "draw": "a sword lying flat on a small wooden wall mount, the blade pointing right",
+      "from": 0,
+      "kind": "thing",
+      "fits": "wall",
+      "cls": 2,
+      "w": 100,
+      "topic": "war",
+      "key": "magenta"
+    },
+    {
+      "id": "violin",
+      "name": "a violin hung on the wall",
+      "draw": "a violin hanging upright on a wall",
+      "from": 0,
+      "kind": "thing",
+      "fits": "wall",
+      "cls": 2,
+      "w": 40,
+      "topic": "music",
+      "key": "magenta"
+    },
+    {
+      "id": "oil-lamp",
+      "name": "an oil lamp",
+      "draw": "an oil lamp",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 20,
+      "topic": "technology",
+      "key": "magenta"
+    },
+    {
+      "id": "inkwell",
+      "name": "an inkwell with a quill pen",
+      "draw": "an inkwell with a quill pen",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 15,
+      "topic": "language",
+      "key": "magenta"
+    },
+    {
+      "id": "book-stack",
+      "name": "a stack of three old books",
+      "draw": "a stack of three old books",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 45,
+      "topic": "literature",
+      "key": "magenta"
+    },
+    {
+      "id": "magnifier",
+      "name": "a magnifying glass on a sheet of notes",
+      "draw": "a magnifying glass lying on a sheet of notes",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 25,
+      "topic": "science",
+      "key": "magenta"
+    },
+    {
+      "id": "hourglass",
+      "name": "an hourglass",
+      "draw": "an hourglass",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 23,
+      "topic": "philosophy",
+      "key": "magenta"
+    },
+    {
+      "id": "microscope",
+      "name": "a small brass microscope",
+      "draw": "a small brass microscope",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 4,
+      "w": 20,
+      "topic": "medicine",
+      "key": "magenta"
+    },
+    {
+      "id": "flower-vase",
+      "name": "a vase of flowers",
+      "draw": "a vase of flowers",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 1,
+      "w": 44,
+      "topic": "nature",
+      "key": "green"
+    },
+    {
+      "id": "chess-set",
+      "name": "a chess set",
+      "draw": "a chess set",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 33,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "scales",
+      "name": "a small brass balance scale",
+      "draw": "a small brass balance scale",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 45,
+      "topic": "law",
+      "key": "magenta"
+    },
+    {
+      "id": "bread",
+      "name": "a loaf of bread and a wedge of cheese on a board",
+      "draw": "a loaf of bread and a wedge of cheese on a board",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 45,
+      "topic": "food",
+      "key": "magenta"
+    },
+    {
+      "id": "abacus",
+      "name": "a wooden abacus",
+      "draw": "a wooden abacus",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 38,
+      "topic": "mathematics",
+      "key": "magenta"
+    },
+    {
+      "id": "letters",
+      "name": "a bundle of letters tied with string",
+      "draw": "a bundle of letters tied with string, lying flat",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 1,
+      "w": 45,
+      "topic": "society",
+      "key": "magenta"
+    },
+    {
+      "id": "book-row",
+      "name": "a row of old leather-bound books",
+      "draw": "a short row of old leather-bound books standing upright, spines to the viewer",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 45,
+      "topic": "literature",
+      "key": "magenta"
+    },
+    {
+      "id": "ship-bottle",
+      "name": "a ship in a bottle",
+      "draw": "a ship in a bottle",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 45,
+      "topic": "sea",
+      "key": "magenta"
+    },
+    {
+      "id": "shells",
+      "name": "a small pile of seashells",
+      "draw": "a small pile of seashells",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 1,
+      "w": 32,
+      "topic": "sea",
+      "key": "magenta"
+    },
+    {
+      "id": "bust",
+      "name": "a small marble bust of a bearded man",
+      "draw": "a small marble bust of a bearded man",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 36,
+      "topic": "philosophy",
+      "key": "magenta"
+    },
+    {
+      "id": "music-box",
+      "name": "a wooden music box",
+      "draw": "a wooden music box",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 21,
+      "topic": "music",
+      "key": "magenta"
+    },
+    {
+      "id": "candlesticks",
+      "name": "a pair of brass candlesticks",
+      "draw": "a pair of brass candlesticks",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 45,
+      "topic": "religion",
+      "key": "magenta"
+    },
+    {
+      "id": "crystals",
+      "name": "a rock with purple crystals",
+      "draw": "a rock with purple crystals",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 25,
+      "topic": "geology",
+      "key": "green"
+    },
+    {
+      "id": "coins",
+      "name": "a small pile of old coins",
+      "draw": "a small pile of old gold and silver coins",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 1,
+      "w": 45,
+      "topic": "history",
+      "key": "magenta"
+    },
+    {
+      "id": "crown",
+      "name": "a gold crown on a red cushion",
+      "draw": "a gold crown on a red cushion",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 5,
+      "w": 45,
+      "topic": "government",
+      "key": "magenta"
+    },
+    {
+      "id": "heart-model",
+      "name": "an anatomical model of a heart",
+      "draw": "an anatomical model of a heart",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 20,
+      "topic": "medicine",
+      "key": "magenta"
+    },
+    {
+      "id": "temple-model",
+      "name": "a small model of a temple with columns",
+      "draw": "a small model of a temple with columns",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 2,
+      "w": 45,
+      "topic": "architecture",
+      "key": "magenta"
+    },
+    {
+      "id": "astrolabe",
+      "name": "a brass astrolabe",
+      "draw": "a brass astrolabe",
+      "from": 0,
+      "kind": "thing",
+      "fits": "top",
+      "cls": 4,
+      "w": 28,
+      "topic": "history",
+      "key": "magenta"
+    },
+    {
+      "id": "desk",
+      "name": "a writing desk",
+      "draw": "a plain wooden writing desk with nothing on it, standing against a wall",
+      "from": 0,
+      "kind": "thing",
+      "fits": "desk",
+      "cls": 3,
+      "w": 181,
+      "topic": null,
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.14,
+          "y": 0.1,
+          "kind": "top"
+        },
+        {
+          "x": 0.86,
+          "y": 0.1,
+          "kind": "top"
+        }
+      ],
+      "first": true
+    },
+    {
+      "id": "chair",
+      "name": "a chair with you reading in it",
+      "draw": "a plain wooden desk chair seen from behind, with a man in a mustard cardigan, short straight brown hair and blue trousers sitting on it with his back to the viewer, reading a book at a desk that is not shown",
+      "from": 0,
+      "kind": "thing",
+      "fits": "chair",
+      "cls": 2,
+      "w": 97,
+      "topic": "people",
+      "key": "magenta",
+      "first": true
+    },
+    {
+      "id": "bookshelf",
+      "name": "a bookshelf for your words",
+      "draw": "a tall wooden bookshelf with four completely empty shelves",
+      "from": 0,
+      "kind": "thing",
+      "fits": "shelf",
+      "cls": 3,
+      "w": 165,
+      "topic": "literature",
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.3,
+          "y": 0.275,
+          "kind": "word"
+        },
+        {
+          "x": 0.7,
+          "y": 0.275,
+          "kind": "word"
+        },
+        {
+          "x": 0.3,
+          "y": 0.465,
+          "kind": "word"
+        },
+        {
+          "x": 0.7,
+          "y": 0.465,
+          "kind": "word"
+        },
+        {
+          "x": 0.3,
+          "y": 0.665,
+          "kind": "word"
+        },
+        {
+          "x": 0.7,
+          "y": 0.665,
+          "kind": "word"
+        },
+        {
+          "x": 0.3,
+          "y": 0.865,
+          "kind": "word"
+        },
+        {
+          "x": 0.7,
+          "y": 0.865,
+          "kind": "word"
+        }
+      ],
+      "wordBox": {
+        "w": 0.36,
+        "h": 0.32
+      },
+      "first": true
+    },
+    {
+      "id": "rug",
+      "name": "a woven rug",
+      "draw": "a rectangular woven rug with a simple border pattern lying flat on a floor, seen from the front and a little from above, so it is a wide low shape",
+      "from": 0,
+      "kind": "thing",
+      "fits": "rug",
+      "cls": 2,
+      "w": 299,
+      "topic": "textiles",
+      "key": "magenta"
+    },
+    {
+      "id": "wall-shelf",
+      "name": "a small wall shelf for your words",
+      "draw": "a small empty wooden wall shelf with one board and two brackets, hanging on a wall",
+      "from": 0,
+      "kind": "thing",
+      "fits": "wall",
+      "cls": 2,
+      "w": 100,
+      "topic": null,
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.25,
+          "y": 0.12,
+          "kind": "word"
+        },
+        {
+          "x": 0.5,
+          "y": 0.12,
+          "kind": "word"
+        },
+        {
+          "x": 0.75,
+          "y": 0.12,
+          "kind": "word"
+        }
+      ],
+      "wordBox": {
+        "w": 0.23,
+        "h": 0.3
+      }
+    },
+    {
+      "id": "bed",
+      "name": "a bed",
+      "draw": "a low single wooden bed with a patterned quilt and a pillow, its long side against the back wall and a low headboard at the left end, seen from the side",
+      "from": 1,
+      "kind": "thing",
+      "fits": "bed",
+      "cls": 3,
+      "w": 219,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "sofa",
+      "name": "a sofa",
+      "draw": "a small two-seat sofa with cushions, facing the viewer",
+      "from": 1,
+      "kind": "thing",
+      "fits": "sofa",
+      "cls": 3,
+      "w": 249,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "wardrobe",
+      "name": "a wardrobe",
+      "draw": "a tall narrow wooden wardrobe with one closed door",
+      "from": 1,
+      "kind": "thing",
+      "fits": "big",
+      "cls": 4,
+      "w": 125,
+      "topic": "clothing",
+      "key": "magenta"
+    },
+    {
+      "id": "side-table",
+      "name": "a side table",
+      "draw": "a small square wooden side table with nothing on it",
+      "from": 1,
+      "kind": "thing",
+      "fits": "table",
+      "cls": 2,
+      "w": 94,
+      "topic": null,
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.5,
+          "y": 0.14,
+          "kind": "top"
+        }
+      ]
+    },
+    {
+      "id": "dining-table",
+      "name": "a dining table with two chairs",
+      "draw": "a small wooden dining table with nothing on it and one chair at each end, the chairs seen from the side",
+      "from": 1,
+      "kind": "thing",
+      "fits": "table",
+      "cls": 3,
+      "w": 329,
+      "topic": "food",
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.38,
+          "y": 0.22,
+          "kind": "top"
+        },
+        {
+          "x": 0.62,
+          "y": 0.22,
+          "kind": "top"
+        }
+      ]
+    },
+    {
+      "id": "dresser",
+      "name": "a dresser",
+      "draw": "a low wooden dresser with drawers and nothing on top",
+      "from": 1,
+      "kind": "thing",
+      "fits": "small",
+      "cls": 4,
+      "w": 170,
+      "topic": null,
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.2,
+          "y": 0.06,
+          "kind": "top"
+        },
+        {
+          "x": 0.5,
+          "y": 0.06,
+          "kind": "top"
+        },
+        {
+          "x": 0.8,
+          "y": 0.06,
+          "kind": "top"
+        }
+      ]
+    },
+    {
+      "id": "cabinet",
+      "name": "a glass cabinet for your words",
+      "draw": "a tall wooden display cabinet with glass doors and three empty shelves",
+      "from": 2,
+      "kind": "thing",
+      "fits": "big",
+      "cls": 4,
+      "w": 125,
+      "topic": null,
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.28,
+          "y": 0.265,
+          "kind": "word"
+        },
+        {
+          "x": 0.72,
+          "y": 0.265,
+          "kind": "word"
+        },
+        {
+          "x": 0.28,
+          "y": 0.47,
+          "kind": "word"
+        },
+        {
+          "x": 0.72,
+          "y": 0.47,
+          "kind": "word"
+        },
+        {
+          "x": 0.28,
+          "y": 0.675,
+          "kind": "word"
+        },
+        {
+          "x": 0.72,
+          "y": 0.675,
+          "kind": "word"
+        },
+        {
+          "x": 0.28,
+          "y": 0.88,
+          "kind": "word"
+        },
+        {
+          "x": 0.72,
+          "y": 0.88,
+          "kind": "word"
+        }
+      ],
+      "wordBox": {
+        "w": 0.34,
+        "h": 0.31
+      }
+    },
+    {
+      "id": "round-rug",
+      "name": "a round rug",
+      "draw": "a round braided rug lying flat on a floor, seen from the front and a little from above, so it is a wide low oval",
+      "from": 1,
+      "kind": "thing",
+      "fits": "rug",
+      "cls": 1,
+      "w": 245,
+      "topic": "textiles",
+      "key": "magenta"
+    },
+    {
+      "id": "runner-rug",
+      "name": "a long striped rug",
+      "draw": "a long striped rug lying flat on a floor, seen from the front and a little from above, so it is a wide low shape",
+      "from": 2,
+      "kind": "thing",
+      "fits": "rug",
+      "cls": 2,
+      "w": 333,
+      "topic": "textiles",
+      "key": "magenta"
+    },
+    {
+      "id": "street-ground",
+      "name": "the street",
+      "draw": "the ground of the street: pavement, kerb, and a cobbled road",
+      "from": 4,
+      "kind": "shell",
+      "fits": null,
+      "cls": 1,
+      "w": 1000,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "street-sky",
+      "name": "the sky",
+      "draw": "a soft sky, made by tools/place-sky.py",
+      "from": 4,
+      "kind": "shell",
+      "fits": null,
+      "cls": 1,
+      "w": 1000,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "townhouse",
+      "name": "a townhouse",
+      "draw": "a narrow three-storey townhouse painted soft blue, with a dark green front door with a fanlight and two stone steps, tall windows with white frames, and a flat roof behind a low parapet",
+      "from": 4,
+      "kind": "thing",
+      "fits": "plot",
+      "cls": 4,
+      "w": 831,
+      "topic": null,
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.1,
+          "y": 1,
+          "kind": "word"
+        },
+        {
+          "x": 0.9,
+          "y": 1,
+          "kind": "word"
+        }
+      ],
+      "wordBox": {
+        "w": 0.295,
+        "h": 0.442
+      },
+      "wordSize": "large"
+    },
+    {
+      "id": "bakery",
+      "name": "a bakery",
+      "draw": "a narrow two-storey bakery: a shop window showing loaves of bread and a glass door under a striped red and cream awning, and a flat above with two windows with flower boxes; a pitched tiled roof with a small chimney",
+      "from": 4,
+      "kind": "thing",
+      "fits": "plot",
+      "cls": 4,
+      "w": 1060,
+      "topic": "food",
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.1,
+          "y": 1,
+          "kind": "word"
+        },
+        {
+          "x": 0.9,
+          "y": 1,
+          "kind": "word"
+        }
+      ],
+      "wordBox": {
+        "w": 0.231,
+        "h": 0.347
+      },
+      "wordSize": "large"
+    },
+    {
+      "id": "cafe",
+      "name": "a cafe",
+      "draw": "a two-storey cafe with a wide window showing small round tables inside, a glass door, a dark red awning, and a flat above with two windows and a small balcony with plants; a pitched tiled roof",
+      "from": 4,
+      "kind": "thing",
+      "fits": "plot",
+      "cls": 4,
+      "w": 1118,
+      "topic": "food",
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.1,
+          "y": 1,
+          "kind": "word"
+        },
+        {
+          "x": 0.9,
+          "y": 1,
+          "kind": "word"
+        }
+      ],
+      "wordBox": {
+        "w": 0.219,
+        "h": 0.329
+      },
+      "wordSize": "large"
+    },
+    {
+      "id": "florist",
+      "name": "a flower shop",
+      "draw": "a narrow two-storey flower shop with a lilac-painted shopfront, buckets of flowers on low shelves under its window, and a flat above with one wide window; a pitched tiled roof with a chimney",
+      "from": 4,
+      "kind": "thing",
+      "fits": "plot",
+      "cls": 4,
+      "w": 1005,
+      "topic": "nature",
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.1,
+          "y": 1,
+          "kind": "word"
+        },
+        {
+          "x": 0.9,
+          "y": 1,
+          "kind": "word"
+        }
+      ],
+      "wordBox": {
+        "w": 0.244,
+        "h": 0.366
+      },
+      "wordSize": "large"
+    },
+    {
+      "id": "bookshop",
+      "name": "a bookshop",
+      "draw": "a two-storey bookshop with a deep green painted wooden shopfront, a wide shop window full of books on shelves, a wooden door, and a blank signboard above the window with no lettering; a flat above with two windows and a tiled roof with one dormer window",
+      "from": 4,
+      "kind": "thing",
+      "fits": "plot",
+      "cls": 5,
+      "w": 1346,
+      "topic": "literature",
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.1,
+          "y": 1,
+          "kind": "word"
+        },
+        {
+          "x": 0.9,
+          "y": 1,
+          "kind": "word"
+        }
+      ],
+      "wordBox": {
+        "w": 0.182,
+        "h": 0.273
+      },
+      "wordSize": "large"
+    },
+    {
+      "id": "clockmaker",
+      "name": "a clockmaker's shop",
+      "draw": "a narrow three-storey clockmaker's shop with a dark blue shopfront, a shop window full of clocks, a round clock hanging over the door, and two floors of windows above; a steep tiled roof",
+      "from": 4,
+      "kind": "thing",
+      "fits": "plot",
+      "cls": 5,
+      "w": 867,
+      "topic": "technology",
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.1,
+          "y": 1,
+          "kind": "word"
+        },
+        {
+          "x": 0.9,
+          "y": 1,
+          "kind": "word"
+        }
+      ],
+      "wordBox": {
+        "w": 0.283,
+        "h": 0.424
+      },
+      "wordSize": "large"
+    },
+    {
+      "id": "apothecary",
+      "name": "an apothecary",
+      "draw": "a two-storey apothecary with a cream stone front, a bay shop window with glass jars and bottles on shelves, a wooden door with a fanlight, and two windows above; a tiled roof with one dormer window",
+      "from": 4,
+      "kind": "thing",
+      "fits": "plot",
+      "cls": 5,
+      "w": 1226,
+      "topic": "medicine",
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.1,
+          "y": 1,
+          "kind": "word"
+        },
+        {
+          "x": 0.9,
+          "y": 1,
+          "kind": "word"
+        }
+      ],
+      "wordBox": {
+        "w": 0.2,
+        "h": 0.3
+      },
+      "wordSize": "large"
+    },
+    {
+      "id": "music-shop",
+      "name": "a music shop",
+      "draw": "a two-storey music shop with a burgundy shopfront, a shop window showing a violin, a guitar, and a trumpet, a wooden door, and a flat above with two arched windows; a flat roof behind a low parapet",
+      "from": 4,
+      "kind": "thing",
+      "fits": "plot",
+      "cls": 5,
+      "w": 1177,
+      "topic": "music",
+      "key": "magenta",
+      "holds": [
+        {
+          "x": 0.1,
+          "y": 1,
+          "kind": "word"
+        },
+        {
+          "x": 0.9,
+          "y": 1,
+          "kind": "word"
+        }
+      ],
+      "wordBox": {
+        "w": 0.208,
+        "h": 0.312
+      },
+      "wordSize": "large"
+    },
+    {
+      "id": "street-lamp",
+      "name": "a street lamp",
+      "draw": "an old cast-iron street lamp: a tall black post with a glass lantern on top",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-tall",
+      "cls": 1,
+      "w": 118,
+      "topic": "technology",
+      "key": "magenta"
+    },
+    {
+      "id": "double-lamp",
+      "name": "a double lamp post",
+      "draw": "a tall cast-iron lamp post with two glass lanterns hanging from a curved bar at the top",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-tall",
+      "cls": 2,
+      "w": 371,
+      "topic": "technology",
+      "key": "magenta"
+    },
+    {
+      "id": "street-tree",
+      "name": "a linden tree",
+      "draw": "a young linden tree in leaf with a straight trunk and a round crown, standing in a square iron grate set in the ground",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-tall",
+      "cls": 2,
+      "w": 560,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "cherry-tree",
+      "name": "a cherry tree in blossom",
+      "draw": "a young cherry tree in pink blossom with a straight trunk and a round crown, standing in a square iron grate set in the ground",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-tall",
+      "cls": 3,
+      "w": 537,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "cypress",
+      "name": "a cypress tree",
+      "draw": "a slender cypress tree in a large square stone planter",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-tall",
+      "cls": 2,
+      "w": 194,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "street-clock",
+      "name": "a street clock",
+      "draw": "a tall cast-iron street clock: a dark green post with a round two-faced clock on top",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-tall",
+      "cls": 3,
+      "w": 177,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "poster-column",
+      "name": "an advertising column",
+      "draw": "a round advertising column, dark green with a small domed top, covered in plain coloured posters with no writing or pictures on them",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-tall",
+      "cls": 2,
+      "w": 227,
+      "topic": "society",
+      "key": "magenta"
+    },
+    {
+      "id": "bench",
+      "name": "a park bench",
+      "draw": "a wooden park bench with cast-iron ends, its long side facing the viewer",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-low",
+      "cls": 1,
+      "w": 356,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "flower-tub",
+      "name": "a tub of flowers",
+      "draw": "a large wooden tub planted with flowers and a small round bush",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-low",
+      "cls": 1,
+      "w": 170,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "postbox",
+      "name": "a postbox",
+      "draw": "a red cast-iron pillar postbox with a domed top and a letter slot, with no lettering",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-low",
+      "cls": 1,
+      "w": 102,
+      "topic": "society",
+      "key": "magenta"
+    },
+    {
+      "id": "flower-cart",
+      "name": "a flower cart",
+      "draw": "a wooden flower seller's cart with two big spoked wheels and two handles, its bed full of buckets of flowers, its long side facing the viewer",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-low",
+      "cls": 2,
+      "w": 480,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "market-stall",
+      "name": "a market stall",
+      "draw": "a small wooden market stall with a striped canvas roof and crates of apples and vegetables on its counter",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-low",
+      "cls": 2,
+      "w": 412,
+      "topic": "food",
+      "key": "magenta"
+    },
+    {
+      "id": "fountain",
+      "name": "a fountain",
+      "draw": "a small round stone fountain: a wide basin with a top bowl on a pillar, and water falling from the bowl into the basin",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-low",
+      "cls": 3,
+      "w": 480,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "well",
+      "name": "a stone well",
+      "draw": "an old round stone well with a little wooden roof, a winch, and a bucket",
+      "from": 4,
+      "kind": "thing",
+      "fits": "kerb-low",
+      "cls": 3,
+      "w": 274,
+      "topic": null,
+      "key": "magenta"
+    },
+    {
+      "id": "statue-scholar",
+      "name": "a statue of a scholar",
+      "draw": "a stone statue of a scholar in a long robe reading a book, standing on a square stone plinth",
+      "from": 4,
+      "kind": "thing",
+      "fits": "monument",
+      "cls": 1,
+      "w": 127,
+      "topic": "philosophy",
+      "key": "magenta"
+    },
+    {
+      "id": "stone-lion",
+      "name": "a stone lion",
+      "draw": "a stone lion lying on a long stone plinth, its body seen from the side and its head turned to the viewer",
+      "from": 4,
+      "kind": "thing",
+      "fits": "monument",
+      "cls": 1,
+      "w": 300,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "sundial",
+      "name": "a sundial",
+      "draw": "a stone sundial: a bronze dial on a short carved stone pillar",
+      "from": 4,
+      "kind": "thing",
+      "fits": "monument",
+      "cls": 1,
+      "w": 91,
+      "topic": "science",
+      "key": "magenta"
+    },
+    {
+      "id": "birdbath",
+      "name": "a birdbath",
+      "draw": "a stone birdbath: a shallow bowl on a carved pedestal, with a small bird on the rim",
+      "from": 4,
+      "kind": "thing",
+      "fits": "monument",
+      "cls": 1,
+      "w": 131,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "armillary",
+      "name": "an armillary sphere",
+      "draw": "a bronze armillary sphere (the rings of a celestial globe) on a stone pedestal",
+      "from": 4,
+      "kind": "thing",
+      "fits": "monument",
+      "cls": 1,
+      "w": 148,
+      "topic": "mathematics",
+      "key": "magenta"
+    },
+    {
+      "id": "obelisk",
+      "name": "a small obelisk",
+      "draw": "a small stone obelisk on a square base, with no writing",
+      "from": 4,
+      "kind": "thing",
+      "fits": "monument",
+      "cls": 1,
+      "w": 100,
+      "topic": "history",
+      "key": "magenta"
+    },
+    {
+      "id": "bronze-deer",
+      "name": "a bronze deer",
+      "draw": "a bronze statue of a deer standing on a low stone plinth, seen from the side",
+      "from": 4,
+      "kind": "thing",
+      "fits": "monument",
+      "cls": 1,
+      "w": 196,
+      "topic": "nature",
+      "key": "magenta"
+    },
+    {
+      "id": "urn",
+      "name": "a stone urn with ivy",
+      "draw": "a large stone garden urn on a pedestal, overflowing with ivy and white flowers",
+      "from": 4,
+      "kind": "thing",
+      "fits": "monument",
+      "cls": 1,
+      "w": 155,
+      "topic": "architecture",
+      "key": "magenta"
+    },
+    {
+      "id": "anchor",
+      "name": "an old anchor",
+      "draw": "an old black iron ship's anchor standing upright on a low stone plinth",
+      "from": 4,
+      "kind": "thing",
+      "fits": "monument",
+      "cls": 1,
+      "w": 209,
+      "topic": "sea",
+      "key": "magenta"
+    },
+    {
+      "id": "poet-bust",
+      "name": "a bust of a poet",
+      "draw": "a marble bust of a poet with a laurel wreath, on a tall round stone column",
+      "from": 4,
+      "kind": "thing",
+      "fits": "monument",
+      "cls": 1,
+      "w": 100,
+      "topic": "literature",
+      "key": "magenta"
+    },
+    {
+      "id": "walker-1",
+      "name": "a woman with a basket of bread",
+      "draw": "a woman in a long green coat carrying a basket of bread on her arm",
+      "from": 4,
+      "kind": "person",
+      "fits": null,
+      "cls": 1,
+      "w": 169,
+      "topic": "people",
+      "key": "magenta"
+    },
+    {
+      "id": "walker-2",
+      "name": "a man with a walking stick",
+      "draw": "an older man in a brown jacket and a flat cap, with a walking stick",
+      "from": 4,
+      "kind": "person",
+      "fits": null,
+      "cls": 1,
+      "w": 181,
+      "topic": "people",
+      "key": "magenta"
+    },
+    {
+      "id": "walker-3",
+      "name": "a man walking his dog",
+      "draw": "a man in a blue coat walking a small brown dog on a lead, the dog walking ahead of him",
+      "from": 4,
+      "kind": "person",
+      "fits": null,
+      "cls": 1,
+      "w": 357,
+      "topic": "people",
+      "key": "magenta"
+    },
+    {
+      "id": "walker-4",
+      "name": "a woman with a red umbrella",
+      "draw": "a young woman in a yellow raincoat holding a closed red umbrella",
+      "from": 4,
+      "kind": "person",
+      "fits": null,
+      "cls": 1,
+      "w": 165,
+      "topic": "people",
+      "key": "magenta"
+    },
+    {
+      "id": "walker-5",
+      "name": "a boy with a toy boat",
+      "draw": "a boy in shorts and a striped shirt carrying a toy sailboat",
+      "from": 4,
+      "kind": "person",
+      "fits": null,
+      "cls": 1,
+      "w": 169,
+      "topic": "people",
+      "key": "magenta"
+    },
+    {
+      "id": "walker-6",
+      "name": "a postwoman",
+      "draw": "a postwoman in a navy uniform with a leather bag over her shoulder",
+      "from": 4,
+      "kind": "person",
+      "fits": null,
+      "cls": 1,
+      "w": 167,
+      "topic": "people",
+      "key": "magenta"
+    }
+  ]
+}

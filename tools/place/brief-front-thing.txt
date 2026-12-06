@@ -1,0 +1,9 @@
+Use your image generation tool to make one image. Do not search the web and do not write code.
+
+The attached image is an empty room drawn straight from the front. Draw one object for that room, in exactly the same view and drawing style: seen straight from the front and a little from above, facing the viewer squarely, with no turn to either side and no isometric angle. The bottom of the object (its feet or base) sits on one straight horizontal line. Soft warm colours, thin dark brown outlines, the same clean hand-drawn look and the same light from the upper left.
+
+The object: {SUBJECT}. One object only, alone, with nothing around it: no floor, no wall, no shadow outside the object, no text.
+
+The background must be fully transparent (a PNG with an alpha channel).
+
+Save the image as {ID}.png in the current working folder. Then reply with the full path of the file you saved.
