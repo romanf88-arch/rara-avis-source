@@ -160,6 +160,23 @@ test('the word he is looking at is spoken before the others', async () => {
   assert.deepEqual(await next({ ...r2.deps, first: 'happy' }), { id: 'torii', done: true }, 'a word with a recording is never spoken');
 });
 
+test('the words coming up in a study session are spoken first, a listed word he is meeting now included', async () => {
+  // A word from an added list got no file until it was met, and the session never asked for one, so a silent
+  // iPhone muted the computer voice in study.
+  const listed = checked('chatoyancy', { from: 'list', level: 0, savedAt: '2026-12-01T10:00:00.000Z' });
+  const next = checked('nilotic', { from: 'list', level: 0, savedAt: '2026-12-02T10:00:00.000Z' });
+  const other = checked('torii', { savedAt: '2026-12-03T10:00:00.000Z' });
+  assert.equal(needsSpeech(listed), false, 'in the background a listed word still waits until it is met');
+  assert.equal(needsSpeech(listed, { meeting: true }), true);
+  const r = rig({ entries: [listed, next, other] });
+  const first = ['chatoyancy', 'nilotic'];
+  assert.deepEqual(await speakNext({ ...r.deps, first }), { id: 'chatoyancy', done: true });
+  assert.deepEqual(await speakNext({ ...r.deps, first }), { id: 'nilotic', done: true });
+  assert.deepEqual(await speakNext({ ...r.deps, first }), { id: 'torii', done: true });
+  const alone = rig({ entries: [listed] });
+  assert.equal(await speakNext(alone.deps), null, 'not asked for when no session wants it');
+});
+
 test('three requests may go out at once, and the fourth waits until a minute has passed since the first', async () => {
   const { waitBeforeNext } = await import('../src/ai/speech.js');
   const t = NOW.getTime();

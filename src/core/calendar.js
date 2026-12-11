@@ -23,7 +23,7 @@ export function dayBefore(key) {
   return keyOf(new Date(y, m - 1, d - 1));
 }
 
-/** Add study time to today. `finished` is true when the session's queue was emptied. */
+/** Add study time to today. `finished` is true when the session ended: its queue was emptied, or he stopped after its minutes. */
 export function addStudy(days, now, seconds, finished = false) {
   const key = dayKey(now);
   const prev = days[key] || { seconds: 0, finished: false, repaired: false };

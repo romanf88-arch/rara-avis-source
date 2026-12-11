@@ -1,7 +1,7 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadScheduler } from '../src/core/schedule.js';
-import { startFlow, currentItem, answer, extendFlow, nextReward } from '../src/core/flow.js';
+import { startFlow, currentItem, answer, extendFlow, nextReward, timeUp, keepGoing, stopFlow } from '../src/core/flow.js';
 
 const NOW = new Date(2026, 11, 4, 9, 0);
 const later = (sec) => new Date(NOW.getTime() + sec * 1000);
@@ -168,4 +168,69 @@ test('an item shown as "read it again" is not graded and does not come back', ()
   assert.equal(currentItem(out.flow).entryId, 'b');
   assert.equal(out.entry.level, 3);
   assert.ok(out.entry.due, 'it gets a due date so it is seen again');
+});
+
+test('an answer is credited with the time since the last one, reading time included, but graded on its answer time', () => {
+  // Reading the feedback after an answer was once not counted, so the minutes fell far behind the clock.
+  const flow = startFlow({ items: [item('a'), item('b')], estSec: 40 }, NOW, 600);
+  const out = answer(flow, entry('a'), { ...RIGHT, ms: 8000, studyMs: 21000 }, later(21), OPTS);
+  assert.equal(out.addSec, 21);
+  assert.equal(out.flow.seconds, 21);
+  assert.equal(out.record.ms, 8000);
+  assert.equal(out.record.grade, 'good');
+  // A phone left on the table still counts no more than two minutes.
+  const idle = answer(flow, entry('a'), { ...RIGHT, ms: 8000, studyMs: 600000 }, later(600), OPTS);
+  assert.equal(idle.addSec, 120);
+});
+
+// A session does not end when its minutes are up. After the next answer it asks whether to keep going, and stopping
+// ends it with the words left still due.
+test('a session does not end at its minutes: the answer that reaches them raises the question', () => {
+  const flow = startFlow({ items: [item('a'), item('b'), item('c')], estSec: 60 }, NOW, 600);
+  const before = answer(flow, entry('a'), { ...RIGHT, studyMs: 15000 }, later(15), OPTS);
+  assert.equal(timeUp(before.flow), false, 'no question before its minutes');
+  const first = answer({ ...flow, seconds: 590 }, entry('a'), { ...RIGHT, studyMs: 15000 }, later(605), OPTS);
+  assert.equal(first.flow.seconds, 605);
+  assert.equal(first.flow.finishedAt, null, 'still open at 10 minutes');
+  assert.equal(timeUp(first.flow), true);
+  assert.equal(currentItem(first.flow).entryId, 'b');
+});
+
+test('keep going: the question is not asked again until the session has more minutes', () => {
+  const flow = startFlow({ items: [item('a'), item('b'), item('c'), item('d')], estSec: 80 }, NOW, 600);
+  const first = answer({ ...flow, seconds: 590 }, entry('a'), { ...RIGHT, studyMs: 15000 }, later(605), OPTS);
+  const going = keepGoing(first.flow);
+  assert.equal(timeUp(going), false);
+  const second = answer(going, entry('b'), { ...RIGHT, studyMs: 20000 }, later(625), OPTS);
+  assert.equal(timeUp(second.flow), false, 'asked once for these minutes');
+  assert.equal(second.flow.finishedAt, null);
+  // "5 more minutes" adds 300 seconds, so the question comes back when those are studied too.
+  const longer = { ...second.flow, budgetSec: second.flow.budgetSec + 300 };
+  const third = answer({ ...longer, seconds: 890 }, entry('c'), { ...RIGHT, studyMs: 15000 }, later(905), OPTS);
+  assert.equal(timeUp(third.flow), true);
+});
+
+test('stop: the session ends with words left, counts the time since the last answer, and 5 more minutes starts with them', () => {
+  const flow = startFlow({ items: [item('a'), item('b'), item('c')], estSec: 60 }, NOW, 600);
+  const first = answer({ ...flow, seconds: 590 }, entry('a'), { ...RIGHT, studyMs: 15000 }, later(605), OPTS);
+  const stopped = stopFlow(first.flow, later(615), 10000);
+  assert.ok(stopped.flow.finishedAt);
+  assert.equal(stopped.addSec, 10);
+  assert.equal(stopped.flow.seconds, 615);
+  assert.equal(stopped.flow.at, 1, 'the words not reached stay in the session');
+  assert.equal(timeUp(stopped.flow), false);
+  // A phone left on the question still counts no more than two minutes.
+  assert.equal(stopFlow(first.flow, later(1300), 700000).addSec, 120);
+  // Reopened with nothing new to add, it goes on from the words left.
+  const reopened = extendFlow(stopped.flow, []);
+  assert.equal(reopened.finishedAt, null);
+  assert.equal(currentItem(reopened).entryId, 'b');
+});
+
+test('no question when the last word is answered at the minutes: the session is done', () => {
+  const flow = startFlow({ items: [item('a')], estSec: 20 }, NOW, 600);
+  const last = answer({ ...flow, seconds: 590 }, entry('a'), { ...RIGHT, studyMs: 15000 }, later(605), OPTS);
+  assert.ok(last.flow.finishedAt);
+  assert.equal(timeUp(last.flow), false);
+  assert.equal(extendFlow(last.flow, []).finishedAt, last.flow.finishedAt, 'nothing left, so it stays done');
 });

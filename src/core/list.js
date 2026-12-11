@@ -96,6 +96,17 @@ export function ownSaved(entries) {
 }
 
 /**
+ * The last words he saved or looked up, newest first, for the opening screen: { entry, at } for a saved word and
+ * { word, at } for a lookup he did not save. A lookup of a word he has saved is left out.
+ */
+export function latestWords(entries, recent, n = 5) {
+  const saved = ownSaved(entries).filter((entry) => entry.savedAt).map((entry) => ({ entry, at: entry.savedAt }));
+  const heads = new Set(saved.map(({ entry }) => normalize(entry.head)));
+  const looked = (recent || []).filter((item) => !heads.has(normalize(item.word))).map((item) => ({ word: item.word, at: item.at }));
+  return [...saved, ...looked].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0)).slice(0, n);
+}
+
+/**
  * The background run: look up one listed word, let Gemini write what waits, pause, and repeat.
  * After the last lookup it goes on while Gemini still writes something, so the last listed words and
  * those left at the day's 60% are written too. `fillSome()` says whether it wrote anything or is busy.

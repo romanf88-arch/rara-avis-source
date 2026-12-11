@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseList, listedEntry, isListedWaiting, mergeLookup, lookUpNext, progressCounts, ownSaved, workThroughList, claim, redrawAfter, duplicateOf } from '../src/core/list.js';
+import { parseList, listedEntry, isListedWaiting, mergeLookup, lookUpNext, progressCounts, ownSaved, latestWords, workThroughList, claim, redrawAfter, duplicateOf } from '../src/core/list.js';
 import { needsRecording } from '../src/sources/recordings.js';
 import { needsSpeech } from '../src/ai/speech.js';
 import { newEntry, needsAi, validate } from '../src/core/entry.js';
@@ -325,4 +325,17 @@ test('when Wiktionary refuses for too many requests, the word keeps its place an
   assert.equal(result.failed, true);
   assert.equal(result.limited, true);
   assert.equal(t.calls.saved.length, 0);
+});
+
+test('the opening screen lists his last five words, saved and only looked up, newest first', () => {
+  const at = (h) => new Date(now.getTime() - h * 3600000).toISOString();
+  const entries = [
+    own('lambent', { savedAt: at(1) }), own('torii', { savedAt: at(5) }), own('nilotic', { savedAt: at(9) }),
+    own('koppie', { savedAt: at(30) }), { ...own('listed'), from: 'list', savedAt: at(0) },
+  ];
+  const recent = [{ word: 'crepuscular', at: at(2) }, { word: 'Torii', at: at(3) }, { word: 'susurrus', at: at(40) }];
+  const words = latestWords(entries, recent);
+  assert.deepEqual(words.map((w) => w.entry ? w.entry.head : w.word), ['lambent', 'crepuscular', 'torii', 'nilotic', 'koppie']);
+  assert.equal(words[1].entry, undefined, 'a lookup he did not save has no entry');
+  assert.equal(latestWords(entries, recent, 2).length, 2);
 });

@@ -185,6 +185,9 @@ label.lab { display: block; margin-bottom: var(--s1); }
 .gap { display: inline-block; width: 92px; border-bottom: 3px solid var(--accent); height: 22px; vertical-align: baseline; }
 .answer { height: 56px; width: 100%; padding: 0 var(--s4); background: var(--surface); border: 2px solid var(--accent); border-radius: var(--r-ctl); font-size: 22px; color: var(--text); }
 .choices { display: grid; gap: var(--s3); }
+/* Today's puzzle: four of his words, two to a row. After he answers they are shown, not tapped. */
+.puzzleopts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+.puzzleopts .choice { justify-content: center; text-align: center; overflow-wrap: anywhere; }
 .choice { display: flex; align-items: center; gap: var(--s3); min-height: 56px; width: 100%; padding: var(--s3) var(--s4); text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-ctl); }
 .choice[data-state="right"] { border-color: var(--text); background: var(--yellow); color: var(--on-yellow); font-weight: 700; }
 .choice[data-state="wrong"] { border-color: var(--no); color: var(--no); }

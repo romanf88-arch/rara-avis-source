@@ -1,17 +1,19 @@
 // The study session: one exercise at a time, feedback after each answer, and a summary at the end.
 // The rules live in core/flow.js. This file draws them and stores the result after every answer.
 import { h, cors, mount, icon, toast, rerender, whenText, sourceLine } from './dom.js';
-import { app, entryById, setMeta, currentAdjust, putEntry, placeNow, fillPlaceWords } from './state.js';
+import { app, entryById, setMeta, currentAdjust, putEntry, placeNow, fillPlaceWords, fillSpoken, speech, cannotBeSpoken } from './state.js';
 import { wordPoints } from '../core/place.js';
 import { earnedLine } from '../core/place-layout.js';
-import { canAsk, ask } from '../cloud/index.js';
+import { canAsk, ask, speechStatus } from '../cloud/index.js';
+import { needsSpeech } from '../ai/speech.js';
 import { checkRequest, readCheck, factsRequest, readFacts, pickPassageWords, passageRequest, readPassage } from '../ai/extras.js';
 import { passageBlock } from './passage.js';
 import { createLock } from '../core/busy.js';
 import { speak } from './speak.js';
-import { prepareSpoken } from './spoken.js';
+import { prepareSpoken, spokenUrl } from './spoken.js';
 import { buildSession, extendSession } from '../core/session.js';
-import { startFlow, currentItem, answer, extendFlow, nextReward } from '../core/flow.js';
+import { startFlow, currentItem, answer, extendFlow, nextReward, timeUp, keepGoing, stopFlow, ITEM_CAP_SECONDS } from '../core/flow.js';
+import { createStudyClock } from '../core/study-clock.js';
 import { checkTyped } from '../core/grading.js';
 import { addStudy, repair, streak, dayKey, setWords } from '../core/calendar.js';
 import { hasMaterial } from '../core/entry.js';
@@ -22,6 +24,39 @@ let ui = { key: null };
 function resetUi() {
   clearTimeout(ui.timer);
   ui = { key: null };
+}
+
+// ---------- the study clock ----------
+// The day's minutes count the time on screen in a session, from the end of one answer to the next, so reading
+// the feedback counts too (src/core/study-clock.js). The clock runs only while the study screen shows a
+// question or its feedback and the page is visible, and the bar at the top moves with it every second.
+let clock = null;
+let ticker = 0;
+const activeFlow = () => (app.flow && !app.flow.finishedAt && document.body.dataset.route === 'study' ? app.flow : null);
+function runClock() {
+  const now = performance.now();
+  if (!clock) clock = createStudyClock(now);
+  if (document.hidden) return;
+  clock.show(now);
+  if (!ticker) ticker = setInterval(tick, 1000);
+}
+function pauseClock() {
+  if (clock) clock.hide(performance.now());
+  clearInterval(ticker);
+  ticker = 0;
+}
+/** The session's seconds, with the time on the clock since the last answer (no more than one answer adds). */
+const liveSeconds = (flow) => flow.seconds + (clock ? Math.min(ITEM_CAP_SECONDS * 1000, clock.elapsed(performance.now())) / 1000 : 0);
+function tick() {
+  const flow = activeFlow();
+  if (!flow || document.hidden) return pauseClock();
+  paintBar(document.querySelector('.studybar'), flow);
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseClock();
+    else if (activeFlow()) runClock();
+  });
 }
 
 const shuffle = (list) => {
@@ -38,13 +73,35 @@ const median = (numbers) => {
   return sorted.length ? sorted[Math.floor(sorted.length / 2)] : null;
 };
 
+const barShare = (seconds, flow) => Math.round(Math.min(1, seconds / Math.max(1, flow.budgetSec)) * 100);
+// Past the session's minutes (he chose to keep going), the bar is full and shows the time alone.
+// Minutes and seconds, so the clock is seen to run.
+const clockText = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+const barText = (seconds, flow) => (seconds < flow.budgetSec
+  ? `${clockText(seconds)} of ${Math.round(flow.budgetSec / 60)}:00`
+  : clockText(seconds));
+
 function bar(flow) {
-  const share = Math.min(1, flow.seconds / Math.max(1, flow.budgetSec));
+  const seconds = liveSeconds(flow);
+  const share = barShare(seconds, flow);
   return h('div', { class: 'studybar' },
-    h('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Time studied', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(share * 100)) },
-      h('i', { style: `width: ${Math.round(share * 100)}%` })),
-    h('span', { class: 'small muted' }, `${Math.floor(flow.seconds / 60)} of ${Math.round(flow.budgetSec / 60)} minutes`),
+    h('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Time studied', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(share) },
+      h('i', { style: `width: ${share}%` })),
+    h('span', { class: 'small muted', style: 'font-variant-numeric: tabular-nums' }, barText(seconds, flow)),
     h('a', { class: 'iconbtn ui-press ui-press--surface ui-focus', href: '#today', 'aria-label': 'Leave the session. You can continue later.' }, icon('close')));
+}
+
+/** Move the bar to the time now, without drawing the screen again. */
+function paintBar(el, flow) {
+  if (!el) return;
+  const seconds = liveSeconds(flow);
+  const share = barShare(seconds, flow);
+  const progress = el.querySelector('.progress');
+  const fill = el.querySelector('.progress i');
+  const text = el.querySelector('.small');
+  if (progress) progress.setAttribute('aria-valuenow', String(share));
+  if (fill) fill.style.width = `${share}%`;
+  if (text) text.textContent = barText(seconds, flow);
 }
 
 /** A sentence with ____ drawn as a gap. */
@@ -68,7 +125,9 @@ const answering = createLock();
  * A second tap or Enter while the first answer is being saved is ignored.
  */
 function commit(entry, result, extra = {}) {
-  return answering.run(() => saveAnswer(entry, result, extra))
+  // The study time for this answer: the time on screen since the last one, feedback reading included.
+  const studyMs = clock ? clock.take(performance.now()) : undefined;
+  return answering.run(() => saveAnswer(entry, { ...result, studyMs }, extra))
     .catch(() => toast('That answer could not be saved. Try it again.'));
 }
 
@@ -95,10 +154,8 @@ async function saveAnswer(shown, result, extra) {
     const typical = median(times);
     if (typical) pace = { ...app.pace, [item.exercise]: Math.min(120, Math.max(3, Math.round(typical))) };
   }
-  const goal = app.settings.dailyMinutes * 60;
-  // The day's word points for the place game are worked out after each answer and saved with it.
   const after = app.entries.map((e) => (e.id === updated.id ? updated : e));
-  const days = setWords(repair(addStudy(app.days, now, out.addSec, Boolean(out.flow.finishedAt)), now, goal), now, wordPoints(after, now), goal);
+  const days = dayAfter(now, out.addSec, Boolean(out.flow.finishedAt), after);
   // The entry, the answer record, the minutes, and the place in the session are saved together or not at all.
   const saved = await app.store.applyAnswer({ entry: updated, record: out.record, meta: { pace, days, session: out.flow } });
   const at = app.entries.findIndex((e) => e.id === updated.id);
@@ -118,6 +175,52 @@ async function saveAnswer(shown, result, extra) {
     ui = { ...ui, phase: 'feedback', result, reward, entryId: entry.id, item, record: out.record, ...extra };
   }
   rerender();
+}
+
+/** The days with `addSec` more study today. The day's word points for the place game are worked out and saved with them. */
+function dayAfter(now, addSec, finished, entries) {
+  const goal = app.settings.dailyMinutes * 60;
+  return setWords(repair(addStudy(app.days, now, addSec, finished), now, goal), now, wordPoints(entries, now), goal);
+}
+
+// ---------- when the session's minutes are up ----------
+// The session does not end when its minutes are up. After the next answer it asks whether to
+// keep going, and stopping saves the session as done. Every answer was already saved when it was given.
+
+function goOn() {
+  return answering.run(async () => {
+    await setMeta('session', keepGoing(app.flow));
+    resetUi();
+    rerender();
+  }).catch(() => toast('That could not be saved. Try it again.'));
+}
+
+function stopHere() {
+  return answering.run(async () => {
+    const now = new Date();
+    // Reading the last answer's feedback counts, as it would have with one more answer.
+    const studyMs = clock ? clock.take(performance.now()) : 0;
+    const out = stopFlow(app.flow, now, studyMs);
+    // The day is marked finished, so the opening screen says "Done for today".
+    const days = dayAfter(now, out.addSec, true, app.entries);
+    await setMeta('days', days);
+    await setMeta('session', out.flow);
+    resetUi();
+    preparePassage(out.flow);
+    fillPlaceWords();
+    rerender();
+  }).catch(() => toast('That could not be saved. Try it again.'));
+}
+
+/** The question, with the two answers. */
+function timeUpBlock(flow) {
+  const left = new Set(flow.items.slice(flow.at).map((item) => item.entryId)).size;
+  const minutes = Math.round(flow.budgetSec / 60);
+  return h('div', { class: 'stack' },
+    h('p', {}, `Your ${minutes} minutes are up. Your answers are saved, and ${left} ${left === 1 ? 'word is' : 'words are'} left.`),
+    h('div', { class: 'even' },
+      h('button', { type: 'button', class: 'btn secondary ui-press ui-press--surface ui-focus', onClick: goOn }, 'Keep going'),
+      h('button', { type: 'button', class: 'btn primary ui-press ui-press--on-dark ui-focus', dataset: { main: '1' }, onClick: stopHere }, 'Stop here')));
 }
 
 // ---------- what Gemini adds, when it can be reached ----------
@@ -177,6 +280,31 @@ function startCheck(entry) {
   });
 }
 
+// ---------- the sound of the words ----------
+// An iPhone in silent mode mutes the computer voice and plays sound files. So the words coming up in the session
+// are brought into memory, and Gemini is asked to say the ones this device has no file for, before they are shown.
+
+function soundAhead(flow) {
+  if (!app.settings.show.audio) return;
+  const ids = [...new Set(flow.items.slice(flow.at, flow.at + 3).map((item) => item.entryId))];
+  const need = ids.map((id) => entryById(id)).filter((entry) => entry && needsSpeech(entry, { meeting: true }) && !spokenUrl(entry));
+  if (!need.length) return;
+  Promise.all(need.map((entry) => prepareSpoken(entry))).then(() => {
+    const missing = need.filter((entry) => !spokenUrl(entry)).map((entry) => entry.id);
+    if (missing.length) fillSpoken(missing);
+  });
+}
+
+/** Play the word. If its Gemini sound is still on its way, say so, because a silent iPhone plays nothing until then. */
+function hear(entry) {
+  const used = speak(entry);
+  const coming = needsSpeech(entry, { meeting: true }) && !spokenUrl(entry) && speechStatus() === 'ok'
+    && !cannotBeSpoken(entry) && !speech.failed.has(entry.id);
+  if (used === 'voice' && coming) toast('Gemini is still making the sound for this word. Tap again in a moment.');
+}
+
+const speakerButton = (entry, style) => app.settings.show.audio && h('button', { type: 'button', class: 'speak ui-press ui-press--surface ui-focus', style, 'aria-label': `Hear ${entry.head}`, onClick: () => hear(entry) }, icon('speaker'));
+
 // ---------- the six exercises ----------
 
 function meet(entry, item) {
@@ -189,7 +317,7 @@ function meet(entry, item) {
       h('h1', { class: 'display' }, entry.head),
       h('div', { class: 'say' },
         h('p', {}, entry.pos && h('i', {}, entry.pos), entry.pos && h('br'), entry.say.respell, ' ', entry.say.ipa && h('span', { class: 'muted' }, entry.say.ipa)),
-        show.audio && h('button', { type: 'button', class: 'speak ui-press ui-press--surface ui-focus', 'aria-label': `Hear ${entry.head}`, onClick: () => speak(entry) }, icon('speaker')))),
+        show.audio && speakerButton(entry))),
     h('p', {}, entry.sense.text),
     entry.literal && h('p', { class: 'muted' }, entry.literal.text),
     entry.seen && entry.seen.sentence && h('div', { class: 'quote' }, h('p', { class: 'small muted' }, 'Where you read it'), h('p', {}, h('i', {}, entry.seen.sentence))),
@@ -369,7 +497,8 @@ function feedback(flow) {
     h('div', { class: 'pad stack entryin', 'aria-live': 'polite' },
       h('div', { class: 'result' },
         h('span', { class: `badge${result.right ? '' : ' no'}` }, icon(result.right ? 'check' : 'close')),
-        h('h1', { class: 'heading' }, head)),
+        h('h1', { class: 'heading' }, head),
+        speakerButton(entry, 'margin-left: auto')),
       item.exercise === 'judge' && h('div', { class: 'quote' },
         h('p', {}, h('i', {}, ui.use.text)),
         h('p', {}, `${ui.use.ok ? 'This use is correct.' : 'This use is not correct.'} ${ui.use.why}`)),
@@ -382,7 +511,9 @@ function feedback(flow) {
       !result.right && h('div', {}, h('p', {}, entry.sense.text), app.settings.show.picture && entry.picture && h('div', { class: 'picture', style: 'margin-top: 16px' }, h('img', { src: entry.picture.thumb, crossorigin: cors(entry.picture.thumb), alt: entry.picture.alt || '' }))),
       result.right && rewardBlock(entry, ui.reward),
       h('p', { class: 'small muted' }, comesBack)),
-    h('div', { class: 'foot' }, h('button', { type: 'button', class: 'btn primary ui-press ui-press--on-dark ui-focus', dataset: { main: '1' }, onClick: next }, 'Next')),
+    h('div', { class: 'foot' }, timeUp(flow)
+      ? timeUpBlock(flow)
+      : h('button', { type: 'button', class: 'btn primary ui-press ui-press--on-dark ui-focus', dataset: { main: '1' }, onClick: next }, 'Next')),
   ];
 }
 
@@ -393,6 +524,7 @@ function endScreen(flow) {
   const up = flow.moved.filter((m) => m.to > m.from);
   const minutes = Math.max(1, Math.round(flow.seconds / 60));
   const run = streak(app.days, now, goal);
+  const left = new Set(flow.items.slice(flow.at).map((item) => item.entryId)).size; // more than 0 only after Stop here
   const yesterdayFixed = Object.values(app.days).some((d) => d.repaired) && app.days[dayKey(new Date(now.getTime() - 86400000))] && app.days[dayKey(new Date(now.getTime() - 86400000))].repaired;
   return [
     h('div', { class: 'pad stack', style: 'padding-top: 24px' },
@@ -404,6 +536,7 @@ function endScreen(flow) {
         h('ul', {}, up.map((m) => h('li', {}, `${name(m.entryId)}, to level ${m.to}${m.to === 5 ? '. Its tile is now in full color.' : ''}`)))),
       flow.missed.length > 0 && h('div', {}, h('h2', { class: 'heading' }, 'To see again'),
         h('p', {}, flow.missed.map(name).join(', '))),
+      left > 0 && h('p', {}, `You stopped with ${left} ${left === 1 ? 'word' : 'words'} left. ${left === 1 ? 'It comes' : 'They come'} first if you choose 5 more minutes.`),
       app.passage && app.passage.day === flow.day
         ? passageBlock(app.passage)
         : passageBusy && h('p', { class: 'small muted', role: 'status' }, 'Today\u2019s passage is being written.')),
@@ -425,7 +558,9 @@ async function begin(arg) {
     const base = flow ? { items: flow.items, estSec: 0 } : { items: [], estSec: 0 };
     const longer = extendSession(base, { ...common, addSec: 300, doneIds: flow ? flow.doneIds : [] });
     const added = longer.items.slice(base.items.length);
-    if (!added.length) {
+    // Words left when he stopped come first, so there is something to study even when nothing new is added.
+    const left = flow ? flow.items.length - flow.at : 0;
+    if (!added.length && !left) {
       toast('There is nothing more to study right now.');
       location.replace('#today');
       return;
@@ -442,6 +577,7 @@ async function begin(arg) {
       flow = startFlow(session, now, app.settings.dailyMinutes * 60);
       await setMeta('session', flow);
       resetUi();
+      clock = createStudyClock(performance.now()); // a new session counts from now
     }
   }
   rerender();
@@ -464,6 +600,8 @@ export function renderStudy(root, arg) {
       h('a', { class: 'btn secondary ui-press ui-press--surface ui-focus', href: '#today' }, 'Back')));
     return;
   }
+  if (flow.finishedAt) pauseClock();
+  else runClock();
   if (ui.phase === 'feedback') {
     mount(root, feedback(flow));
     focusMain(root);
@@ -471,6 +609,13 @@ export function renderStudy(root, arg) {
   }
   if (flow.finishedAt) {
     mount(root, endScreen(flow));
+    focusMain(root);
+    return;
+  }
+  if (timeUp(flow)) {
+    // After a new word's "Got it", which has no feedback screen, or when he comes back to a session left at the question.
+    // At the foot, where the feedback screen shows it, so the two buttons are always in the same place.
+    mount(root, bar(flow), h('div', { class: 'foot entryin' }, timeUpBlock(flow)));
     focusMain(root);
     return;
   }
@@ -485,6 +630,7 @@ export function renderStudy(root, arg) {
   if (ui.key !== key) {
     clearTimeout(ui.timer);
     ui = { key, phase: 'question', startedMs: performance.now() };
+    soundAhead(flow);
   }
   // The same count the session builder uses: other entries that have a meaning to lend as wrong choices.
   const pool = app.entries.filter((other) => other.id !== entry.id && hasMaterial(other, 'meet')).length;

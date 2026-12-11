@@ -12,10 +12,13 @@ function voice(text) {
   utterance.rate = 0.9;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(utterance);
-  return true;
+  return 'voice';
 }
 
-/** Say the head word. Call from a click or key handler, because browsers block sound otherwise. */
+/**
+ * Say the head word. Call from a click or key handler, because browsers block sound otherwise.
+ * Returns 'file' when a sound file plays, 'voice' for the computer voice, or false when neither can play.
+ */
 export function speak(entry) {
   const recording = (entry.say && entry.say.audio) || spokenUrl(entry);
   if (!recording) return voice(entry.head);
@@ -23,7 +26,7 @@ export function speak(entry) {
     if (playing) playing.pause();
     playing = new Audio(recording);
     playing.play().catch(() => voice(entry.head));
-    return true;
+    return 'file';
   } catch {
     return voice(entry.head);
   }

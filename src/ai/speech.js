@@ -11,10 +11,13 @@ export function speechText(entry) {
   return String((entry && entry.head) || '').replace(/\s+/g, ' ').trim().slice(0, 80);
 }
 
-/** Does this saved word need a spoken file? It was checked for a recording and none was found. */
-export function needsSpeech(entry) {
-  // Speech requests are few (about 20 a day), so a listed word waits until he meets it in a session.
-  if (isUnmetListed(entry)) return false;
+/**
+ * Does this saved word need a spoken file? It was checked for a recording and none was found.
+ * `meeting`: the word is in the study session on screen, so a listed word he has not met yet counts too.
+ */
+export function needsSpeech(entry, { meeting = false } = {}) {
+  // Speech requests are few (about 20 a day), so in the background a listed word waits until he meets it in a session.
+  if (!meeting && isUnmetListed(entry)) return false;
   const say = (entry && entry.say) || {};
   return Boolean(say.audioChecked) && !say.audio && Boolean(speechText(entry));
 }
@@ -115,15 +118,20 @@ export function usable(bytes) {
  *   speak(text): resolves to a speech answer { mimeType, data }.
  *   keep(key, bytes): keeps the file.
  *   skip: a Set of names not to ask for again in this run.
- *   first: the id of the word on screen. It goes before the others, because he is waiting for it.
+ *   first: the id of the word on screen, or the ids of the words coming up in a study session, in order. They go
+ *     before the others, because he is waiting for them.
  *   began(id): called just before the request is sent.
  * Resolves to { id, done } for the word it handled, { id, failed, quota } when the request did not get
  * through, or null when no word needs a file or speech is not allowed now.
  */
 export async function speakNext({ entries, has, canSpeak, speak, keep, skip = new Set(), first = null, began = () => {} }) {
-  const waiting = entries.filter(needsSpeech).sort((a, b) => String(b.savedAt || '').localeCompare(String(a.savedAt || '')));
-  const wanted = waiting.findIndex((entry) => entry.id === first);
-  if (wanted > 0) waiting.unshift(...waiting.splice(wanted, 1));
+  // `first`: one id, or a list of ids in order (the words coming up in a study session). They go before the others.
+  const wanted = [].concat(first || []);
+  const rank = (entry) => (wanted.includes(entry.id) ? wanted.indexOf(entry.id) : wanted.length);
+  const waiting = entries
+    .filter((entry) => needsSpeech(entry, { meeting: wanted.includes(entry.id) }))
+    .sort((a, b) => String(b.savedAt || '').localeCompare(String(a.savedAt || '')))
+    .sort((a, b) => rank(a) - rank(b));
   let entry = null;
   for (const candidate of waiting) {
     const key = spokenKey(candidate);

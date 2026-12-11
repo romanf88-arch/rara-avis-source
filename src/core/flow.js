@@ -18,6 +18,9 @@ export function startFlow(session, now, budgetSec) {
 
 export const currentItem = (flow) => flow.items[flow.at] || null;
 
+/** The most one answer adds to the day's study time, in seconds. */
+export const ITEM_CAP_SECONDS = MAX_ITEM_SECONDS;
+
 /**
  * Apply one answer to the current item.
  * result: { right, hint, slip, ms } for a question, or { met: true, ms } after meeting a new word.
@@ -28,7 +31,9 @@ export const currentItem = (flow) => flow.items[flow.at] || null;
  */
 export function answer(flow, entry, result, now, { adjust, retention = 0.9, medianMs }) {
   const item = flow.items[flow.at];
-  const addSec = Math.min(MAX_ITEM_SECONDS, Math.max(0, Math.round((result.ms || 0) / 1000)));
+  // The study time is result.studyMs: the time on screen since the last answer, so reading its feedback counts
+  // (src/core/study-clock.js). result.ms, the time to answer, still sets the grade.
+  const addSec = Math.min(MAX_ITEM_SECONDS, Math.max(0, Math.round((result.studyMs ?? result.ms ?? 0) / 1000)));
   const next = {
     ...flow,
     at: flow.at + 1,
@@ -67,13 +72,37 @@ export function answer(flow, entry, result, now, { adjust, retention = 0.9, medi
     }
     if (!result.right) next.items = requeue(flow.items, item, flow.at);
   }
+  // The session ends by itself only when its words run out. When its minutes are studied, timeUp() asks him
+  // whether to keep going or stop.
   if (next.at >= next.items.length) next.finishedAt = now.toISOString();
   return { flow: next, entry: updated, record, addSec };
 }
 
-/** "5 more minutes": add items to the end and reopen the flow. */
+/**
+ * True when the session's minutes are studied and words are left, and he has not yet chosen to keep going for
+ * these minutes. Seconds grow only with answers, so this turns true right after the answer that reaches them.
+ */
+export function timeUp(flow) {
+  return Boolean(flow.budgetSec) && !flow.finishedAt && flow.at < flow.items.length
+    && flow.seconds >= flow.budgetSec && flow.keptGoingAt !== flow.budgetSec;
+}
+
+/** He chose to keep going: no question again until the session has more minutes ("5 more minutes"). */
+export const keepGoing = (flow) => ({ ...flow, keptGoingAt: flow.budgetSec });
+
+/**
+ * He chose to stop. The words not reached stay in the session, and stay due. `studyMs` is the time on screen
+ * since the last answer (reading its feedback), counted like an answer's. Returns { flow, addSec }.
+ */
+export function stopFlow(flow, now, studyMs = 0) {
+  const addSec = Math.min(MAX_ITEM_SECONDS, Math.max(0, Math.round(studyMs / 1000)));
+  return { flow: { ...flow, seconds: flow.seconds + addSec, finishedAt: now.toISOString() }, addSec };
+}
+
+/** "5 more minutes": add items to the end and reopen the flow, which then goes on from the words not reached. */
 export function extendFlow(flow, items) {
-  return { ...flow, items: [...flow.items, ...items], finishedAt: items.length ? null : flow.finishedAt };
+  const open = items.length > 0 || flow.at < flow.items.length;
+  return { ...flow, items: [...flow.items, ...items], finishedAt: open ? null : flow.finishedAt };
 }
 
 /**

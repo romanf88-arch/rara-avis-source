@@ -41,6 +41,7 @@ export const app = {
   listRoute: 'today', lastEntryId: null, libraryBy: 'all', librarySearch: '',
   lookups: new Map(),
   passage: null, // today's passage, kept on this device
+  puzzle: null, // today's puzzle on the opening screen and his answer, kept on this device
   inFlight: new Set(), // ids of saved entries whose full text Gemini is writing right now
   place: { events: [], words: {} }, // the place game: purchases and the things from words (synced)
 };
@@ -59,6 +60,7 @@ export async function reload() {
   app.recent = (await s.getMeta('recent', [])).filter((r) => Date.now() - new Date(r.at).getTime() < THIRTY_DAYS);
   app.log = await s.recentLog(200);
   app.passage = await s.getMeta('passage', null);
+  app.puzzle = await s.getMeta('puzzle', null);
   app.place = readPlace(await s.getMeta('place', null));
 }
 
@@ -233,7 +235,7 @@ export async function fillRecordings() {
 /** What the entry screen shows about spoken files: the word being spoken now, and the words whose request failed. */
 export const speech = { nowId: null, failed: new Set() };
 let speaking = false;
-let wantedFirst = null; // the word on screen, which goes before the others
+let wantedFirst = null; // the word on screen, or the words coming up in a study session, which go before the others
 let retry = null;
 const sentAt = []; // when each speech request went out, for the three-a-minute limit
 const unspeakable = new Set(); // names of files that came back unusable; not asked for again until the app restarts
@@ -243,7 +245,7 @@ export const cannotBeSpoken = (entry) => unspeakable.has(spokenKey(entry));
 
 /**
  * Have Gemini say each saved word that has no recording, and keep the file on this device. The word on
- * screen (firstId) goes first, then the newest saved. Google allows three speech requests a minute on
+ * screen (firstId: an id, or a list of ids in order) goes first, then the newest saved. Google allows three speech requests a minute on
  * the free plan: three go out at once, and a later one waits its turn (waitBeforeNext).
  */
 export async function fillSpoken(firstId = null) {
