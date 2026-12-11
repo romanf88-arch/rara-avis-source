@@ -1,6 +1,6 @@
 // One entry: its picture, pronunciation, meaning, origin, facts, examples, and study state.
 // Also the lookup result screen and the edit screen.
-import { h, cors, mount, icon, toast, rerender, softRender, sourceLine, whenText, SOURCE_NAMES } from './dom.js';
+import { h, pictureImg, mount, icon, toast, rerender, softRender, sourceLine, whenText, SOURCE_NAMES } from './dom.js';
 import { app, entryById, putEntry, removeEntry, rememberLookup, forgetLookup, findPictures, findQuotes, fillWaiting, fillRecordings, fillSpoken, speech, cannotBeSpoken, fillPlaceWords } from './state.js';
 import { cloud, canAsk, ask, speechStatus } from '../cloud/index.js';
 import { complete } from '../ai/fill.js';
@@ -148,7 +148,7 @@ function pictureBlock(shown, saved) {
   }
   const credit = picture.src === 'you' ? 'Your photo' : `${picture.credit}, ${picture.license}, Wikimedia Commons`;
   return h('figure', {},
-    h('div', { class: 'picture' }, h('img', { src: picture.thumb, crossorigin: cors(picture.thumb), alt: picture.alt || `A picture for ${entry.head}` })),
+    h('div', { class: 'picture' }, pictureImg(picture.thumb, { alt: picture.alt || `A picture for ${entry.head}` })),
     picture.caption && h('figcaption', { class: 'caption small' }, h('span', {}, picture.caption)),
     picture.hinted && entry.pictureHint && entry.pictureHint.link && h('p', { class: 'small', style: 'margin-top: 8px' },
       entry.pictureHint.link, ' ', h('span', { class: 'muted' }, '(Written by AI)')),

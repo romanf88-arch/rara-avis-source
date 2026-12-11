@@ -156,6 +156,8 @@ label.lab { display: block; margin-bottom: var(--s1); }
 /* ---------- entry ---------- */
 .picture { border-radius: var(--r-tile); overflow: hidden; aspect-ratio: 4 / 3; background: var(--line); }
 .picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A word picture that has not loaded (pictureImg in dom.js tries again twice): the frame or tile behind it shows. */
+img.failed { visibility: hidden; }
 .caption { display: flex; justify-content: space-between; gap: var(--s4); margin-top: var(--s2); }
 /* A photo credit can be longer than the screen is wide ("Tom Reynolds from Melbourne, Australia, CC BY 2.0,
    Wikimedia Commons"), so a credit wraps. A line that cannot wrap makes the whole page wider than a phone. */

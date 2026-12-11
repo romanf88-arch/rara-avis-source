@@ -1,6 +1,6 @@
 // The study session: one exercise at a time, feedback after each answer, and a summary at the end.
 // The rules live in core/flow.js. This file draws them and stores the result after every answer.
-import { h, cors, mount, icon, toast, rerender, whenText, sourceLine } from './dom.js';
+import { h, pictureImg, mount, icon, toast, rerender, whenText, sourceLine } from './dom.js';
 import { app, entryById, setMeta, currentAdjust, putEntry, placeNow, fillPlaceWords, fillSpoken, speech, cannotBeSpoken } from './state.js';
 import { wordPoints } from '../core/place.js';
 import { earnedLine } from '../core/place-layout.js';
@@ -312,7 +312,7 @@ function meet(entry, item) {
   prepareSpoken(entry);
   return [
     h('p', { class: 'small muted' }, item.isNew ? 'A new word' : 'Read it again'),
-    show.picture && entry.picture && h('div', { class: 'picture' }, h('img', { src: entry.picture.thumb, crossorigin: cors(entry.picture.thumb), alt: entry.picture.alt || '' })),
+    show.picture && entry.picture && h('div', { class: 'picture' }, pictureImg(entry.picture.thumb, { alt: entry.picture.alt || '' })),
     h('div', {},
       h('h1', { class: 'display' }, entry.head),
       h('div', { class: 'say' },
@@ -475,7 +475,7 @@ function rewardBlock(entry, reward) {
   }
   if (reward.kind === 'picture' && app.settings.show.picture && entry.picture) {
     const p = entry.picture;
-    return h('figure', {}, h('div', { class: 'picture' }, h('img', { src: p.thumb, crossorigin: cors(p.thumb), alt: p.alt || '' })),
+    return h('figure', {}, h('div', { class: 'picture' }, pictureImg(p.thumb, { alt: p.alt || '' })),
       h('figcaption', { class: 'caption small muted' }, h('span', {}, [p.caption, p.src === 'you' ? 'Your photo' : `${p.credit}, ${p.license}`].filter(Boolean).join(' '))));
   }
   return null;
@@ -508,7 +508,7 @@ function feedback(flow) {
         h('p', {}, `${ui.verdict.fits ? 'This use fits.' : 'This use does not fit.'} ${ui.verdict.comment}`),
         sourceLine('ai')),
       (item.exercise === 'pickMeaning' || item.exercise === 'pickWord') && !result.right && h('p', { class: 'muted' }, `You picked "${ui.chosen}".`),
-      !result.right && h('div', {}, h('p', {}, entry.sense.text), app.settings.show.picture && entry.picture && h('div', { class: 'picture', style: 'margin-top: 16px' }, h('img', { src: entry.picture.thumb, crossorigin: cors(entry.picture.thumb), alt: entry.picture.alt || '' }))),
+      !result.right && h('div', {}, h('p', {}, entry.sense.text), app.settings.show.picture && entry.picture && h('div', { class: 'picture', style: 'margin-top: 16px' }, pictureImg(entry.picture.thumb, { alt: entry.picture.alt || '' }))),
       result.right && rewardBlock(entry, ui.reward),
       h('p', { class: 'small muted' }, comesBack)),
     h('div', { class: 'foot' }, timeUp(flow)

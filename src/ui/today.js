@@ -1,5 +1,5 @@
 // The opening screen: lookup, today's session, one thing to read, today's puzzle, and his last five words.
-import { h, mount, icon, rerender, cors } from './dom.js';
+import { h, mount, icon, rerender, pictureImg } from './dom.js';
 import { app, currentAdjust, setMeta, entryById } from './state.js';
 import { tile } from './library.js';
 import { buildSession } from '../core/session.js';
@@ -147,7 +147,7 @@ function puzzlePanel(now, avoid) {
     clue = [
       h('p', {}, 'Which of your words goes with this picture?'),
       h('figure', {},
-        h('div', { class: 'picture' }, h('img', { src: p.thumb, crossorigin: cors(p.thumb), alt })),
+        h('div', { class: 'picture' }, pictureImg(p.thumb, { alt })),
         h('figcaption', { class: 'caption small muted' }, creditLine(p, answer.head, done))),
     ];
   }

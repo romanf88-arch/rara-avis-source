@@ -7,7 +7,9 @@ const RUNTIME = 'rara-avis-pictures-v2';
 // The place game's pictures: kept after the first view, so the place shows offline. Each address carries
 // a hash of its file (?v=), so a redrawn picture is a new address.
 const PLACE = 'rara-avis-place-v2'; // v2: the front-view pictures; the old isometric ones are dropped
-const MAX_KEPT = 300; // pictures and font files kept; the oldest go first
+// Pictures and font files kept; the oldest go first. Tiles load 330-pixel copies (about 10 to 60 KB), so a library
+// of several hundred words fits.
+const MAX_KEPT = 800;
 // The build writes the list of code chunks here. Their names carry a hash, so they need no version.
 const CHUNKS = /*__CHUNKS__*/[];
 const FILES = [
@@ -74,13 +76,22 @@ self.addEventListener('fetch', (event) => {
         const response = await fetch(request);
         // Pictures are requested with CORS, so they arrive as ordinary responses. A browser counts an
         // unreadable ("opaque") response as several megabytes, so only the one font stylesheet may be opaque.
-        if (response.ok || (isFont && response.type === 'opaque')) {
-          await cache.put(request, response.clone());
-          const keys = await cache.keys();
-          if (keys.length > MAX_KEPT) await Promise.all(keys.slice(0, keys.length - MAX_KEPT).map((key) => cache.delete(key)));
-        }
+        // The page gets the picture at once; it is stored afterward, so storing never holds it back.
+        if (response.ok || (isFont && response.type === 'opaque')) event.waitUntil(keep(cache, request, response.clone()));
         return response;
       }),
     );
   }
 });
+
+// Store a picture, and every 25 pictures drop the oldest beyond MAX_KEPT. Listing the cache is slow, so it is
+// not done for each picture.
+let keptSince = 0;
+async function keep(cache, request, response) {
+  await cache.put(request, response);
+  keptSince += 1;
+  if (keptSince < 25) return;
+  keptSince = 0;
+  const keys = await cache.keys();
+  if (keys.length > MAX_KEPT) await Promise.all(keys.slice(0, keys.length - MAX_KEPT).map((key) => cache.delete(key)));
+}

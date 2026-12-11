@@ -45,6 +45,32 @@ export function icon(name) {
  */
 export const cors = (src) => (/^https?:/i.test(src || '') ? 'anonymous' : null);
 
+// Wikimedia sometimes refuses a burst of picture requests, so a picture that fails tries again twice.
+const RETRY_MS = [3000, 12000];
+
+/**
+ * A word picture: an img that loads `src` again after 3 and then 12 seconds when it fails. While it has failed it is
+ * hidden (class "failed"), so the tile or frame behind it shows instead of a broken-picture mark.
+ */
+export function pictureImg(src, props = {}) {
+  const el = h('img', { crossorigin: cors(src), ...props, src });
+  let tries = 0;
+  el.addEventListener('load', () => el.classList.remove('failed'));
+  el.addEventListener('error', () => {
+    if (!el.getAttribute('src')) return;
+    el.classList.add('failed');
+    if (tries >= RETRY_MS.length) return;
+    const wait = RETRY_MS[tries];
+    tries += 1;
+    setTimeout(() => {
+      if (!el.isConnected) return;
+      el.removeAttribute('src');
+      el.setAttribute('src', src);
+    }, wait);
+  });
+  return el;
+}
+
 /** Ask the shell to draw the current screen again. */
 export const rerender = () => window.dispatchEvent(new Event('ra:render'));
 
