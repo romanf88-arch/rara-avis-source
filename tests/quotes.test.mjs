@@ -123,3 +123,8 @@ test('sentenceWith keeps a short passage whole and returns null when the word is
   assert.equal(sentenceWith(long, 'loggia'), 'Then the Loggia appears!');
   assert.equal(sentenceWith('x'.repeat(400), 'loggia'), null);
 });
+
+test('a line break inside a verse is kept as a slash, so the words on each side do not run together', () => {
+  const html = '<h2 id="English">English</h2><div class="citation-whole"><span>1862, A. Poet, <cite>Verses</cite></span><dl><dd><span class="e-quotation" lang="en">Such-like flame<br>Shall <b>cleave</b> to me<br />for ever.</span></dd></dl></div>';
+  assert.equal(parseQuotes({ parse: { text: html } })[0].text, 'Such-like flame / Shall cleave to me / for ever.');
+});

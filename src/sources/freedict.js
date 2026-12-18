@@ -2,7 +2,10 @@
 
 export const freedictUrl = (word) => `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`;
 
-/** Turn the service's answer into senses, pronunciation, audio, and examples. Null when it has no entry. */
+/**
+ * Turn the service's answer into senses, pronunciation, audio, and examples. Null when it has no entry.
+ * `of` is the definition an example stands under, so an example of another meaning is not shown (shownExamples).
+ */
 export function parseFreeDict(json) {
   if (!Array.isArray(json) || !json.length) return null;
   const senses = [];
@@ -18,7 +21,7 @@ export function parseFreeDict(json) {
     for (const meaning of item.meanings || []) {
       for (const definition of meaning.definitions || []) {
         if (definition.definition) senses.push({ pos: meaning.partOfSpeech || 'word', text: definition.definition, src: 'freedict' });
-        if (definition.example) examples.push({ text: definition.example, src: 'freedict' });
+        if (definition.example) examples.push({ text: definition.example, src: 'freedict', of: definition.definition });
       }
     }
   }

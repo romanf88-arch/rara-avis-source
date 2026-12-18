@@ -1,11 +1,7 @@
-// The daily puzzle on the opening screen: one question a day from his own saved words. No DOM.
-//
-// Two kinds: a word's origin with the word blanked out, and a word's picture. He picks the word from four of his
-// own. It does not count toward study and changes nothing in the schedule.
+// What a puzzle needs: a text with the word blanked out, a word's origin as a clue, and chance that is the same all
+// day. No DOM. The puzzle itself is the crossword (crossword.js).
 
 import { normalize } from './text.js';
-import { dayKey } from './calendar.js';
-import { isListedWaiting, isUnmetListed } from './entry.js';
 
 const BLANK = '____';
 const MAX_CLUE = 280;
@@ -36,13 +32,9 @@ export function originClue(entry) {
   return clue;
 }
 
-/** A word that can be in a puzzle: one he saved, or one from his list that he has met in a session. */
-const eligible = (entry) => Boolean(entry && entry.head && entry.sense && entry.sense.text)
-  && !isListedWaiting(entry) && !isUnmetListed(entry);
-
-/** A small random number maker, the same every time for the same seed. */
-function seeded(seed) {
-  let a = seed >>> 0;
+/** A small random number maker, the same every time for the same text. */
+export function seeded(text) {
+  let a = [...text].reduce((sum, ch) => Math.imul(sum, 31) + ch.charCodeAt(0), 7) >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
     let t = a;
@@ -52,47 +44,11 @@ function seeded(seed) {
   };
 }
 
-function shuffled(list, rand) {
+export function shuffled(list, rand) {
   const copy = [...list];
   for (let i = copy.length - 1; i > 0; i -= 1) {
     const j = Math.floor(rand() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
-}
-
-/**
- * Today's puzzle: { day, kind, answerId, optionIds, clue }, or null when he has fewer than four words to use or
- * none has an origin or a picture. `kind` is 'origin' (clue: the blanked origin) or 'picture' (clue: null; the
- * screen shows the answer's picture). The same day gives the same puzzle. `pictures`: false when he turned
- * pictures off. `avoid`: the id of a word shown elsewhere on the screen, so it is not the answer.
- */
-export function puzzleFor(entries, now, { pictures = true, avoid = null } = {}) {
-  const seen = new Set();
-  const pool = entries.filter(eligible).filter((entry) => {
-    const head = normalize(entry.head);
-    if (seen.has(head)) return false;
-    seen.add(head);
-    return true;
-  }).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  if (pool.length < 4) return null;
-  const day = dayKey(now);
-  const dayNumber = Math.floor(Date.parse(`${day}T12:00:00Z`) / 86400000);
-  const rand = seeded([...`${day}:puzzle`].reduce((sum, ch) => Math.imul(sum, 31) + ch.charCodeAt(0), 7));
-  const byKind = {
-    origin: pool.filter((entry) => originClue(entry)),
-    picture: pictures ? pool.filter((entry) => entry.picture && entry.picture.thumb) : [],
-  };
-  const kinds = ['origin', 'picture'].filter((kind) => byKind[kind].length);
-  if (!kinds.length) return null;
-  const kind = kinds[dayNumber % kinds.length];
-  const choices = byKind[kind].filter((entry) => entry.id !== avoid);
-  const from = choices.length ? choices : byKind[kind];
-  const answer = from[Math.floor(rand() * from.length)];
-  const others = shuffled(pool.filter((entry) => entry.id !== answer.id), rand).slice(0, 3);
-  return {
-    day, kind, answerId: answer.id,
-    optionIds: shuffled([answer, ...others], rand).map((entry) => entry.id),
-    clue: kind === 'origin' ? originClue(answer) : null,
-  };
 }

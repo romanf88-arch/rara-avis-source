@@ -1,6 +1,6 @@
 // A stand-in for firebase.js. It is only in builds made with `npm run build -- --fake`, never in a release.
 // It lets every screen be checked without a Firebase project: sign-in, sync states, and Gemini's answers.
-// A page can set window.standIn = { delay, fail, quota, unknown } to try the slow and failing cases.
+// A page can set window.standIn = { delay, fail, failWord, quota, unknown, noPicture } to try the slow and failing cases.
 const USER = { uid: 'stand-in-user', email: 'reader@example.com', name: 'Test Reader' };
 const KEY = 'rara-avis:stand-in-user';
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -23,25 +23,39 @@ function entryAnswer(text) {
     root: 'Latin stare',
     related: [{ word: 'station', gloss: 'a place where something stands' }],
     facts: ['This fact came from the stand-in.', 'A second stand-in fact.', 'A third stand-in fact.'],
-    examples: ['The first stand-in example sentence.', 'The second one is set somewhere else.', 'The third one is the shortest.'],
-    picture: { shows: 'a grey heron standing in water', searches: ['grey heron Ardea cinerea'], link: 'The heron stands in for the real picture.' },
+    picture: { shows: 'a grey heron standing in water', searches: ['grey heron Ardea cinerea', 'grey heron wading'], article: 'Grey heron' },
     wrongMeanings: ['a low wall around a roof', 'the habit of arriving late', 'a tax paid in grain', 'a knot used by sailors'],
     wrongWords: ['standard', 'stanza', 'stamen', 'stannary'],
-    gapSentences: ['The teacher needed a ____ for the morning class.', 'Nobody had asked for a ____ before.', 'She was only a ____ until the real one arrived.'],
-    uses: [
-      { text: 'The stand-in sentence uses it correctly.', ok: true, why: 'The stand-in says this one fits.' },
-      { text: 'The stand-in sentence misuses it.', ok: false, why: 'The stand-in says this one does not fit.' },
-    ],
-    models: ['A first model sentence from the stand-in.', 'A second model sentence from the stand-in.'],
     confusables: [],
-    // The stand-in accepts the first two real sentences it was offered.
-    realFits: [...text.matchAll(/^(\d+)\. "/gm)].map((match) => Number(match[1])).slice(0, 2),
   };
 }
 
+const wordIn = (text) => (text.match(/^Word: (.*)$/m) || [])[1] || 'word';
+
+function sentencesAnswer(text) {
+  const word = wordIn(text);
+  return {
+    // The stand-in accepts the first two real sentences it was offered.
+    realFits: [...text.matchAll(/^(\d+)\. "/gm)].map((match) => Number(match[1])).slice(0, 2),
+    examples: [`Nobody on the stairs noticed the ${word} until noon.`, `She asked about the ${word} twice and got no answer.`, `The rain had spoiled the ${word} by then.`],
+    gapSentences: ['The teacher asked for a ____ before the morning class.', 'Nobody had wanted the ____ before that week.', 'He left the ____ by the door and went up.'],
+    uses: [
+      { text: `The stand-in carried the ${word} home.`, ok: true, why: 'The stand-in says this one fits.' },
+      { text: `They ${word} every Tuesday at four.`, ok: false, why: 'The stand-in says this one does not fit.' },
+    ],
+  };
+}
+
+/** Every sentence passes, except the one the stand-in wrote as a wrong use. */
+function reviewAnswer(text) {
+  const all = [...text.matchAll(/^(\d+)\. (.*)$/gm)];
+  return { rightSense: all.filter((m) => !/every Tuesday at four/.test(m[2])).map((m) => Number(m[1])), otherMeaning: [], givesMeaning: [], awkward: [] };
+}
+
 function passageAnswer(text) {
-  const words = [...text.matchAll(/^- (.+?): /gm)].map((match) => match[1]);
-  return { passage: `The walk began early. ${words.map((word, i) => `Stop ${i + 1} had a [[${word}]] beside the path.`).join(' ')} They were home by noon.` };
+  const words = [...text.matchAll(/^- (.+?): /gm)].map((match) => match[1]).slice(0, 3);
+  const filler = 'and she went on through the wet grass, counting the gates as she had done when she was small, because the count had always come out wrong';
+  return { plan: 'A walk.', passage: `The walk began early, ${filler}. ${words.map((word, i) => `At stop ${i + 1} there was a [[${word}]] beside the path, ${filler}.`).join(' ')} They were home by noon, and the count was right.` };
 }
 
 export async function connect() {
@@ -111,12 +125,22 @@ export async function connect() {
       }
       return { mimeType: `audio/L16;codec=pcm;rate=${rate}`, data: btoa(text) };
     },
-    async generate({ user: text, schema }) {
+    async generate({ user: text, schema, images }) {
       await wait(knobs().delay ?? 900);
       if (knobs().quota) throw Object.assign(new Error('RESOURCE_EXHAUSTED'), { quota: knobs().quota === 'day' ? 'day' : 'minute' });
       if (knobs().fail) throw new Error('stand-in Gemini failure');
+      // standIn.failWord: every request about this one word fails. standIn.asked counts the requests for it and the others.
+      const about = (text.match(/^(?:Word: (.*)|Looked up: "(.*)")$/m) || []).slice(1).find(Boolean) || '';
+      if (knobs().asked) knobs().asked[about] = (knobs().asked[about] || 0) + 1;
+      if (knobs().failWord && about === knobs().failWord) throw new Error('stand-in failure for one word');
       const keys = Object.keys(schema.properties);
       if (keys.includes('meaning')) return entryAnswer(text);
+      if (keys.includes('gapSentences')) return sentencesAnswer(text);
+      if (keys.includes('rightSense')) return reviewAnswer(text);
+      if (keys.includes('onePiece')) return { onePiece: true, misused: [] };
+      // standIn.noPicture: none of the pictures shows the word.
+      if (keys.includes('best')) return { best: knobs().noPicture ? 0 : 2, others: [1], seen: `A picture the stand-in picked, number 2 of ${(images || []).length}.`, link: 'The stand-in says to look at the top.', x: 50, y: 15 };
+      if (keys.includes('searches')) return { shows: 'a grey heron', searches: ['grey heron Ardea cinerea'], article: '' };
       if (keys.includes('fits')) return /\bwrong\b/i.test(text.split('sentence:')[1] || '') ? { fits: false, comment: 'The stand-in says this misses the meaning.' } : { fits: true, comment: 'The stand-in says this fits the meaning.' };
       if (keys.includes('passage')) return passageAnswer(text);
       // A picture for the place game: the first one on the list.

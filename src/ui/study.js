@@ -1,12 +1,13 @@
 // The study session: one exercise at a time, feedback after each answer, and a summary at the end.
 // The rules live in core/flow.js. This file draws them and stores the result after every answer.
-import { h, pictureImg, mount, icon, toast, rerender, whenText, sourceLine } from './dom.js';
-import { app, entryById, setMeta, currentAdjust, putEntry, placeNow, fillPlaceWords, fillSpoken, speech, cannotBeSpoken } from './state.js';
+import { h, pictureFrame, mount, icon, toast, rerender, whenText, sourceLine } from './dom.js';
+import { app, entryById, setMeta, currentAdjust, putQuietly, placeNow, fillPlaceWords, fillSpoken, speech, cannotBeSpoken } from './state.js';
 import { wordPoints } from '../core/place.js';
 import { earnedLine } from '../core/place-layout.js';
 import { canAsk, ask, speechStatus } from '../cloud/index.js';
 import { needsSpeech } from '../ai/speech.js';
-import { checkRequest, readCheck, factsRequest, readFacts, pickPassageWords, passageRequest, readPassage } from '../ai/extras.js';
+import { checkRequest, readCheck, factsRequest, readFacts } from '../ai/extras.js';
+import { passagePool, writePassage } from '../ai/passage.js';
 import { passageBlock } from './passage.js';
 import { createLock } from '../core/busy.js';
 import { speak } from './speak.js';
@@ -17,6 +18,7 @@ import { createStudyClock } from '../core/study-clock.js';
 import { checkTyped } from '../core/grading.js';
 import { addStudy, repair, streak, dayKey, setWords } from '../core/calendar.js';
 import { hasMaterial } from '../core/entry.js';
+import { useToJudge } from '../core/uses.js';
 
 // What is on screen for the current item. Kept outside the flow because it is not worth storing.
 let ui = { key: null };
@@ -235,21 +237,26 @@ function moreFacts(id) {
     const facts = readFacts(out, latest);
     if (!facts.length) return;
     latest.facts = [...(latest.facts || []), ...facts];
-    await putEntry(latest);
+    await putQuietly(latest);
   }).catch(() => {});
 }
 
 let passageBusy = false;
-/** Once a day, after a finished session, have a short passage written with the day's words. */
+let passageTried = ''; // the day three tries gave no passage that holds together, so it is not asked for again
+/**
+ * Once a day, have a passage written that uses a few of his words. It starts with the session, because writing and
+ * checking it can take a minute, and it is shown at the end.
+ */
 function preparePassage(flow) {
-  if (passageBusy || (app.passage && app.passage.day === flow.day) || !canAsk('passage')) return;
-  const words = pickPassageWords(app.entries, app.log, (record) => dayKey(new Date(record.at)) === flow.day);
-  if (!words.length) return;
+  if (passageBusy || passageTried === flow.day || (app.passage && app.passage.day === flow.day) || !canAsk('passage')) return;
+  const before = (app.passage && app.passage.recent) || [];
+  const pool = passagePool(app.entries, app.log, { sessionIds: flow.items.map((item) => item.entryId), used: before });
+  if (!pool.length) return;
   passageBusy = true;
-  ask('passage', passageRequest(words))
-    .then((out) => readPassage(out, words))
+  writePassage(pool, { ask })
     .then(async (read) => {
-      if (read) await setMeta('passage', { day: flow.day, ...read, picks: {}, checked: false });
+      if (read) await setMeta('passage', { day: flow.day, parts: read.parts, words: read.words, recent: [...read.used, ...before].slice(0, 16), picks: {}, checked: false });
+      else passageTried = flow.day;
     })
     .catch(() => {})
     .finally(() => {
@@ -312,7 +319,7 @@ function meet(entry, item) {
   prepareSpoken(entry);
   return [
     h('p', { class: 'small muted' }, item.isNew ? 'A new word' : 'Read it again'),
-    show.picture && entry.picture && h('div', { class: 'picture' }, pictureImg(entry.picture.thumb, { alt: entry.picture.alt || '' })),
+    show.picture && entry.picture && pictureFrame(entry.picture),
     h('div', {},
       h('h1', { class: 'display' }, entry.head),
       h('div', { class: 'say' },
@@ -402,9 +409,8 @@ function typeWord(entry) {
 }
 
 function judge(entry) {
-  const uses = entry.drill.uses;
-  if (ui.useIndex == null) ui.useIndex = Math.floor(Math.random() * uses.length);
-  const use = uses[ui.useIndex];
+  // Chosen once and kept, so a redraw shows the same sentence.
+  const use = ui.asked || (ui.asked = useToJudge(entry, app.entries));
   const reply = (saysOk) => commit(entry, { right: saysOk === use.ok, hint: false, slip: false, ms: performance.now() - ui.startedMs }, { use, saidOk: saysOk });
   return [
     h('p', { class: 'small muted' }, `Is "${entry.head}" used correctly?`),
@@ -475,7 +481,7 @@ function rewardBlock(entry, reward) {
   }
   if (reward.kind === 'picture' && app.settings.show.picture && entry.picture) {
     const p = entry.picture;
-    return h('figure', {}, h('div', { class: 'picture' }, pictureImg(p.thumb, { alt: p.alt || '' })),
+    return h('figure', {}, pictureFrame(p),
       h('figcaption', { class: 'caption small muted' }, h('span', {}, [p.caption, p.src === 'you' ? 'Your photo' : `${p.credit}, ${p.license}`].filter(Boolean).join(' '))));
   }
   return null;
@@ -508,7 +514,7 @@ function feedback(flow) {
         h('p', {}, `${ui.verdict.fits ? 'This use fits.' : 'This use does not fit.'} ${ui.verdict.comment}`),
         sourceLine('ai')),
       (item.exercise === 'pickMeaning' || item.exercise === 'pickWord') && !result.right && h('p', { class: 'muted' }, `You picked "${ui.chosen}".`),
-      !result.right && h('div', {}, h('p', {}, entry.sense.text), app.settings.show.picture && entry.picture && h('div', { class: 'picture', style: 'margin-top: 16px' }, pictureImg(entry.picture.thumb, { alt: entry.picture.alt || '' }))),
+      !result.right && h('div', {}, h('p', {}, entry.sense.text), app.settings.show.picture && entry.picture && h('div', { style: 'margin-top: 16px' }, pictureFrame(entry.picture))),
       result.right && rewardBlock(entry, ui.reward),
       h('p', { class: 'small muted' }, comesBack)),
     h('div', { class: 'foot' }, timeUp(flow)
@@ -631,6 +637,7 @@ export function renderStudy(root, arg) {
     clearTimeout(ui.timer);
     ui = { key, phase: 'question', startedMs: performance.now() };
     soundAhead(flow);
+    preparePassage(flow);
   }
   // The same count the session builder uses: other entries that have a meaning to lend as wrong choices.
   const pool = app.entries.filter((other) => other.id !== entry.id && hasMaterial(other, 'meet')).length;

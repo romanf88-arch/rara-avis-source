@@ -1,6 +1,6 @@
 # Rara Avis
 
-Rara Avis is a dictionary that teaches you the words you save. You look up a rare word, and it builds an entry from free dictionaries, Wiktionary, and Wikimedia Commons. The entry has the meaning, the origin, how to say it, quotations from books, and a picture. Saved words come back in short daily study sessions, each at about the time you would otherwise forget it.
+Rara Avis is a dictionary that teaches you the words you save. You look up a rare word, and it builds an entry from free dictionaries, Wiktionary, and Wikimedia Commons. The entry has the meaning, the origin, how to say it, quotations from books, and a picture. Saved words come back in short daily study sessions, each at about the time you would otherwise forget it. The opening screen also has a small crossword made from your words each day.
 
 Study also earns points for a small game. You furnish a room, move to bigger homes, and later build up a street, and each word you come to know becomes a thing in your place.
 
@@ -11,7 +11,7 @@ Try the demo first: https://romanf88-arch.github.io/rara-avis-demo/ (no sign-in 
 There are two ways, and both are free.
 
 - **Without any accounts but GitHub.** You build the app and put it on GitHub Pages. It works on a phone and a computer, and your words stay in each browser. Entries come from the free dictionaries only.
-- **With your own Firebase project.** You also get Google sign-in and your words kept the same on your phone and your computer. Gemini writes a fuller entry for each word. It stays on Firebase's free Spark plan, with no billing.
+- **With your own Firebase project.** You also get Google sign-in and your words kept the same on your phone and your computer. Gemini writes a fuller entry for each word, with example sentences for the meaning you chose and a picture it has looked at. It also writes a short passage each day that uses a few of your words. It stays on Firebase's free Spark plan, with no billing.
 
 [SETUP.md](SETUP.md) has every step. If you use an AI coding agent such as Claude Code or Codex, open this folder with it. Then ask it to read [AGENTS.md](AGENTS.md) and set up the app with you. You will still do the steps in the Firebase and Google consoles yourself, because they need your sign-in.
 
@@ -36,8 +36,8 @@ To look at a build on your computer, serve `dist/` and open http://localhost:883
 
 | Folder | What is in it |
 | --- | --- |
-| `src/core/` | The rules, with no screen code: entries, study sessions, scheduling, levels, and the place game's points, layout, and drawing order. |
-| `src/sources/` | Dictionary lookups: Free Dictionary API, Wiktionary, Wikimedia Commons, and Wordnik. |
+| `src/core/` | The rules, with no screen code: entries, study sessions, scheduling, levels, the daily crossword, and the place game's points, layout, and drawing order. |
+| `src/sources/` | Dictionary lookups: Free Dictionary API, Wiktionary, Wikimedia Commons, Wikipedia, and Wordnik. |
 | `src/ai/` | Requests to Gemini and the checks on its answers. |
 | `src/cloud/` | Sign-in and sync. `config.js` holds your Firebase project; until you fill it in, the app runs without one. |
 | `src/sync/` | Sync, which decides between two copies of a word and keeps both devices the same. |

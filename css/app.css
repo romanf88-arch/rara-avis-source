@@ -14,6 +14,7 @@
   --on-yellow: #131A2C;
   --no: #6A2C5B;          /* "not yet", always with a cross and the word */
   --paint: #1B3C9E;       /* the blue of a tile that is still being learned */
+  --paper: #FFFFFF;       /* behind a drawing with a clear ground, in both modes */
 
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
   --r-tile: 3px; --r-ctl: 8px;
@@ -70,7 +71,7 @@ body[data-mode="list"] #view, body[data-mode="detail"] #list, body[data-mode="so
 .nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 64px; color: var(--text-2); text-decoration: none; font-size: 15px; line-height: 21px; border-top: 3px solid transparent; }
 .nav a[aria-current] { color: var(--accent); font-weight: 700; border-top-color: var(--accent); }
 .nav .wide-only { display: none; }
-body[data-route="study"] .nav { display: none; }
+body[data-route="study"] .nav, body[data-route="puzzle"] .nav { display: none; }
 
 @media (min-width: 900px) {
   #app { flex-direction: row; }
@@ -82,7 +83,7 @@ body[data-route="study"] .nav { display: none; }
   #list { flex: 0 0 420px; border-right: 1px solid var(--line); height: 100dvh; overflow-y: auto; position: sticky; top: 0; }
   #view { height: 100dvh; overflow-y: auto; }
   #view > .inner, body[data-mode="solo"] #view > * { width: 100%; max-width: 640px; margin-left: auto; margin-right: auto; }
-  body[data-route="study"] .nav { display: grid; }
+  body[data-route="study"] .nav, body[data-route="puzzle"] .nav { display: grid; }
 }
 .inner { display: flex; flex-direction: column; flex: 1; }
 
@@ -133,6 +134,7 @@ label.lab { display: block; margin-bottom: var(--s1); }
 /* ---------- tiles ---------- */
 .tile { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--r-tile); background: var(--paint); }
 .tile img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.25) brightness(1.05); mix-blend-mode: screen; }
+.tile img.drawing, .picture img.drawing { background: var(--paper); }
 .tile.known { background: var(--surface); }
 .tile.known img { filter: none; mix-blend-mode: normal; }
 .tile.blank { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
@@ -154,8 +156,10 @@ label.lab { display: block; margin-bottom: var(--s1); }
 .seg button[aria-pressed="true"] { background: var(--wash); color: var(--accent); font-weight: 700; }
 
 /* ---------- entry ---------- */
-.picture { border-radius: var(--r-tile); overflow: hidden; aspect-ratio: 4 / 3; background: var(--line); }
-.picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The frame takes the picture's own shape (pictureFrame in dom.js), so the whole picture shows. A tall picture
+   stands in a square frame with the wash beside it. */
+.picture { width: 100%; border-radius: var(--r-tile); overflow: hidden; aspect-ratio: 4 / 3; max-height: 60vh; background: var(--wash); }
+.picture img { display: block; width: 100%; height: 100%; object-fit: contain; }
 /* A word picture that has not loaded (pictureImg in dom.js tries again twice): the frame or tile behind it shows. */
 img.failed { visibility: hidden; }
 .caption { display: flex; justify-content: space-between; gap: var(--s4); margin-top: var(--s2); }
@@ -187,9 +191,6 @@ img.failed { visibility: hidden; }
 .gap { display: inline-block; width: 92px; border-bottom: 3px solid var(--accent); height: 22px; vertical-align: baseline; }
 .answer { height: 56px; width: 100%; padding: 0 var(--s4); background: var(--surface); border: 2px solid var(--accent); border-radius: var(--r-ctl); font-size: 22px; color: var(--text); }
 .choices { display: grid; gap: var(--s3); }
-/* Today's puzzle: four of his words, two to a row. After he answers they are shown, not tapped. */
-.puzzleopts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
-.puzzleopts .choice { justify-content: center; text-align: center; overflow-wrap: anywhere; }
 .choice { display: flex; align-items: center; gap: var(--s3); min-height: 56px; width: 100%; padding: var(--s3) var(--s4); text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-ctl); }
 .choice[data-state="right"] { border-color: var(--text); background: var(--yellow); color: var(--on-yellow); font-weight: 700; }
 .choice[data-state="wrong"] { border-color: var(--no); color: var(--no); }
@@ -204,6 +205,58 @@ img.failed { visibility: hidden; }
 .foot { margin-top: auto; padding: var(--s4); position: sticky; bottom: 0; background: linear-gradient(to top, var(--ground) 70%, transparent); }
 .entryin { animation: entryin 220ms cubic-bezier(0.2, 0, 0, 1); }
 @keyframes entryin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- the crossword ---------- */
+/* Only the squares of the words are drawn, as tiles on the page. --cell is the side of a square. */
+.cross { --cell: min(38px, calc((100vw - 32px) / var(--cols))); display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-template-rows: repeat(var(--rows), var(--cell)); justify-content: center; }
+.cell { position: relative; display: grid; place-items: center; margin: 0 -1px -1px 0; background: var(--surface); border: 1px solid var(--accent); color: var(--text); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.cell b { font-size: 22px; line-height: 28px; }
+.cell .num { position: absolute; left: 2px; top: 1px; font-size: 11px; line-height: 11px; }
+.cell.inword { background: var(--wash); }
+.cell.here { background: var(--panel); color: var(--on-panel); z-index: 1; }
+.cell:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; z-index: 2; }
+.cell.wrong b { color: var(--no); }
+.cell.wrong::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--no) calc(50% - 1px), var(--no) calc(50% + 1px), transparent calc(50% + 1px)); }
+.cell.here.wrong b { color: var(--on-panel); }
+.cell.shown::before { content: ""; position: absolute; right: 0; bottom: 0; width: 9px; height: 9px; background: currentColor; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.cross.solved .cell { background: var(--yellow); color: var(--on-yellow); border-color: var(--on-yellow); cursor: default; animation: glaze 420ms cubic-bezier(0.2, 0, 0, 1) backwards; animation-delay: calc(var(--wave) * 45ms); }
+@keyframes glaze { from { background: var(--surface); color: var(--text); transform: scale(0.86); } }
+.crossplay { display: flex; flex-direction: column; gap: var(--s3); flex: 1; }
+.play { position: sticky; bottom: 0; z-index: 4; margin-top: auto; background: var(--ground); padding-bottom: max(var(--s2), env(safe-area-inset-bottom)); }
+.cluebar { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; background: var(--wash); }
+.cluebar .iconbtn { margin: 0; color: var(--accent); }
+.cluebar .after svg { transform: rotate(180deg); }
+.cluetext { height: 88px; display: flex; overflow-y: auto; padding: var(--s1) 0; font-size: 15px; line-height: 20px; }
+.cluetext p { margin: auto 0; width: 100%; }
+.gap.short { width: 48px; height: 15px; border-bottom-width: 2px; }
+.keys { display: grid; gap: 6px; padding: var(--s2) var(--s1) 0; }
+.keys > div { display: flex; justify-content: center; gap: 5px; }
+.key { flex: 0 1 34px; height: 48px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-ctl); font-size: 18px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.key.wide { flex-basis: 54px; color: var(--accent); }
+.cluelists { padding: 0 var(--s4); }
+.clueline { display: grid; grid-template-columns: 24px 1fr; text-align: left; width: 100%; min-height: 44px; padding: var(--s2) 0; border-top: 1px solid var(--line); }
+.clueline[aria-current] span { font-weight: 700; }
+.clueline.done { color: var(--text-2); }
+[data-solved]:focus { outline: none; }
+.solvedwords li + li { margin-top: var(--s2); }
+.minibox { display: grid; place-items: center; aspect-ratio: 1; background: var(--wash); border-radius: var(--r-tile); }
+.cross.mini { --cell: 10px; }
+.cross.mini i { margin: 0 -1px -1px 0; background: var(--surface); border: 1px solid var(--accent); }
+.cross.mini i.full { background: var(--paint); }
+.cross.mini.solved i { background: var(--yellow); }
+.feature .go { color: var(--accent); font-weight: 700; margin-top: var(--s1); }
+/* With a mouse there is a real keyboard, so the letter keys are not needed. */
+@media (hover: hover) and (pointer: fine) {
+  .keys { display: none; }
+  .play { position: static; margin-top: 0; }
+}
+@media (min-width: 900px) {
+  .crossplay { padding-top: var(--s4); }
+  .cross { --cell: 48px; }
+  .cluebar { border-radius: var(--r-tile); }
+  .cluelists { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cross.solved .cell { animation: none; } }
 
 /* ---------- progress and settings ---------- */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; background: var(--line); border-radius: var(--r-tile); }

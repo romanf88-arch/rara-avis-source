@@ -1,5 +1,6 @@
 // Small DOM helpers. Text always goes in as text nodes, never as markup.
 import { ICONS } from './icons.js';
+import { frameShape, isDrawing } from '../core/picture.js';
 
 function append(el, kids) {
   for (const kid of kids.flat(Infinity)) {
@@ -71,6 +72,19 @@ export function pictureImg(src, props = {}) {
   return el;
 }
 
+/**
+ * A big word picture in a frame of its own shape, so nothing is cropped. A picture with no stored size (his own
+ * photo) gives the frame its shape when it has loaded.
+ */
+export function pictureFrame(picture, alt = picture.alt || '') {
+  const img = pictureImg(picture.thumb, { alt, class: isDrawing(picture) ? 'drawing' : null });
+  const frame = h('div', { class: 'picture', style: `aspect-ratio: ${frameShape(picture).toFixed(4)}` }, img);
+  if (!(picture.w > 0 && picture.h > 0)) {
+    img.addEventListener('load', () => { frame.style.aspectRatio = String(frameShape({ w: img.naturalWidth, h: img.naturalHeight })); });
+  }
+  return frame;
+}
+
 /** Ask the shell to draw the current screen again. */
 export const rerender = () => window.dispatchEvent(new Event('ra:render'));
 
@@ -84,8 +98,8 @@ export function softRender() {
   const active = document.activeElement;
   const typing = Boolean(active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName));
   // The study and edit screens are never redrawn from the background. A redraw would reset the question
-  // or rebuild the form and lose what he typed. Leaving either screen draws by itself.
-  if (['study', 'edit'].includes(document.body.dataset.route)) return false;
+  // or rebuild the form and lose what he typed. The crossword draws its own changes. Leaving these draws by itself.
+  if (['study', 'edit', 'puzzle'].includes(document.body.dataset.route)) return false;
   if (typing) {
     // Draw once he leaves the field.
     if (!redrawOwed) {

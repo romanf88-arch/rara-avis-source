@@ -23,6 +23,14 @@ export function contentTime(entry) {
   return entry.savedAt || entry.updatedAt || '';
 }
 
+/**
+ * The edit time for something the app wrote into an entry by itself: one millisecond after the copy it was built
+ * from. It replaces that copy everywhere, and any edit he made after that copy, on any device, still wins.
+ */
+export function justAfter(entry) {
+  return new Date((Date.parse(contentTime(entry)) || 0) + 1).toISOString();
+}
+
 /** A text form that is the same for two values with the same content, whatever the order of their keys. */
 function stable(value) {
   if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`;

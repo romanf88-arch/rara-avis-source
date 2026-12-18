@@ -80,7 +80,8 @@ export function claim(entry, { sentence, source } = {}, now) {
 export function redrawAfter(entry, { route, shownId } = {}) {
   if (route === 'library') return true;
   if (!entry) return false;
-  if (route === 'entry' && shownId === entry.id) return true;
+  // On an entry's screen, a redraw for another word would clear a sentence he has typed there.
+  if (route === 'entry') return shownId === entry.id;
   return entry.from !== 'list';
 }
 

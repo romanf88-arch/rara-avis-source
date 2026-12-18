@@ -2,7 +2,7 @@
 // one), and Wikimedia refuses bursts of requests.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pictureSrc } from '../src/core/picture.js';
+import { pictureSrc, frameShape, tileFocus, isDrawing } from '../src/core/picture.js';
 
 const C = 'https://upload.wikimedia.org/wikipedia/commons';
 
@@ -44,4 +44,36 @@ test('his own photo and a missing picture are left alone', () => {
   assert.equal(pictureSrc(own, 'small'), own.thumb);
   assert.equal(pictureSrc(null, 'small'), null);
   assert.equal(pictureSrc({ thumb: '' }, 'small'), null);
+});
+
+// ---------- showing the part that matters (the flowers of the corymb were once cut off) ----------
+
+test('the big picture is shown whole: its frame takes the picture\'s own shape, within limits', () => {
+  assert.equal(frameShape({ w: 800, h: 600 }), 4 / 3);
+  assert.equal(frameShape({ w: 458, h: 599 }), 1, 'a tall picture gets a square frame with space beside it');
+  assert.equal(frameShape({ w: 3000, h: 500 }), 2);
+  assert.equal(frameShape({}), 4 / 3);
+  assert.equal(frameShape(null), 4 / 3);
+});
+
+test('a square tile is cropped around the part that shows the word', () => {
+  // The corymb drawing: 458 by 599, flowers along the top edge. The square must show the top.
+  assert.equal(tileFocus({ w: 458, h: 599, focus: { x: 50, y: 6 } }), '50% 0%');
+  assert.equal(tileFocus({ w: 458, h: 599, focus: { x: 50, y: 50 } }), '50% 50%');
+  assert.equal(tileFocus({ w: 458, h: 599, focus: { x: 50, y: 100 } }), '50% 100%');
+  // A wide picture with the subject two thirds across: the square is centered on it.
+  assert.equal(tileFocus({ w: 1200, h: 600, focus: { x: 60, y: 50 } }), '70% 50%');
+  assert.equal(tileFocus({ w: 800, h: 600 }), null, 'without a focus the middle is kept');
+  assert.equal(tileFocus(null), null);
+  // The word's name covers the bottom of a tile on the library wall, so the part that matters goes above it.
+  assert.equal(tileFocus({ w: 458, h: 599, focus: { x: 50, y: 50 } }, { label: true }), '50% 95%');
+  assert.equal(tileFocus({ w: 1200, h: 600, focus: { x: 60, y: 50 } }, { label: true }), '70% 50%');
+});
+
+test('a drawing with a clear ground is told from a photograph by its file type', () => {
+  assert.equal(isDrawing({ thumb: 'https://upload.wikimedia.org/x/960px-S.svg.png' }), true);
+  assert.equal(isDrawing({ thumb: 'https://upload.wikimedia.org/x/Corymb.PNG' }), true);
+  assert.equal(isDrawing({ thumb: 'https://upload.wikimedia.org/x/960px-A.jpg' }), false);
+  assert.equal(isDrawing({ thumb: 'data:image/jpeg;base64,AAAA' }), false);
+  assert.equal(isDrawing(null), false);
 });

@@ -1,12 +1,12 @@
-// The opening screen: lookup, today's session, one thing to read, today's puzzle, and his last five words.
-import { h, mount, icon, rerender, pictureImg } from './dom.js';
-import { app, currentAdjust, setMeta, entryById } from './state.js';
+// The opening screen: lookup, today's session, one thing to read, today's crossword, and his last five words.
+import { h, mount, icon } from './dom.js';
+import { app, currentAdjust, setMeta } from './state.js';
 import { tile } from './library.js';
 import { buildSession } from '../core/session.js';
 import { dayKey } from '../core/calendar.js';
 import { isKnown } from '../core/entry.js';
 import { latestWords } from '../core/list.js';
-import { maskWord, puzzleFor } from '../core/puzzle.js';
+import { crosswordCard } from './crossword.js';
 
 /** The lookup form, used at the top of the opening screen and the library. */
 export function lookupForm() {
@@ -102,78 +102,6 @@ function levelText(entry) {
 
 const shorten = (text) => (text.length > 64 ? `${text.slice(0, 61).replace(/\s+\S*$/, '')}...` : text);
 
-// ---------- today's puzzle (src/core/puzzle.js) ----------
-
-/** The puzzle for today, made once and kept, so saving a word later in the day does not change it. */
-function todaysPuzzle(now, avoid) {
-  const kept = app.puzzle && app.puzzle.day === dayKey(now) ? app.puzzle : null;
-  if (kept && [kept.answerId, ...kept.optionIds].every((id) => entryById(id))) return kept;
-  const made = puzzleFor(app.entries, now, { pictures: app.settings.show.picture, avoid });
-  if (!made) return null;
-  const puzzle = { ...made, picked: null };
-  setMeta('puzzle', puzzle).catch(() => {});
-  return puzzle;
-}
-
-/** The picture's credit line. Before he answers, the word is blanked out of it, as some credits name the word. */
-function creditLine(picture, head, done) {
-  if (picture.src === 'you') return 'Your photo';
-  const credit = done ? picture.credit : maskWord(picture.credit, head);
-  return [credit, picture.license].filter(Boolean).join(', ');
-}
-
-function puzzlePanel(now, avoid) {
-  const puzzle = todaysPuzzle(now, avoid);
-  if (!puzzle) return null;
-  const answer = entryById(puzzle.answerId);
-  const done = Boolean(puzzle.picked);
-  const right = puzzle.picked === puzzle.answerId;
-  const pick = async (id) => {
-    if (app.puzzle && app.puzzle.picked) return;
-    await setMeta('puzzle', { ...puzzle, picked: id });
-    rerender();
-    const result = document.querySelector('.puzzle [data-result]');
-    if (result) result.focus({ preventScroll: true });
-  };
-  let clue;
-  if (puzzle.kind === 'origin') {
-    clue = [
-      h('p', {}, 'Which of your words has this origin?'),
-      h('div', { class: 'quote' }, h('p', {}, done ? answer.origin.text : puzzle.clue)),
-    ];
-  } else {
-    const p = answer.picture;
-    const alt = done ? (p.alt || '') : (/^a picture for /i.test(p.alt || '') ? 'The picture for one of your words' : maskWord(p.alt, answer.head));
-    clue = [
-      h('p', {}, 'Which of your words goes with this picture?'),
-      h('figure', {},
-        h('div', { class: 'picture' }, pictureImg(p.thumb, { alt })),
-        h('figcaption', { class: 'caption small muted' }, creditLine(p, answer.head, done))),
-    ];
-  }
-  const options = puzzle.optionIds.map((id) => entryById(id));
-  return h('section', { class: 'puzzle stack', 'aria-labelledby': 'puzzle-h' },
-    h('h2', { class: 'heading', id: 'puzzle-h' }, 'Today\u2019s puzzle'),
-    ...clue,
-    done
-      ? h('ul', { class: 'puzzleopts' }, options.map((entry) => {
-        const isAnswer = entry.id === puzzle.answerId;
-        const isPick = entry.id === puzzle.picked;
-        return h('li', { class: 'choice' },
-          (isAnswer || isPick) && h('span', { class: `badge${isAnswer ? '' : ' no'}` }, icon(isAnswer ? 'check' : 'close')),
-          h('span', {}, entry.head),
-          isAnswer && h('span', { class: 'sr' }, ', the answer'),
-          isPick && !isAnswer && h('span', { class: 'sr' }, ', your pick'));
-      }))
-      : h('div', { class: 'puzzleopts' }, options.map((entry) => h('button', {
-        type: 'button', class: 'choice ui-press ui-press--surface ui-focus', onClick: () => pick(entry.id),
-      }, entry.head))),
-    done && h('div', { class: 'stack', 'data-result': '1', tabindex: '-1' },
-      h('p', {}, h('b', {}, right ? `Right: ${answer.head}.` : `It was ${answer.head}.`), ` ${answer.sense.text}`),
-      h('p', { class: 'small muted' }, 'A new puzzle comes tomorrow.'),
-      h('a', { class: 'textbtn ui-focus', href: `#entry/${answer.id}` }, `Open ${answer.head}`)));
-}
-
 // ---------- his last five words ----------
 
 function recentWords() {
@@ -205,6 +133,6 @@ export function renderToday(root) {
       app.store.temporary && h('div', { class: 'notice small' }, 'This browser is not saving data, so words you add will be gone when you close it. A private window does this.'),
       sessionPanel(now),
       feature(shown),
-      puzzlePanel(now, shown && shown.entry.id)),
+      crosswordCard(now, shown && shown.entry.id)),
     h('div', { class: 'pad' }, recentWords()));
 }

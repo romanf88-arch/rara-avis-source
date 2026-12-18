@@ -8,7 +8,10 @@ import { cloud, startCloud, onCloud, canAsk, ask, syncNow, canSpeak, askSpeech, 
 import { speakNext, waitBeforeNext, spokenKey } from '../ai/speech.js';
 import { hasSpoken, keepSpoken } from './spoken.js';
 import { fillNext } from '../ai/fill.js';
-import { commonsUrl, parseCommons } from '../sources/commons.js';
+import { createTrouble } from '../ai/trouble.js';
+import { justAfter } from '../sync/merge.js';
+import { commonsUrl, commonsFileUrl, parseCommons } from '../sources/commons.js';
+import { articleUrl, parseArticlePicture } from '../sources/wikipedia.js';
 import { quotesUrl, parseQuotes } from '../sources/quotes.js';
 import { recordingsUrl, parseRecordings, needsRecording, withRecording } from '../sources/recordings.js';
 import { titleVariants } from '../sources/wiktionary.js';
@@ -90,11 +93,45 @@ async function applyRemote(changed) {
   softRender();
 }
 
-/** Pictures for a search phrase, from Wikimedia Commons. */
+/** Pictures for a search phrase, from Wikimedia Commons. Throws when the search is refused, which is not "nothing found". */
 export async function findPictures(phrase) {
   const res = await fetchJson(commonsUrl(phrase));
-  return res.status === 200 ? parseCommons(res.json) : [];
+  if (res.status !== 200) throw new Error(`status ${res.status}`);
+  return parseCommons(res.json);
 }
+
+/** The lead picture of a Wikipedia article, when Wikimedia Commons holds it. Null when there is none. */
+export async function findArticlePicture(title) {
+  const article = await fetchJson(articleUrl(title));
+  const name = article.status === 200 ? parseArticlePicture(article.json) : null;
+  if (!name) return null;
+  const file = await fetchJson(commonsFileUrl(name));
+  return (file.status === 200 && parseCommons(file.json, { drawings: true })[0]) || null;
+}
+
+const READABLE = ['image/jpeg', 'image/png', 'image/webp'];
+/** A picture as base64, for Gemini to look at: { mimeType, data }. Null when it does not load or is of another kind. */
+export async function loadImage(address) {
+  try {
+    const res = await fetch(address, { mode: 'cors', credentials: 'omit' });
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    const mimeType = blob.type.split(';')[0];
+    if (!READABLE.includes(mimeType)) return null;
+    const data = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+    return data ? { mimeType, data } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Everything the steps in src/ai/fill.js need to reach Gemini and the sources. */
+export const aiTools = { ask, findPictures, findArticlePicture, findQuotes, loadImage, now: () => new Date(), model: () => cloud.model };
 
 /** Dated quotations from books for a head word, from Wiktionary. */
 export async function findQuotes(head) {
@@ -104,48 +141,83 @@ export async function findQuotes(head) {
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Redraw after a change made in the background, only on a screen where the change shows. */
-function redrawFor(entry) {
-  const route = document.body.dataset.route;
-  let shownId = null;
+/** The id of the entry that is open on the entry screen, or null. */
+function shownEntryId() {
+  if (document.body.dataset.route !== 'entry') return null;
   try {
-    if (route === 'entry') shownId = decodeURIComponent(location.hash.replace(/^#entry\//, ''));
+    return decodeURIComponent(location.hash.replace(/^#entry\//, ''));
   } catch {
-    shownId = null;
+    return null;
   }
-  if (redrawAfter(entry, { route, shownId })) softRender();
 }
 
+/** Redraw after a change made in the background, only on a screen where the change shows. */
+function redrawFor(entry, step = 'entry') {
+  const route = document.body.dataset.route;
+  // New sentences and a new picture show on the entry and the wall. Today is not redrawn for them, because a run
+  // through all his words would redraw it every few seconds.
+  if (step !== 'entry' && !['entry', 'library'].includes(route)) return;
+  if (redrawAfter(entry, { route, shownId: shownEntryId() })) softRender();
+}
+
+/** The id of the word whose question is on the study screen, or null. */
+function studying() {
+  const flow = document.body.dataset.route === 'study' && app.flow && !app.flow.finishedAt ? app.flow : null;
+  return flow && flow.items[flow.at] ? flow.items[flow.at].entryId : null;
+}
+
+/** Words whose last step did not get through (src/ai/trouble.js). Their screens show what is there instead of "Choosing...". */
+export const trouble = createTrouble();
+
 let filling = false;
+let askedAgain = false; // something asked for a run while one was at work, such as a word he opened
+let afterRest = null;
 /**
- * Have Gemini write the full entry for saved words that still hold only dictionary text.
- * One at a time, with a pause between, and at most five in one run.
- * Resolves true when it wrote at least one entry or another run is writing, so there may be more to do.
+ * Take the next steps for his saved words: the meaning, the sentences, and the picture (nextStep in src/ai/fill.js).
+ * One step at a time, with a pause between, and at most nine in one run, which is three new words.
+ * The word on the study screen is left alone, so its question does not change while he answers it.
+ * A step that does not get through is left for later, and the next word goes on.
+ * Resolves true when it did at least one step or another run is at work, so there may be more to do.
  */
 export async function fillWaiting() {
-  if (filling) return true;
+  if (filling) {
+    askedAgain = true;
+    return true;
+  }
   filling = true;
+  askedAgain = false;
   let wrote = false;
   try {
-    for (let i = 0; i < 5; i += 1) {
+    for (let i = 0; i < 9; i += 1) {
+      const asked = studying();
+      const first = shownEntryId();
       const result = await fillNext({
-        entries: app.entries.filter((entry) => !app.inFlight.has(entry.id)),
-        canAsk, ask, findPictures, findQuotes,
+        first,
+        entries: app.entries.filter((entry) => !app.inFlight.has(entry.id) && entry.id !== asked
+          && !trouble.has(entry.id) && (!trouble.resting() || entry.id === first)),
+        canAsk, ...aiTools,
         latest: async (id) => entryById(id),
-        save: putEntry,
+        save: putQuietly,
         remove: removeEntry,
-        now: () => new Date(),
-        model: () => cloud.model,
       });
-      // null: nothing left, or Gemini is not available. failed: the request did not get through, so stop for now.
-      if (!result || result.failed) break;
+      // null: nothing left, or Gemini is not available.
+      if (!result) break;
+      if (result.failed) {
+        trouble.failed(result.entry.id, Date.now());
+        redrawFor(result.entry, result.step);
+        if (trouble.resting() && !afterRest) afterRest = setTimeout(() => { afterRest = null; fillListed(); }, 301000);
+        await pause(1000);
+        continue;
+      }
+      trouble.worked();
       wrote = true;
-      redrawFor(result.entry);
+      redrawFor(result.entry, result.step);
       await pause(4000);
     }
   } finally {
     filling = false;
   }
+  if (askedAgain) setTimeout(fillWaiting, 0);
   return wrote;
 }
 
@@ -173,7 +245,7 @@ export async function fillListed() {
           entries: app.entries.filter((entry) => !app.inFlight.has(entry.id)),
           lookup: (head) => lookup(head, {}, { fetchJson, store: app.store, now: new Date(), light: true }),
           latest: async (id) => entryById(id),
-          save: putEntry,
+          save: putQuietly,
           remove: removeEntry,
         });
         if (result && !result.failed) redrawFor(result.entry);
@@ -221,7 +293,7 @@ export async function fillRecordings() {
       }
       const latest = entryById(entry.id);
       if (latest && needsRecording(latest) && !app.inFlight.has(latest.id)) {
-        await putEntry(withRecording(latest, found, new Date()));
+        await putQuietly(withRecording(latest, found, new Date()));
         softRender();
       }
       await pause(4000);
@@ -474,6 +546,19 @@ export const currentAdjust = () => adjust(accuracy(app.log));
 export async function putEntry(entry) {
   entry.updatedAt = new Date().toISOString();
   entry.editedAt = entry.updatedAt;
+  await keep(entry);
+}
+
+/**
+ * Save something the app found or wrote by itself. Its edit time is just after the copy it was built from, so when
+ * he edited the word on another device meanwhile, his edit wins (justAfter in src/sync/merge.js).
+ */
+export async function putQuietly(entry) {
+  entry.editedAt = justAfter(entry);
+  await keep(entry);
+}
+
+async function keep(entry) {
   await app.store.putEntry(entry);
   const at = app.entries.findIndex((e) => e.id === entry.id);
   if (at >= 0) app.entries[at] = entry;

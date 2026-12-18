@@ -51,7 +51,7 @@ function account() {
   if (!cloud.configured) return null;
   const sent = h('p', { class: 'small muted' },
     'When you are signed in, your words, study records, and settings are stored with Google under your account. ',
-    'Each new word, with the sentence and source you typed, is sent to Google’s Gemini to write the entry. A word that has no recorded pronunciation is also sent to Gemini to be spoken. Sentences you write in a study session are sent to Gemini to be checked. When a word becomes known, the word and its meaning are sent to Gemini to pick its picture in your place. ',
+    'Each new word, with the sentence and source you typed, is sent to Google’s Gemini to write the entry. Then the word and its meaning are sent again to write its example sentences and to choose its picture from pictures on Wikimedia Commons and Wikipedia. Words you saved before are sent again when the app rewrites their sentences and pictures, and a few saved words a day are sent to write the daily passage. A word that has no recorded pronunciation is also sent to Gemini to be spoken. Sentences you write in a study session are sent to Gemini to be checked. When a word becomes known, the word and its meaning are sent to Gemini to pick its picture in your place. ',
     'On Google’s free plan, Google may use these requests to improve its products, and its reviewers may read them. Do not type private information.');
   let body;
   if (cloud.problem === 'load') {

@@ -1,6 +1,6 @@
 // The library: every saved word as a tile on a wall, grouped automatically.
 import { h, mount, icon, pictureImg } from './dom.js';
-import { pictureSrc } from '../core/picture.js';
+import { pictureSrc, tileFocus, isDrawing } from '../core/picture.js';
 import { app } from './state.js';
 import { groups } from '../core/sort.js';
 import { isKnown, isListedWaiting } from '../core/entry.js';
@@ -14,9 +14,10 @@ export function tile(entry, { plain = false } = {}) {
   const known = isKnown(entry) || entry.retired;
   const picture = app.settings.show.picture ? entry.picture : null;
   const cls = `tile${known ? ' known' : ''}${picture ? '' : ' blank named'}`;
+  const focus = tileFocus(picture, { label: !plain });
   const inside = [
     // The 330-pixel copy: a tile is small, and the full picture is a sixth of the bytes or less this way.
-    picture && pictureImg(pictureSrc(picture, 'small'), { alt: '', loading: 'lazy', decoding: 'async' }),
+    picture && pictureImg(pictureSrc(picture, 'small'), { alt: '', loading: 'lazy', decoding: 'async', class: isDrawing(picture) ? 'drawing' : null, style: focus ? `object-position: ${focus}` : null }),
     known && picture && h('span', { class: 'mark' }, icon('check')),
     !plain && h('span', { class: 'label' }, entry.head, known && h('span', { class: 'sr' }, ', known')),
   ];

@@ -1,7 +1,7 @@
 // Screenshots of the real app in headless Chrome, for checking screens when no browser window is on screen.
 // Waits until the place's canvas has drawn (or a time limit), then saves a PNG.
 // Run from rara-avis/ against the test build on 127.0.0.1:8833:
-//   node tools/app-shot.mjs <url> <out.png> [--width 1280] [--height 1000] [--mobile] [--eval "js"] [--print "js"] [--scale 2]
+//   node tools/app-shot.mjs <url> <out.png> [--width 1280] [--height 1000] [--mobile] [--touch] [--dark] [--eval "js"] [--print "js"] [--scale 2]
 // --eval runs in the page after it loads (for example, to fill every spot or open a screen).
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -13,7 +13,7 @@ const opt = (name, fallback) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : fallback;
 };
-const [url, out] = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--') && args[i - 1] !== '--mobile'));
+const [url, out] = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--') && !['--mobile', '--touch', '--dark'].includes(args[i - 1])));
 const W = Number(opt('width', 1280));
 const H = Number(opt('height', 1000));
 const scale = Number(opt('scale', 1));
@@ -62,6 +62,9 @@ const cmd = (m, p) => send(m, p, S);
 await cmd('Page.enable');
 await cmd('Runtime.enable');
 await cmd('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: scale, mobile });
+// --touch: a finger instead of a mouse, so the page shows what it shows on a phone. --dark: the dark colors.
+if (args.includes('--touch')) await cmd('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+if (args.includes('--dark')) await cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
 const logs = [];
 listeners.push((m) => {
   if (m.method === 'Runtime.exceptionThrown') logs.push(`exception: ${m.params.exceptionDetails.text} ${m.params.exceptionDetails.exception?.description || ''}`);

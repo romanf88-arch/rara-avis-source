@@ -1,13 +1,14 @@
 // Starts the app and draws the screen for the address after the #.
-// Routes: today, library, entry/<id>, lookup/<word>, edit/<id>, study, study/more, progress, settings.
+// Routes: today, library, entry/<id>, lookup/<word>, edit/<id>, study, study/more, puzzle, progress, place, settings.
 import { h, mount, icon } from './ui/dom.js';
-import { app, initState, startSync } from './ui/state.js';
+import { app, initState, startSync, trouble } from './ui/state.js';
 import { takeReturn } from './cloud/index.js';
 import { safeToReload } from './core/update.js';
 import { renderToday } from './ui/today.js';
 import { renderLibrary } from './ui/library.js';
 import { renderEntry, renderLookup, renderEdit } from './ui/entry.js';
 import { renderStudy } from './ui/study.js';
+import { renderCrossword } from './ui/crossword.js';
 import { renderProgress } from './ui/progress.js';
 import { renderPlace } from './ui/place.js';
 import { renderSettings } from './ui/settings.js';
@@ -34,7 +35,7 @@ function parseRoute() {
 }
 
 function renderNav(route) {
-  const current = route.name === 'place' ? 'progress' : LIST_ROUTES.includes(route.name) ? route.name : DETAIL_ROUTES.includes(route.name) ? app.listRoute : route.name;
+  const current = route.name === 'place' ? 'progress' : route.name === 'puzzle' ? 'today' : LIST_ROUTES.includes(route.name) ? route.name : DETAIL_ROUTES.includes(route.name) ? app.listRoute : route.name;
   const link = (name, label, iconName, extra = '') =>
     h('a', { href: `#${name}`, class: `ui-dim ui-focus ${extra}`, 'aria-current': current === name ? 'page' : null }, icon(iconName), label);
   mount(navEl,
@@ -46,7 +47,7 @@ function renderNav(route) {
 
 function render() {
   const route = parseRoute();
-  const known = [...LIST_ROUTES, ...DETAIL_ROUTES, 'study', 'progress', 'place', 'settings'];
+  const known = [...LIST_ROUTES, ...DETAIL_ROUTES, 'study', 'puzzle', 'progress', 'place', 'settings'];
   if (!known.includes(route.name)) {
     location.replace('#today');
     return;
@@ -56,6 +57,11 @@ function render() {
   document.body.dataset.route = route.name;
   if (mode === 'list') app.listRoute = route.name;
   renderNav(route);
+  // Opening a word is a new try for it, when its last request did not get through.
+  if (location.hash !== lastHash && ['entry', 'lookup'].includes(route.name)) {
+    const looked = route.name === 'lookup' && (app.lookups.get(route.arg) || {}).entry;
+    trouble.forgive(looked ? looked.id : route.arg);
+  }
 
   if (mode !== 'solo' && (mode === 'list' || WIDE.matches)) {
     (app.listRoute === 'library' ? renderLibrary : renderToday)(listEl);
@@ -65,6 +71,7 @@ function render() {
     case 'lookup': renderLookup(viewEl, route.arg); break;
     case 'edit': renderEdit(viewEl, route.arg); break;
     case 'study': renderStudy(viewEl, route.arg); break;
+    case 'puzzle': renderCrossword(viewEl); break;
     case 'progress': renderProgress(viewEl); break;
     case 'place': renderPlace(viewEl); break;
     case 'settings': renderSettings(viewEl); break;

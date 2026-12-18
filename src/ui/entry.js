@@ -1,9 +1,11 @@
 // One entry: its picture, pronunciation, meaning, origin, facts, examples, and study state.
 // Also the lookup result screen and the edit screen.
-import { h, pictureImg, mount, icon, toast, rerender, softRender, sourceLine, whenText, SOURCE_NAMES } from './dom.js';
-import { app, entryById, putEntry, removeEntry, rememberLookup, forgetLookup, findPictures, findQuotes, fillWaiting, fillRecordings, fillSpoken, speech, cannotBeSpoken, fillPlaceWords } from './state.js';
-import { cloud, canAsk, ask, speechStatus } from '../cloud/index.js';
+import { h, pictureFrame, mount, icon, toast, rerender, softRender, sourceLine, whenText, SOURCE_NAMES } from './dom.js';
+import { app, entryById, putEntry, putQuietly, removeEntry, rememberLookup, forgetLookup, aiTools, trouble, fillWaiting, fillRecordings, fillSpoken, speech, cannotBeSpoken, fillPlaceWords } from './state.js';
+import { cloud, canAsk, speechStatus } from '../cloud/index.js';
 import { complete } from '../ai/fill.js';
+import { needsSentences, writeSentences } from '../ai/sentences.js';
+import { needsPicture, choosePicture } from '../ai/pictures.js';
 import { normalize } from '../core/text.js';
 import { speak } from './speak.js';
 import { spokenUrl, prepareSpoken } from './spoken.js';
@@ -12,7 +14,7 @@ import { lookup, saveEntry } from '../sources/lookup.js';
 import { commonsUrl, parseCommons } from '../sources/commons.js';
 import { fetchJson } from '../sources/net.js';
 import { related } from '../core/sort.js';
-import { isKnown, stateOf, chooseSense, needsAi, formsOf, slug, orderExamples, isListedWaiting, TOPICS, LANGS } from '../core/entry.js';
+import { isKnown, stateOf, startOver, needsAi, formsOf, slug, shownExamples, editLines, isListedWaiting, TOPICS, LANGS } from '../core/entry.js';
 import { createLock } from '../core/busy.js';
 import { claim } from '../core/list.js';
 import { wordnikExamplesUrl, parseWordnikExamples, wordnikProblem } from '../sources/wordnik.js';
@@ -103,7 +105,14 @@ function shrinkPhoto(file) {
  */
 const live = (entry, saved = true) => (saved && entryById(entry.id)) || entry;
 
-function pictureBlock(shown, saved) {
+/**
+ * Is Gemini choosing this part of the entry right now, so the old or unchecked one is not shown? `busy` is true for
+ * a lookup while its requests run, and for a saved word on its own screen, because it goes first. An entry shown
+ * beside the library on a wide screen shows what it has.
+ */
+const beingChosen = (entry, busy, kind) => busy && canAsk(kind) && !trouble.has(entry.id);
+
+function pictureBlock(shown, saved, busy) {
   const picture = shown.picture;
   const entry = shown;
   const file = h('input', { type: 'file', accept: 'image/*', class: 'sr', id: `photo-${entry.id}`, onChange: async (event) => {
@@ -138,20 +147,26 @@ function pictureBlock(shown, saved) {
     }
     const at = choices.findIndex((p) => entry.picture && p.thumb === entry.picture.thumb);
     // `picked` records that he chose this picture, so a later rewrite of the entry leaves it alone.
-    entry.picture = { ...choices[(at + 1) % choices.length], picked: true };
+    const { unseen, ...next } = choices[(at + 1) % choices.length];
+    entry.picture = { ...next, picked: true };
     if (saved) await putEntry(entry);
     rerender();
   } }, 'Another picture');
   const own = h('label', { class: 'linkbtn ui-dim ui-focus', for: `photo-${entry.id}`, tabindex: '0', onKeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } } }, 'Use my own photo');
+  // The first search result is not shown while Gemini can look at it, because it is often the wrong thing.
+  // An older picture of a saved word is looked at again when he opens the word, so it waits in the same way.
+  if (picture && (needsPicture(entry) || (picture.unseen && (!saved || needsAi(entry)))) && beingChosen(entry, busy, 'picture')) {
+    return h('div', { role: 'status' }, h('div', { class: 'skel pic' }), h('p', { class: 'small muted', style: 'margin-top: 8px' }, 'Choosing a picture.'));
+  }
   if (!picture) {
-    return h('div', { class: 'notice small' }, h('p', {}, 'This entry has no picture yet.'), h('div', { class: 'actions' }, another, own), file);
+    return h('div', { class: 'notice small' }, h('p', {}, entry.looked && entry.looked.v ? 'No picture was found that shows this meaning.' : 'This entry has no picture yet.'), h('div', { class: 'actions' }, another, own), file);
   }
   const credit = picture.src === 'you' ? 'Your photo' : `${picture.credit}, ${picture.license}, Wikimedia Commons`;
   return h('figure', {},
-    h('div', { class: 'picture' }, pictureImg(picture.thumb, { alt: picture.alt || `A picture for ${entry.head}` })),
+    pictureFrame(picture, picture.alt || `A picture for ${entry.head}`),
     picture.caption && h('figcaption', { class: 'caption small' }, h('span', {}, picture.caption)),
-    picture.hinted && entry.pictureHint && entry.pictureHint.link && h('p', { class: 'small', style: 'margin-top: 8px' },
-      entry.pictureHint.link, ' ', h('span', { class: 'muted' }, '(Written by AI)')),
+    (picture.link || (picture.hinted && entry.pictureHint && entry.pictureHint.link)) && h('p', { class: 'small', style: 'margin-top: 8px' },
+      picture.link || entry.pictureHint.link, ' ', h('span', { class: 'muted' }, '(Written by AI)')),
     h('div', { class: 'caption small muted' },
       picture.page ? h('a', { class: 'ui-dim ui-focus', href: picture.page, target: '_blank', rel: 'noopener' }, credit) : h('span', {}, credit)),
     h('div', { class: 'actions small', style: 'margin-top: 8px' }, another, own), file);
@@ -201,20 +216,35 @@ function fillNote(entry) {
   return h('p', { class: 'small muted', role: 'status' }, text);
 }
 
+/** Sentences he is typing under "Paste a sentence", by entry, so a redraw does not clear them. */
+const drafts = new Map();
+
+/** The example sentences. While Gemini is choosing the ones that fit the meaning, the unchecked ones are not shown. */
+function examplesBlock(entry, busy) {
+  const choosing = beingChosen(entry, busy, 'sentences') && !entry.sentences && (needsAi(entry) || needsSentences(entry));
+  const list = shownExamples(entry).filter((example) => !choosing || example.src === 'you');
+  return [
+    list.length > 0 && sourcedList(list),
+    choosing && h('p', { class: 'small muted', role: 'status' }, 'Choosing sentences that use this meaning.'),
+    !list.length && !choosing && h('p', { class: 'muted' }, 'No example sentences yet.'),
+  ];
+}
+
 /**
  * Everything below the top bar. `saved` is false on a lookup result that is not in the library yet.
- * `note` is a line about the full entry being written, shown under the meaning.
+ * `note` is a line about the full entry being written, shown under the meaning. `busy`: see beingChosen.
  */
-function body(entry, saved, note = saved ? fillNote(entry) : null) {
+function body(entry, saved, note = saved ? fillNote(entry) : null, busy = saved && document.body.dataset.route === 'entry') {
   const show = app.settings.show;
   const others = saved ? related(entry, app.entries) : [];
-  const sentenceInput = h('input', { class: 'input ui-field', type: 'text', 'aria-label': 'A sentence you want to keep', placeholder: 'Paste a sentence you want to keep' });
+  const sentenceInput = h('input', { class: 'input ui-field', type: 'text', 'aria-label': 'A sentence you want to keep', placeholder: 'Paste a sentence you want to keep', value: drafts.get(entry.id) || '', onInput: (event) => drafts.set(entry.id, event.target.value) });
   const addSentence = h('form', { class: 'two', style: 'grid-template-columns: 1fr auto', onSubmit: async (event) => {
     event.preventDefault();
     const text = sentenceInput.value.trim();
     if (!text) return;
     const target = live(entry, saved);
     target.examples = [...(target.examples || []), { text, src: 'you' }];
+    drafts.delete(entry.id);
     await putEntry(target);
     rerender();
   } }, sentenceInput, h('button', { class: 'btn secondary md ui-press ui-press--surface ui-focus', type: 'submit' }, 'Add'));
@@ -230,7 +260,7 @@ function body(entry, saved, note = saved ? fillNote(entry) : null) {
 
   return [
     h('div', { class: 'pad stack' },
-      show.picture && pictureBlock(entry, saved),
+      show.picture && pictureBlock(entry, saved, busy),
       h('div', {},
         h('h1', { class: 'display' }, entry.head),
         h('div', { class: 'say' },
@@ -264,9 +294,10 @@ function body(entry, saved, note = saved ? fillNote(entry) : null) {
               rerender();
               return;
             }
-            // The mark tells Gemini which sense to describe when it writes the full entry.
-            Object.assign(target, chooseSense(target, at), { sensePicked: true });
-            if (saved) await putEntry(target);
+            // The sentences and the picture belong to the old meaning, so the entry is written again for this one.
+            const next = startOver(target, at);
+            if (saved) await putEntry(next);
+            else changeLookup(entry, next);
             rerender();
           } }, h('span', {}, sense.pos && h('i', {}, `${sense.pos}: `), sense.text))))),
         sourceLine(entry.otherSenses[0].src)),
@@ -284,9 +315,7 @@ function body(entry, saved, note = saved ? fillNote(entry) : null) {
         sourcedList(entry.facts)),
       show.examples && h('div', { class: 'sec' },
         h('h2', { class: 'heading' }, 'Examples'),
-        entry.examples && entry.examples.length > 0
-          ? sourcedList(orderExamples(entry.examples))
-          : h('p', { class: 'muted' }, 'No example sentences yet.'),
+        examplesBlock(entry, busy),
         wordnikBlock(entry),
         saved && addSentence,
         h('p', {}, h('a', { class: 'ui-link ui-focus', href: `https://www.wordnik.com/words/${encodeURIComponent(entry.head)}`, target: '_blank', rel: 'noopener' }, 'More examples on Wordnik'))),
@@ -323,6 +352,8 @@ export function renderEntry(root, id, { embedded = false } = {}) {
     return;
   }
   app.lastEntryId = entry.id;
+  // The word he opens is brought up to date before the others (nextStep in src/ai/fill.js).
+  if (!embedded && (needsSentences(entry) || needsPicture(entry)) && canAsk('entry') && !trouble.has(entry.id)) fillWaiting();
   mount(root, h('div', { class: 'inner' },
     embedded ? h('div', { style: 'height: 16px' }) : backBar(h('span', { class: 'textbtn', style: 'color: inherit' }, icon('check'), 'Saved')),
     body(entry, true)));
@@ -348,7 +379,7 @@ function startCompletion(word, cached) {
   const flight = { savedId: null };
   flights.set(word, flight);
   complete(cached.entry, {
-    ask, findPictures, findQuotes, now: () => new Date(), model: () => cloud.model, context: cached.context || {},
+    ...aiTools, context: cached.context || {},
     latest: async () => (flight.savedId ? entryById(flight.savedId) : (app.lookups.get(word) || {}).entry || null),
   }).then(async (out) => {
     flights.delete(word);
@@ -358,7 +389,7 @@ function startCompletion(word, cached) {
       // The answer is written only if it was built from the saved entry. If the save finished in the
       // instant after the entry was read, the answer still carries the unsaved copy, and writing it
       // could replace another word with the same id. The saved word is then completed by fillWaiting.
-      if (changed && out.entry.id === flight.savedId && out.entry.savedAt) await putEntry(out.entry);
+      if (changed && out.entry.id === flight.savedId && out.entry.savedAt) await putQuietly(out.entry);
       else fillWaiting();
       softRender();
       return;
@@ -379,6 +410,10 @@ function startCompletion(word, cached) {
         now.entry = { ...out.entry, id: slug(out.entry.head) || out.entry.id };
       }
       now.completing = 'done';
+      if (!now.saved) finishLookup(word);
+    } else if (out.stale) {
+      // Drawing the lookup again asks once more, now for the meaning he picked.
+      now.completing = undefined;
     } else {
       if (changed) now.entry = out.entry;
       now.completing = 'failed';
@@ -391,6 +426,43 @@ function startCompletion(word, cached) {
     if (now) now.completing = 'failed';
     if (onLookup(word)) softRender();
   });
+}
+
+/**
+ * Choose the picture and write the sentences for a lookup he has not saved, after its meaning is in. If he saves the
+ * word meanwhile, this stops, and the saved copy goes through the same steps in the background (fillWaiting).
+ */
+async function finishLookup(word) {
+  const open = () => {
+    const cached = app.lookups.get(word);
+    return cached && !cached.saved && cached.completing === 'done' ? cached : null;
+  };
+  const mine = open();
+  if (!mine || mine.finishing) return;
+  mine.finishing = true; // the screen says "Choosing..." only while this runs
+  try {
+    for (const [needs, step] of [[needsPicture, choosePicture], [needsSentences, writeSentences]]) {
+      const cached = open();
+      if (!cached || !needs(cached.entry)) continue;
+      const out = await step(cached.entry, { ...aiTools, latest: async () => (open() || {}).entry || null });
+      const still = open();
+      if (out.failed) trouble.failed(cached.entry.id, Date.now());
+      else if (still && out.entry) still.entry = out.entry;
+      if (onLookup(word)) softRender();
+    }
+  } finally {
+    mine.finishing = false;
+    if (onLookup(word)) softRender();
+  }
+}
+
+/** He picked another meaning in a lookup he has not saved: keep the new copy and have it written for that meaning. */
+function changeLookup(shown, next) {
+  for (const cached of app.lookups.values()) {
+    if (cached.entry !== shown) continue;
+    cached.entry = next;
+    if (needsAi(next) && cached.completing !== 'yes') cached.completing = undefined;
+  }
 }
 
 export async function renderLookup(root, word) {
@@ -440,6 +512,8 @@ export async function renderLookup(root, word) {
   }
   const allDown = missing.length === 3 || (navigator.onLine === false && !entry.sense);
   if (!allDown) startCompletion(word, cached);
+  // A step that did not get through is tried again when he comes back to the lookup.
+  if (cached.completing === 'done' && !cached.finishing && canAsk('picture') && !trouble.has(entry.id) && (needsPicture(entry) || needsSentences(entry))) finishLookup(word);
   const note = cached.completing === 'yes'
     ? h('div', { class: 'stack', role: 'status' }, h('p', { class: 'small muted' }, 'Writing the full entry.'), h('div', { class: 'skel line' }), h('div', { class: 'skel line', style: 'width: 70%' }))
     : cached.completing === 'failed'
@@ -477,7 +551,7 @@ export async function renderLookup(root, word) {
         h('button', { class: 'linkbtn ui-dim ui-focus', onClick: () => { app.lookups.delete(word); rerender(); } }, 'Try again')),
       suggestion && h('div', { class: 'notice' },
         h('p', {}, 'Did you mean ', h('a', { class: 'ui-link ui-focus', href: `#lookup/${encodeURIComponent(suggestion)}` }, suggestion), '?'))),
-    !allDown && body(entry, false, note)));
+    !allDown && body(entry, false, note, cached.completing === 'yes' || Boolean(cached.finishing))));
 }
 
 /** Edit screen: he can change any part. A part he changes is labeled as his. */
@@ -499,9 +573,8 @@ export function renderEdit(root, id) {
   const topic = h('select', { class: 'select ui-field', id: 'ed-topic' }, ['', ...TOPICS].map((t) => option(t, entry.topic)));
   const lang = h('select', { class: 'select ui-field', id: 'ed-lang' }, ['', ...LANGS].map((l) => option(l, entry.lang)));
   const row = (label, forId, control) => h('div', { class: 'formrow' }, h('label', { class: 'lab small muted', for: forId }, label), control);
-  /** Keep the source of lines he did not change; new or changed lines become his. */
-  const relabel = (text, before) => text.split('\n').map((line) => line.trim()).filter(Boolean)
-    .map((line) => (before || []).find((item) => item.text === line) || { text: line, src: 'you' });
+  // The lists the form is drawn with. Gemini may replace the entry's lists while the form is open (editLines).
+  const before = { facts: [...(entry.facts || [])], examples: [...(entry.examples || [])] };
 
   // What each field showed when the form was drawn. Only a field he changed is written, and it is
   // written to the newest copy of the entry, so a change that arrived meanwhile (from the other device,
@@ -516,13 +589,18 @@ export function renderEdit(root, id) {
     event.preventDefault();
     const target = live(entry);
     const text = meaning.value.trim();
-    if (text !== shown.meaning) target.sense = text ? { text, src: 'you' } : null;
+    if (text !== shown.meaning) {
+      target.sense = text ? { text, src: 'you' } : null;
+      // The sentences and the picture are checked again against his wording. The old ones stay until then.
+      delete target.sentences;
+      delete target.looked;
+    }
     const originText = origin.value.trim();
     if (originText !== shown.origin) {
       target.origin = originText ? { ...(target.origin || { firstUse: null, firstUseSrc: null }), text: originText, src: 'you' } : null;
     }
-    if (facts.value !== shown.facts) target.facts = relabel(facts.value, target.facts);
-    if (examples.value !== shown.examples) target.examples = relabel(examples.value, target.examples);
+    if (facts.value !== shown.facts) target.facts = editLines(facts.value, before.facts, target.facts);
+    if (examples.value !== shown.examples) target.examples = editLines(examples.value, before.examples, target.examples);
     if (sentence.value.trim() !== shown.sentence || source.value.trim() !== shown.source) {
       target.seen = sentence.value.trim() ? { sentence: sentence.value.trim(), source: source.value.trim() } : null;
     }

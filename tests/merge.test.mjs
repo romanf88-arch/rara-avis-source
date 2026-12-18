@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeEntry, mergeDays, mergeProfile, mergePlace, contentTime, STUDY_FIELDS } from '../src/sync/merge.js';
+import { mergeEntry, mergeDays, mergeProfile, mergePlace, contentTime, STUDY_FIELDS, justAfter } from '../src/sync/merge.js';
 
 const base = {
   id: 'loggia', head: 'loggia', sense: { text: 'a covered gallery open on one side', src: 'wiktionary' }, facts: [],
@@ -188,4 +188,18 @@ test('the calendar merge keeps the day\'s goal and adds none when neither side h
   const out = mergeDays({ d1: { seconds: 60, finished: false, repaired: false, goal: 600 } }, { d1: { seconds: 90, finished: false, repaired: false }, d2: { seconds: 10, finished: false, repaired: false } });
   assert.equal(out.d1.goal, 600);
   assert.equal('goal' in out.d2, false);
+});
+
+test('what the app writes by itself counts as older than any edit he made after the copy it was built from', () => {
+  const base = { id: 'bower', head: 'bower', savedAt: '2026-12-01T10:00:00.000Z', editedAt: '2026-12-10T10:00:00.000Z', reviews: 1, examples: [] };
+  // 10:00 on the phone, offline: he adds a sentence. 10:05 on the computer: the app rewrites the same word.
+  const phone = { ...base, examples: [{ text: 'Mine.', src: 'you' }], editedAt: '2026-12-16T10:00:00.000Z' };
+  const computer = { ...base, examples: [{ text: 'Written.', src: 'ai' }], editedAt: justAfter(base) };
+  assert.equal(mergeEntry(phone, computer).entry.examples[0].text, 'Mine.');
+  assert.equal(mergeEntry(computer, phone).entry.examples[0].text, 'Mine.');
+  // With no edit in between, the rewritten copy replaces the one it was built from.
+  assert.equal(mergeEntry(base, computer).entry.examples[0].text, 'Written.');
+  assert.equal(justAfter(base), '2026-12-10T10:00:00.001Z');
+  assert.equal(justAfter({ savedAt: '2026-12-01T10:00:00.000Z' }), '2026-12-01T10:00:00.001Z');
+  assert.ok(justAfter({}) > '');
 });

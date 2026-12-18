@@ -1,86 +1,85 @@
-// Writes the full entry for a word that so far holds only dictionary text. No DOM, no Firebase.
-// The screens pass in how to ask Gemini, how to search for pictures, and how to save.
+// Writes what a word needs from Gemini, one step at a time. No DOM, no Firebase.
+// The three steps, in order: the meaning and what is known about the word (complete, here), its sentences
+// (sentences.js), and its picture (pictures.js). The last two need the meaning, so they come after it. Each step
+// marks the entry when it is done, with the version of its rules, so when the rules improve, the words he already
+// has go through that step again.
+// The screens pass in how to ask Gemini, how to search, and how to save.
 import { needsAi, isUnmetListed } from '../core/entry.js';
 import { newWordOrder } from '../core/session.js';
 import { duplicateOf } from '../core/list.js';
-import { entryRequest, applyAi, pictureQueries, sentenceCandidates } from './entry.js';
-
-const keepsPicture = (entry) => Boolean(entry.picture && (entry.picture.picked || entry.picture.src === 'you'));
-const usable = (out) => Boolean(out && typeof out === 'object' && out.known !== false && typeof out.meaning === 'string' && out.meaning.trim());
+import { entryRequest, applyAi } from './entry.js';
+import { needsSentences, writeSentences } from './sentences.js';
+import { needsPicture, choosePicture } from './pictures.js';
 
 /**
- * Ask Gemini for one entry and put the answer in.
+ * Ask Gemini for one entry's meaning, origin, and facts, and put the answer in.
  * Returns { entry, done, failed }.
  *   failed: the request did not get through (offline, allowance used up, too slow). Nothing changed.
  *   done false, failed false: the answer could not be used, and the entry has one more try counted.
  *   entry null: the entry was deleted during the wait.
- * `latest(id)` returns the entry as it is after the waits, because he may have saved, studied, or edited
+ *   stale: he changed the meaning during the wait, so the entry still has to be written.
+ * `latest(id)` returns the entry as it is after the wait, because he may have saved, studied, or edited
  * it meanwhile. It is read last, right before the answer is put in, so nothing he did is overwritten.
  */
-export async function complete(entry, { ask, findPictures, findQuotes, latest, now = () => new Date(), model = '', context }) {
+export async function complete(entry, { ask, latest, now = () => new Date(), model = '', context }) {
+  // Kept as text: the edit form changes the saved entry itself, so `entry` may have his new meaning by the end.
+  const meaning = (entry.sense && entry.sense.text) || '';
   const reading = context || (entry.seen ? { sentence: entry.seen.sentence, source: entry.seen.source } : {});
-  // An entry saved before the app fetched book quotations has no list of them yet.
-  let quotes = entry.quotes;
-  if (quotes === undefined && findQuotes) {
-    try {
-      quotes = await findQuotes(entry.head);
-    } catch {
-      quotes = [];
-    }
-  }
-  // The same list is used to ask and to read the answer, because the answer names sentences by number.
-  const candidates = sentenceCandidates(entry, quotes || []);
   let out;
   try {
-    out = await ask('entry', entryRequest(entry, { ...reading, candidates }));
+    out = await ask('entry', entryRequest(entry, reading));
   } catch {
     return { entry, done: false, failed: true };
   }
-
-  // A plain search on a rare word often finds the wrong picture, so Gemini's search phrases are tried.
-  // This wait comes before the entry is read again.
-  let found = [];
-  if (findPictures && usable(out) && !keepsPicture(entry)) {
-    for (const phrase of pictureQueries(out)) {
-      try {
-        found = await findPictures(phrase);
-      } catch {
-        found = [];
-      }
-      if (found.length) break;
-    }
-  }
-
   const base = latest ? await latest(entry.id) : entry;
   if (!base) return { entry: null, done: false, failed: false };
-  const next = applyAi(base, out, { now: now(), model: typeof model === 'function' ? model() : model, candidates });
-  if (next.made.by !== 'ai') return { entry: next, done: false, failed: false };
+  // He picked another meaning while this was being written, so the answer is about the old one. No try is counted.
+  if (((base.sense && base.sense.text) || '') !== meaning) return { entry: base, done: false, failed: false, stale: true };
+  const next = applyAi(base, out, { now: now(), model: typeof model === 'function' ? model() : model });
+  return { entry: next, done: next.made.by === 'ai', failed: false };
+}
 
-  // A picture he chose or took himself stays.
-  if (found.length && !keepsPicture(base)) {
-    const alt = next.pictureHint && next.pictureHint.shows ? `A picture chosen to show ${next.pictureHint.shows}` : `A picture for ${next.head}`;
-    // `hinted` marks a picture found with Gemini's phrase, so the entry can show Gemini's sentence about it.
-    const fresh = found.slice(0, 6).map((picture) => ({ ...picture, alt, hinted: true }));
-    const old = (base.pictureChoices || []).filter((picture) => !fresh.some((other) => other.page === picture.page));
-    next.pictureChoices = [...fresh, ...old].slice(0, 8);
-    next.picture = fresh[0];
-  }
-  return { entry: next, done: true, failed: false };
+const STEPS = { entry: complete, sentences: writeSentences, picture: choosePicture };
+const stepFor = (entry) => (needsAi(entry) ? 'entry' : needsSentences(entry) ? 'sentences' : needsPicture(entry) ? 'picture' : null);
+
+/**
+ * The next step to take, { entry, step }, or null when nothing is left or the day's share is used.
+ *   0. the word on screen (`first`, its id), because he is looking at it;
+ *   1. his own words that are new, or whose meaning he changed: all three steps, the one saved longest ago first;
+ *   2. words he is studying whose sentences or picture come from older rules, the one due first before the others.
+ *      They stop at the 'redo' share of the day;
+ *   3. words from an added list that he has not met, in their order, each one finished before the next.
+ *      They stop at the 'list' share.
+ */
+export function nextStep(entries, canAsk, first = null) {
+  const open = entries.map((entry) => ({ entry, step: stepFor(entry) })).filter((job) => job.step);
+  const onScreen = first && open.find((job) => job.entry.id === first);
+  if (onScreen && canAsk('entry')) return onScreen;
+  const listed = (job) => isUnmetListed(job.entry);
+  const isNew = (job) => job.step === 'entry' || !(job.entry.level >= 1) || Boolean(job.entry.sensePicked);
+  const inOrder = (a, b) => newWordOrder(a.entry, b.entry);
+  const byDue = (a, b) => new Date(a.entry.due || 0) - new Date(b.entry.due || 0);
+  const groups = [
+    ['entry', open.filter((job) => !listed(job) && isNew(job)).sort(inOrder)],
+    ['redo', open.filter((job) => !listed(job) && !isNew(job)).sort(byDue)],
+    ['list', open.filter(listed).sort(inOrder)],
+  ];
+  for (const [share, jobs] of groups) if (jobs.length && canAsk(share)) return jobs[0];
+  return null;
 }
 
 /**
- * Complete one saved entry that still needs it: his own words first, the one saved longest ago, then
- * words from an added list in their order. A listed word asks under the smaller 'list' share of the day.
- * Returns the result of complete(), or null when there is nothing to do or asking is not allowed now.
+ * Take the next step for one saved word. Returns the step's result with `step` added, or null when there is
+ * nothing to do or asking is not allowed now.
  */
-export async function fillNext({ entries, canAsk, ask, findPictures, findQuotes, latest, save, remove, now, model }) {
-  const shareOf = (item) => (item.from === 'list' ? 'list' : 'entry');
-  const entry = entries.filter(needsAi).sort(newWordOrder).find((item) => canAsk(shareOf(item)));
-  if (!entry) return null;
-  const result = await complete(entry, { ask, findPictures, findQuotes, latest, now, model });
+export async function fillNext({ entries, canAsk, first, save, remove, ...tools }) {
+  const job = nextStep(entries, canAsk, first);
+  if (!job) return null;
+  const { entry, step } = job;
+  const result = { ...(await STEPS[step](entry, tools)), step };
   // Gemini gives the base form as the head ("abjured" becomes "abjure"). A listed word he has not met
   // that turns out to be another saved word is removed, so the same word is never studied twice.
-  if (remove && result.done && isUnmetListed(result.entry) && duplicateOf(result.entry, entries)) {
+  if (remove && step === 'entry' && result.done && isUnmetListed(result.entry) && duplicateOf(result.entry, entries)) {
     await remove(result.entry.id);
     return { ...result, entry: null };
   }

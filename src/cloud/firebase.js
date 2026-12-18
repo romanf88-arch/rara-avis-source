@@ -181,14 +181,17 @@ export async function connect(config) {
 
     /**
      * Ask one Gemini model for one JSON answer. `which` is { id, thinking } from the config.
+     * `images`, when given, are pictures for it to look at: [{ mimeType, data }] with the data as base64.
      * When Google refuses for too many requests, the error gets error.quota = 'day' or 'minute'.
      */
-    async generate({ system, user, schema }, which) {
+    async generate({ system, user, schema, images = [] }, which) {
       const generationConfig = { responseMimeType: 'application/json', responseSchema: toSchema(schema), temperature: 0.4 };
       if (which.thinking) generationConfig.thinkingConfig = { thinkingLevel: ThinkingLevel[which.thinking] };
       const model = getGenerativeModel(ai, { model: which.id, systemInstruction: system, generationConfig });
       try {
-        const result = await model.generateContent(user);
+        // Each picture comes after its number, so the number in the answer can only mean that picture.
+        const parts = images.flatMap((image, i) => [{ text: `Picture ${i + 1}:` }, { inlineData: { mimeType: image.mimeType, data: image.data } }]);
+        const result = await model.generateContent(parts.length ? [{ text: user }, ...parts] : user);
         return JSON.parse(result.response.text());
       } catch (error) {
         const limit = limitHit(error);

@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { complete, fillNext } from '../src/ai/fill.js';
+import { complete, fillNext, nextStep } from '../src/ai/fill.js';
+import { SENTENCES_VERSION } from '../src/ai/sentences.js';
+import { PICTURES_VERSION } from '../src/ai/pictures.js';
 import { newEntry } from '../src/core/entry.js';
 
 const now = () => new Date('2026-12-05T10:00:00.000Z');
@@ -14,20 +16,34 @@ function saved(head, savedAt, extra = {}) {
 const answer = (head) => ({
   known: true, head, forms: [], pos: 'noun', lang: 'Latin', topic: 'nature',
   meaning: `the plain meaning written for this test`, literal: '', respell: 'TEST', ipa: '/test/', origin: '', root: '', related: [],
-  facts: ['One fact.', 'Two facts.', 'Three facts.'], examples: ['An example.'],
-  picture: { shows: 'a heron', searches: ['no results phrase', 'grey heron'], link: 'A heron stands still.' },
+  facts: ['One fact.', 'Two facts.', 'Three facts.'],
+  picture: { shows: 'a heron', searches: ['no results phrase', 'grey heron'], article: '' },
   wrongMeanings: ['wrong one', 'wrong two', 'wrong three'], wrongWords: ['alpha', 'beta', 'gamma'],
-  gapSentences: ['It was a ____ day.'], uses: [{ text: 'A use.', ok: true, why: 'It fits.' }], models: ['A model.'], confusables: [],
+  confusables: [],
 });
 
+const sentences = {
+  realFits: [], examples: ['Rooks mobbed the heronry at noon.', 'They closed the path by the heronry.', 'Fog hid the heronry from the road.'],
+  gapSentences: ['The ____ fell silent after the shot.', 'We counted nests in the ____.', 'The old ____ stood empty that spring.'],
+  uses: [{ text: 'A fox circled the heronry.', ok: true, why: 'It fits.' }],
+};
 const picture = (name) => ({ thumb: `https://upload.wikimedia.org/${name}.jpg`, alt: '', caption: '', credit: 'A', license: 'CC0', page: `https://commons.wikimedia.org/wiki/File:${name}.jpg`, src: 'commons' });
+
+const finished = { made: { by: 'ai', at: '' }, sentences: { v: SENTENCES_VERSION }, looked: { v: PICTURES_VERSION } };
 
 function tools(overrides = {}) {
   const calls = { asked: [], searched: [], saved: [] };
   return {
     calls,
     canAsk: () => true,
-    ask: async (kind, request) => { calls.asked.push({ kind, request }); return answer('heronry'); },
+    ask: async (kind, request) => {
+      calls.asked.push({ kind, request });
+      if (kind === 'sentences') return sentences;
+      if (kind === 'review') return { rightSense: [1, 2, 3, 4, 5, 6, 7, 8, 9], otherMeaning: [], givesMeaning: [], awkward: [] };
+      if (kind === 'picture') return { best: 1, others: [], seen: 'A heron.', link: 'It is a heron.', x: 50, y: 50 };
+      return answer('heronry');
+    },
+    loadImage: async () => ({ mimeType: 'image/jpeg', data: 'AAAA' }),
     findPictures: async (phrase) => { calls.searched.push(phrase); return phrase === 'grey heron' ? [picture('heron1'), picture('heron2')] : []; },
     save: async (entry) => { calls.saved.push(entry); },
     now,
@@ -38,7 +54,7 @@ function tools(overrides = {}) {
 
 test('it completes the oldest entry that needs it and saves it', async () => {
   const t = tools();
-  const entries = [saved('newer', '2026-12-04T10:00:00.000Z'), saved('older', '2026-12-03T10:00:00.000Z'), saved('seeded', '2026-12-01T10:00:00.000Z', { made: { by: 'seed', at: '' } })];
+  const entries = [saved('newer', '2026-12-04T10:00:00.000Z'), saved('older', '2026-12-03T10:00:00.000Z'), saved('seeded', '2026-12-01T10:00:00.000Z', finished)];
   const result = await fillNext({ entries, ...t });
   assert.equal(result.done, true);
   assert.equal(t.calls.asked.length, 1);
@@ -77,7 +93,7 @@ test('a listed word that Gemini writes as another saved word is removed, not sav
   const removed = [];
   const t = tools({ remove: async (id) => { removed.push(id); } });
   const listed = saved('heronries', '2026-12-01T10:00:00.000Z', { from: 'list', order: 0.1 });
-  const mine = saved('heronry', '2026-12-02T10:00:00.000Z', { made: { by: 'ai', at: '' } });
+  const mine = saved('heronry', '2026-12-02T10:00:00.000Z', finished);
   const result = await fillNext({ entries: [listed, mine], ...t, latest: async (id) => (id === listed.id ? listed : mine) });
   assert.deepEqual(removed, [listed.id]);
   assert.deepEqual(t.calls.saved, []);
@@ -88,29 +104,10 @@ test('his own word is saved even when Gemini writes it as another saved word', a
   const removed = [];
   const t = tools({ remove: async (id) => { removed.push(id); } });
   const word = saved('heronries', '2026-12-01T10:00:00.000Z');
-  const other = saved('heronry', '2026-12-02T10:00:00.000Z', { made: { by: 'ai', at: '' } });
+  const other = saved('heronry', '2026-12-02T10:00:00.000Z', finished);
   await fillNext({ entries: [word, other], ...t, latest: async (id) => (id === word.id ? word : other) });
   assert.deepEqual(removed, []);
   assert.equal(t.calls.saved.length, 1);
-});
-
-test('the picture comes from the first search that finds one', async () => {
-  const t = tools();
-  const result = await complete(saved('heronry', '2026-12-03T10:00:00.000Z', { picture: picture('old'), pictureChoices: [picture('old')] }), t);
-  assert.deepEqual(t.calls.searched, ['no results phrase', 'grey heron']);
-  assert.equal(result.entry.picture.page, 'https://commons.wikimedia.org/wiki/File:heron1.jpg');
-  assert.equal(result.entry.picture.alt, 'A picture chosen to show a heron');
-  assert.deepEqual(result.entry.pictureChoices.map((p) => p.page.split(':').pop()), ['heron1.jpg', 'heron2.jpg', 'old.jpg']);
-});
-
-test('a picture he picked or took himself is kept and nothing is searched', async () => {
-  for (const mine of [{ ...picture('mine'), picked: true }, { ...picture('photo'), src: 'you' }]) {
-    const t = tools();
-    const result = await complete(saved('heronry', '2026-12-03T10:00:00.000Z', { picture: mine }), t);
-    assert.deepEqual(t.calls.searched, []);
-    assert.deepEqual(result.entry.picture, mine);
-    assert.equal(result.entry.made.by, 'ai');
-  }
 });
 
 test('a failed request changes nothing and counts no try', async () => {
@@ -153,26 +150,30 @@ test('the answer is applied to the latest copy of the entry, and a deleted entry
   assert.equal(gone.done, false);
 });
 
+test('an answer about a meaning he has changed meanwhile is thrown away, and the entry still needs writing', async () => {
+  const first = saved('heronry', '2026-12-03T10:00:00.000Z');
+  const picked = { ...first, sense: { text: 'another meaning of heronry', src: 'wiktionary' }, sensePicked: true };
+  const result = await complete(first, tools({ latest: async () => picked }));
+  assert.equal(result.done, false);
+  assert.equal(result.stale, true);
+  assert.deepEqual(result.entry, picked);
+  assert.deepEqual(nextStep([result.entry], () => true), { entry: picked, step: 'entry' });
+});
+
+test('a meaning he changes in the very same entry object is noticed', async () => {
+  const entry = saved('heronry', '2026-12-03T10:00:00.000Z');
+  const t = tools({ latest: async () => entry });
+  const ask = t.ask;
+  const result = await complete(entry, { ...t, ask: async (kind, request) => { entry.sense = { text: 'mine', src: 'you' }; return ask(kind, request); } });
+  assert.equal(result.stale, true);
+  assert.equal(result.entry.sense.text, 'mine');
+});
+
 test('the sentence he saved with the word goes into the request', async () => {
   const t = tools();
   await complete(saved('heronry', '2026-12-03T10:00:00.000Z', { seen: { sentence: 'The heronry was loud at dusk.', source: 'A field guide' } }), t);
   assert.ok(t.calls.asked[0].request.user.includes('The heronry was loud at dusk.'));
   assert.ok(t.calls.asked[0].request.user.includes('A field guide'));
-});
-
-test('the latest copy is read after the picture search, because he may save the word during it', async () => {
-  const order = [];
-  const first = saved('heronry', null);
-  const stored = { ...first, id: 'heronry-2', savedAt: '2026-12-05T10:00:05.000Z', level: 0 };
-  const t = tools({
-    findPictures: async (phrase) => { order.push(`search ${phrase}`); return phrase === 'grey heron' ? [picture('heron1')] : []; },
-    latest: async () => { order.push('latest'); return stored; },
-  });
-  const result = await complete(first, t);
-  assert.deepEqual(order, ['search no results phrase', 'search grey heron', 'latest']);
-  assert.equal(result.entry.id, 'heronry-2');
-  assert.equal(result.entry.savedAt, '2026-12-05T10:00:05.000Z');
-  assert.equal(result.entry.picture.page, 'https://commons.wikimedia.org/wiki/File:heron1.jpg');
 });
 
 test('a failed request is reported as failed, and an unusable answer is not', async () => {
@@ -185,32 +186,92 @@ test('a failed request is reported as failed, and an unusable answer is not', as
   assert.equal(fine.failed, false);
 });
 
-test('quotations are fetched for an entry saved before real sentences existed, and offered to Gemini', async () => {
-  const asked = [];
-  const t = tools({ findQuotes: async (head) => { asked.push(head); return [{ text: 'The heronry was loud at dusk and louder at dawn.', word: 'heronry', cite: 'A. Writer, Birds, 1950', year: '1950' }]; } });
-  const result = await complete(saved('heronry', '2026-12-03T10:00:00.000Z'), t);
-  assert.deepEqual(asked, ['heronry']);
-  assert.ok(t.calls.asked[0].request.user.includes('1. "The heronry was loud at dusk and louder at dawn." (A. Writer, Birds, 1950)'));
-  assert.deepEqual(result.entry.quotes, []);
+test('writing the entry asks for the meaning only: one request, no searches', async () => {
+  const t = tools();
+  const { entry } = await complete(saved('heronry', '2026-12-03T10:00:00.000Z', { picture: picture('old') }), t);
+  assert.deepEqual(t.calls.asked.map((a) => a.kind), ['entry']);
+  assert.deepEqual(t.calls.searched, []);
+  assert.equal(entry.picture.page, picture('old').page);
+  assert.deepEqual(entry.pictureHint.searches, ['no results phrase', 'grey heron']);
 });
 
-test('quotations are not fetched again for an entry that already has its list', async () => {
-  const asked = [];
-  const t = tools({ findQuotes: async (head) => { asked.push(head); return []; } });
-  await complete(saved('heronry', '2026-12-03T10:00:00.000Z', { quotes: [] }), t);
-  assert.deepEqual(asked, []);
+// ---------- meaning, then sentences, then the picture ----------
+
+test('a word goes through its three steps in order, and then nothing is left to do', async () => {
+  const t = tools();
+  let entries = [saved('heronry', '2026-12-03T10:00:00.000Z')];
+  const steps = [];
+  for (let i = 0; i < 4; i += 1) {
+    const result = await fillNext({ entries, ...t });
+    if (!result) break;
+    steps.push(result.step);
+    entries = [result.entry];
+  }
+  assert.deepEqual(steps, ['entry', 'sentences', 'picture']);
+  assert.equal(entries[0].drill.blanks.length, 3);
+  assert.equal(entries[0].picture.page, picture('heron1').page);
+  assert.equal(t.calls.saved.length, 3);
 });
 
-test('a failed quotation search does not stop the entry from being written', async () => {
-  const t = tools({ findQuotes: async () => { throw new Error('offline'); } });
-  const result = await complete(saved('heronry', '2026-12-03T10:00:00.000Z'), t);
-  assert.equal(result.done, true);
+const stepOf = (entries, canAsk = () => true) => {
+  const job = nextStep(entries, canAsk);
+  return job && [job.entry.id, job.step];
+};
+
+test('a new word of his comes first, then the words he is studying by their due date, then the list', () => {
+  const studied = (head, due) => saved(head, '2026-11-01T10:00:00.000Z', { made: { by: 'ai', at: '' }, level: 2, reviews: 3, due });
+  const list = [
+    saved('listed-b', '2026-12-01T10:00:00.000Z', { from: 'list', order: 0.2 }),
+    saved('listed-a', '2026-12-01T10:00:00.000Z', { from: 'list', order: 0.1, made: { by: 'ai', at: '' } }),
+    studied('later', '2026-12-30T10:00:00.000Z'),
+    studied('sooner', '2026-12-17T10:00:00.000Z'),
+    saved('fresh', '2026-12-16T09:00:00.000Z'),
+  ];
+  const order = [];
+  let left = list;
+  while (left.length) {
+    const [id, step] = stepOf(left);
+    order.push([id, step]);
+    left = left.filter((e) => e.id !== id);
+  }
+  assert.deepEqual(order, [['fresh', 'entry'], ['sooner', 'sentences'], ['later', 'sentences'], ['listed-a', 'sentences'], ['listed-b', 'entry']]);
 });
 
-test('an accepted real sentence fetched for an old entry is kept as an example', async () => {
-  const quote = { text: 'The heronry was loud at dusk and louder at dawn.', word: 'heronry', cite: 'A. Writer, Birds, 1950', year: '1950' };
-  const t = tools({ findQuotes: async () => [quote], ask: async () => ({ ...answer('heronry'), realFits: [1] }) });
-  const result = await complete(saved('heronry', '2026-12-03T10:00:00.000Z'), t);
-  assert.deepEqual(result.entry.examples[0], { text: quote.text, src: 'wiktionary', cite: quote.cite, year: '1950' });
-  assert.equal(result.entry.drill.blanks[0], 'The ____ was loud at dusk and louder at dawn.');
+test('a listed word is finished before the next one is started', () => {
+  const first = saved('listed-a', '2026-12-01T10:00:00.000Z', { from: 'list', order: 0.1, made: { by: 'ai', at: '' }, sentences: { v: SENTENCES_VERSION } });
+  const second = saved('listed-b', '2026-12-01T10:00:00.000Z', { from: 'list', order: 0.2 });
+  assert.deepEqual(stepOf([second, first]), ['listed-a', 'picture']);
+});
+
+test('words he studies that only need redoing stop at their share, and a new word of his does not', () => {
+  const old = saved('old', '2026-11-01T10:00:00.000Z', { made: { by: 'ai', at: '' }, level: 2, reviews: 3, due: '2026-12-17T10:00:00.000Z' });
+  const fresh = saved('fresh', '2026-12-16T09:00:00.000Z', { made: { by: 'ai', at: '' } });
+  const noRedo = (kind) => kind === 'entry';
+  assert.deepEqual(stepOf([old, fresh], noRedo), ['fresh', 'sentences']);
+  assert.equal(stepOf([old], noRedo), null);
+  assert.deepEqual(stepOf([old], (kind) => kind === 'redo'), ['old', 'sentences']);
+});
+
+test('a word whose meaning he just changed is finished before the others, though he has studied it', () => {
+  const due = (head, extra) => saved(head, '2026-11-01T10:00:00.000Z', { made: { by: 'ai', at: '' }, level: 2, reviews: 3, due: '2026-12-17T10:00:00.000Z', ...extra });
+  assert.deepEqual(stepOf([due('old'), due('changed', { sensePicked: true, due: '2026-12-30T10:00:00.000Z' })]), ['changed', 'sentences']);
+});
+
+test('the word on screen goes before all others, with the share of a new word, until it has nothing left to do', () => {
+  const old = saved('old', '2026-11-01T10:00:00.000Z', { made: { by: 'ai', at: '' }, level: 2, reviews: 3, due: '2026-12-30T10:00:00.000Z' });
+  const fresh = saved('fresh', '2026-12-16T09:00:00.000Z');
+  assert.deepEqual(nextStep([fresh, old], () => true, 'old'), { entry: old, step: 'sentences' });
+  assert.deepEqual(nextStep([fresh, old], (kind) => kind === 'entry', 'old'), { entry: old, step: 'sentences' });
+  assert.equal(nextStep([fresh, old], () => false, 'old'), null);
+  assert.equal(nextStep([fresh, { ...old, ...finished }], () => true, 'old').entry.id, 'fresh');
+  assert.equal(nextStep([fresh], () => true, 'gone').entry.id, 'fresh');
+});
+
+test('a step that does not get through changes nothing and is reported', async () => {
+  const t = tools({ findPictures: async () => { throw new Error('429'); } });
+  const entries = [saved('heronry', '2026-12-03T10:00:00.000Z', { made: { by: 'ai', at: '' }, sentences: { v: SENTENCES_VERSION }, pictureHint: { shows: 'x', searches: ['grey heron'], article: '' } })];
+  const result = await fillNext({ entries, ...t });
+  assert.equal(result.failed, true);
+  assert.equal(result.step, 'picture');
+  assert.deepEqual(t.calls.saved, []);
 });

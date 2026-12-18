@@ -5,12 +5,14 @@
 // sentence checks. Picking the picture for a word that became known (the place game) stops at half.
 // Entries for new words may use all of it. Entries for words from an added list stop at
 // 30% on each device, so a long list never takes the requests his own words need.
+// New sentences and a new picture for words he already studies ('redo') stop at 40% on each device, so his
+// phone and his computer together leave a fifth of the day for new words.
 // `use` is { day, count, exhausted } and is kept per device, but Google's allowance is for the whole
 // project. With the list running on his phone and his computer, 30% each keeps the list under 60% in all.
 
-export const KINDS = ['entry', 'check', 'passage', 'facts', 'speech', 'list', 'place'];
+export const KINDS = ['entry', 'sentences', 'review', 'picture', 'check', 'passage', 'facts', 'speech', 'list', 'redo', 'place'];
 // Speech uses other models with their own, much smaller allowance, so it is counted in a `use` of its own.
-const SHARE = { entry: 1, check: 0.9, passage: 0.8, facts: 0.7, speech: 1, list: 0.3, place: 0.5 };
+const SHARE = { entry: 1, sentences: 1, review: 1, picture: 1, redo: 0.4, check: 0.9, passage: 0.8, facts: 0.7, speech: 1, list: 0.3, place: 0.5 };
 
 const PACIFIC = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' });
 

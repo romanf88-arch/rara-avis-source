@@ -114,7 +114,8 @@ export async function lookup(raw, { sentence, source } = {}, { fetchJson, store,
   entry.examples = [...real, ...dictionary];
   // A picture search on a word no dictionary knows returns unrelated pictures, so it gets none.
   if (entry.sense && pictures && pictures.length) {
-    entry.pictureChoices = pictures.slice(0, 6).map((picture) => ({ ...picture, alt: `A picture for ${head}` }));
+    // `unseen`: the search found it by its name, and nothing has looked at what it shows (src/ai/pictures.js does).
+    entry.pictureChoices = pictures.slice(0, 6).map((picture) => ({ ...picture, alt: `A picture for ${head}`, unseen: true }));
     entry.picture = entry.pictureChoices[0];
   }
   if (sentence) entry.seen = { sentence, source: source || '' };

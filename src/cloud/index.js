@@ -205,7 +205,7 @@ export function syncNow() {
 }
 
 /**
- * May a request of this kind go to Gemini now? Kinds: entry, check, passage, facts.
+ * May a request of this kind go to Gemini now? The kinds are in src/ai/budget.js.
  * Only for an account that has been let in to its data, so a stranger who signs in on the public
  * site does not spend the owner's free allowance through these screens.
  */
@@ -260,6 +260,13 @@ export async function askSpeech(text) {
   }
 }
 
+const LONG = ['entry', 'sentences', 'picture', 'passage'];
+/**
+ * The models in the order to ask them. The passage is written once a day and nothing waits for it, so it goes to
+ * the more careful model first, which is the last one in the config. That model allows only 20 requests a day.
+ */
+const inOrder = (kind) => (kind === 'passage' ? [...config.models].reverse() : config.models);
+
 /**
  * Ask Gemini. Resolves to the parsed answer. The models in the config are tried in turn.
  * Rejects when Gemini is not available, when no model answers, or when all of them refuse for too many requests.
@@ -269,8 +276,8 @@ export async function ask(kind, request) {
   // On the local preview, each request's time and any failure go to the browser console.
   const local = ['localhost', '127.0.0.1'].includes(location.hostname);
   const began = performance.now();
-  // A full entry is long and gets each model's full wait. The shorter requests get a third of it.
-  const models = config.models.map((model) => ({ ...model, timeoutMs: kind === 'entry' ? model.timeoutMs : Math.round(model.timeoutMs / 3) }));
+  // Long answers and pictures get each model's full wait. The shorter requests get a third of it.
+  const models = inOrder(kind).map((model) => ({ ...model, timeoutMs: LONG.includes(kind) ? model.timeoutMs : Math.round(model.timeoutMs / 3) }));
   const count = () => {
     use = spend(use, new Date());
     store.raw.setMeta(USE, use).catch(() => {});

@@ -339,3 +339,10 @@ test('the opening screen lists his last five words, saved and only looked up, ne
   assert.equal(words[1].entry, undefined, 'a lookup he did not save has no entry');
   assert.equal(latestWords(entries, recent, 2).length, 2);
 });
+
+test('on an entry\'s screen only a change to that entry redraws it, so a sentence he is typing is not lost to another word', () => {
+  const mine = { id: 'bower', head: 'bower' };
+  assert.equal(redrawAfter(mine, { route: 'entry', shownId: 'bower' }), true);
+  assert.equal(redrawAfter(mine, { route: 'entry', shownId: 'corymb' }), false);
+  assert.equal(redrawAfter(mine, { route: 'today' }), true);
+});

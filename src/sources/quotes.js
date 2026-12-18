@@ -14,6 +14,8 @@ const point = (n) => (n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : '');
 /** Tags out, character codes turned into characters, spaces tidied. The result is plain text. */
 function plain(html) {
   return html
+    // A line of verse ends with a slash, so its last word does not run into the next line's first.
+    .replace(/\s*<br\b[^>]*>\s*/gi, ' / ')
     .replace(/<[^>]*>/g, '')
     .replace(/&#(\d+);/g, (_, n) => point(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => point(parseInt(n, 16)))

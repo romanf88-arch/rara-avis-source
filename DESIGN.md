@@ -29,7 +29,8 @@ CSS custom properties on `:root` in `css/app.css`, named by role as below. Compo
 | heading | 22 / 28 | 700 | screen titles, section headings |
 | prompt | 22 / 32 | 700 | the sentence in an exercise; typed answer (400) |
 | body | 18 / 27 | 400 | meanings, origins, facts, buttons |
-| small | 15 / 21 | 400 | sources, credits, labels, nav |
+| small | 15 / 21 | 400 | sources, credits, labels, nav; the clue above the crossword's keys (15 / 20) |
+| number | 11 / 11 | 400 | the number in a crossword square, and nowhere else |
 
 Labels are sentence case and untracked. IPA is set in the same face.
 
@@ -50,6 +51,7 @@ Labels are sentence case and untracked. IPA is set in the same face.
 | `--on-yellow` | #131A2C | #131A2C | text on yellow |
 | `--no` | #6A2C5B | #F0B4E0 | "not yet", always with a cross icon and the words |
 | `--paint` | #1B3C9E | #2A4FC4 | the blue of a tile that is still being learned |
+| `--paper` | #FFFFFF | #FFFFFF | behind a drawing with a clear ground, so dark lines can be read in dark mode |
 
 Origin: Portuguese blue-and-white tile, cobalt oxide on white tin glaze, with the antimony yellow and manganese of 17th-century polychrome tiles. State is never shown by color alone: a known tile also has a check, "right" and "not yet" have an icon and words.
 
@@ -77,10 +79,12 @@ Inline SVG from `src/ui/icons.js`, 24 box, 1.75 stroke, round caps, `currentColo
 
 - Button: height 56 (primary) or 48 (`md`), radius 8, body size. Primary is `--panel` with white text. On a panel the main button is yellow. Secondary is a 1px accent outline. Danger is a 1px `--no` outline.
 - Field: height 52, surface ground, 1px line, radius 8.
-- Tile: square, radius 3, picture cover-cropped. Not known: grayscale picture screened over `--paint`. Known: full color plus a yellow corner with a check. No picture: surface ground with the word.
+- Picture frame: full width, radius 3, the picture's own shape between 1:1 and 2:1, at most 60% of the screen's height. The picture is shown whole. Space beside a tall picture is `--wash`.
+- Tile: square, radius 3, picture cover-cropped around the part that shows the word (`picture.focus`), above the name on the library wall. Not known: grayscale picture screened over `--paint`. Known: full color plus a yellow corner with a check. No picture: surface ground with the word.
 - Wall: 3-column grid, gap 3, line-colored ground.
 - Choice: surface ground, 1px line, min height 56; right is yellow with bold text, wrong is `--no` outline and text.
 - Bottom nav on phones, left rail from 900 px: icon above label, current item bold with a 3px accent bar.
+- Crossword: only the squares of the words are drawn, as 38 px tiles (48 px from 900 px wide) with a 1px `--accent` line. The current word is `--wash`, the current square `--panel`. A wrong letter after Check is `--no` with a line through the square; a shown letter has a small corner. A solved grid turns yellow square by square. Below it: the clue on `--wash` with an arrow on each side, then letter keys (48 px high, surface, 1px line, radius 8) on touch screens only, then the list of clues. On the opening screen it is a `feature` row with the grid in small.
 - Place card (Progress, the place game): heading row with the stage name and the balance; the room canvas in a `--wash` frame with a 1px line and radius 3; the summary sentence; the daily upkeep in small secondary text; Build (primary, md) and Look closer (secondary, md) in a two-column grid with gap 12.
 - Build list: the existing list rows, with a 56 px picture box (surface, 1px line, radius 3, picture contained within 48 px) in the tile column and the price on the right in small text. A row he cannot pay for yet keeps its press feedback, has `aria-disabled`, secondary text, a half-faded picture, and the words "N points more needed." It opens and closes by height.
 - Look closer: the canvas fills a `--wash` band of min(70vh, 640 px) with Zoom in and Zoom out icon buttons (48 px, surface, 1px line, accent icon) at the top right; a tapped thing shows in a notice at the bottom of the band; lists of the things below.
@@ -94,6 +98,7 @@ Inline SVG from `src/ui/icons.js`, 24 box, 1.75 stroke, round caps, `currentColo
 - The time bar's width eases over 260 ms. The 4-second wait bar before choices fills linearly.
 - Reduced motion: the rise and the skeleton pulse are removed; press fills, focus rings, and the wait bar remain.
 - The place game: Build opens by height over 320 ms with the kit's ease-out. A new or restored thing drops 24 scene units with an ease-out over 400 ms, then squashes about 12% and recovers over 180 ms. The reader at the desk rises and falls 2 scene units on a 4-second cycle. Drawing stops when the canvas is off screen or the page is hidden. Reduced motion: no drop, squash, or rise; Build opens at once.
+- A solved crossword: each square turns yellow and grows from 86% over 420 ms, 45 ms later for each step from the top left. Reduced motion: it is yellow at once.
 - Not built: the color spreading across a tile when a word becomes known.
 
 ## Voice and copy

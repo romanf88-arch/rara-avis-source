@@ -1,6 +1,5 @@
-// The three smaller requests to Gemini: checking a sentence he wrote, two new facts, and the daily passage.
+// Two smaller requests to Gemini: checking a sentence he wrote, and two new facts. The daily passage is in passage.js.
 // Each has a request builder and a reader that refuses an answer it cannot use. No DOM, no Firebase.
-import { formsOf } from '../core/entry.js';
 import { normalize } from '../core/text.js';
 
 const text = { type: 'string' };
@@ -55,66 +54,4 @@ export function readFacts(out, entry) {
     fresh.push({ text: fact, src: 'ai' });
   }
   return fresh.slice(0, 2);
-}
-
-// ---------- the daily passage ----------
-
-/** The words for today's passage: up to five he answered right today. Fewer than three gives none. */
-export function pickPassageWords(entries, log, isToday) {
-  const ids = [];
-  for (const record of log) {
-    if (record.right && isToday(record) && !ids.includes(record.entryId)) ids.push(record.entryId);
-  }
-  const picked = ids.map((id) => entries.find((entry) => entry.id === id)).filter((entry) => entry && entry.sense && entry.sense.text).slice(0, 5);
-  return picked.length >= 3 ? picked : [];
-}
-
-export function passageRequest(entries) {
-  return {
-    system: `You write one short passage for a vocabulary learner. ${PLAIN}`,
-    user: [
-      'Write one paragraph of 60 to 100 words on a single subject of your choice.',
-      'Use each of these words exactly once, in a way that shows its meaning:',
-      ...entries.map((entry) => `- ${entry.head}: ${entry.sense.text}`),
-      'Wrap each of those words in double square brackets, like [[loggia]]. You may inflect the word inside the brackets. Do not use any of the words outside brackets.',
-    ].join('\n'),
-    schema: { type: 'object', properties: { passage: text }, required: ['passage'] },
-  };
-}
-
-/** Which of the entries a bracketed word stands for. An inflected form counts ("koppies" for koppie). */
-function match(shown, entries) {
-  const word = normalize(shown);
-  return entries.find((entry) => formsOf(entry).map(normalize).includes(word))
-    || entries.find((entry) => {
-      const head = normalize(entry.head);
-      return head.length >= 5 && word.startsWith(head.slice(0, head.length - 2));
-    })
-    || null;
-}
-
-/**
- * Split a passage into text and gaps. Returns { parts, words } or null.
- * It is refused unless every word is used in exactly one gap and no answer can be read in the text.
- */
-export function readPassage(out, entries) {
-  if (!out || typeof out.passage !== 'string') return null;
-  const pieces = out.passage.replace(/\s+/g, ' ').trim().slice(0, 1500).split(/\[\[([^\[\]]{1,80})\]\]/);
-  const parts = [];
-  const used = [];
-  for (let i = 0; i < pieces.length; i += 1) {
-    if (i % 2 === 0) {
-      if (pieces[i]) parts.push(pieces[i]);
-      continue;
-    }
-    const entry = match(pieces[i], entries);
-    if (!entry || used.includes(entry.id)) return null;
-    used.push(entry.id);
-    parts.push({ answer: entry.head, shown: pieces[i].trim() });
-  }
-  if (used.length !== entries.length) return null;
-  const plain = normalize(parts.filter((part) => typeof part === 'string').join(' '));
-  if (entries.some((entry) => plain.includes(normalize(entry.head)))) return null;
-  // The word list is in alphabetical order, so its order says nothing about the gaps.
-  return { parts, words: entries.map((entry) => entry.head).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })) };
 }

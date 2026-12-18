@@ -49,6 +49,47 @@ export function chooseSense(entry, index) {
   return { ...entry, sense: { text: picked.text, src: picked.src }, pos: picked.pos || entry.pos, otherSenses: [...old, ...rest] };
 }
 
+/**
+ * He tapped another sense to make it the meaning. In an entry Gemini has written, the sentences, the wrong choices,
+ * the facts, and the picture all belong to the old meaning, so they go, and the entry is written again for the new
+ * one (needsAi). What is his stays: his sentences, his notes, a picture he chose, and everything about his study.
+ * In an entry that holds only dictionary text, the meaning changes and the mark tells Gemini which one to describe.
+ */
+export function startOver(entry, index) {
+  const next = chooseSense(entry, index);
+  if (next === entry) return entry;
+  if (!entry.made || entry.made.by === 'free') return { ...next, sensePicked: true };
+  const { sentences, looked, quotes, pictureHint, ...rest } = next;
+  const mine = (list) => (list || []).filter((item) => item.src === 'you');
+  const keepPicture = entry.picture && (entry.picture.picked || entry.picture.src === 'you');
+  return {
+    ...rest,
+    sensePicked: true,
+    examples: mine(entry.examples),
+    facts: mine(entry.facts),
+    drill: { wrongDefs: [], wrongWords: [], blanks: [], uses: [], models: [] },
+    confusables: [],
+    picture: keepPicture ? entry.picture : null,
+    pictureChoices: keepPicture ? entry.pictureChoices : [],
+    made: { by: 'free', at: entry.made.at },
+  };
+}
+
+/**
+ * The edit form's lines as a list of sentences or facts. `before` is the list the form was drawn with, and `now` is
+ * the list as it is when he saves, which Gemini may have replaced while the form was open. Lines he left alone keep
+ * their source, new or changed lines become his, and when the list was replaced, only his own changes go into it.
+ */
+export function editLines(text, before, now) {
+  const lines = text.split('\n').map((line) => line.trim()).filter(Boolean);
+  const mine = (line) => ({ text: line, src: 'you' });
+  const texts = (list) => (list || []).map((item) => item.text);
+  if (texts(before).join('\n') === texts(now).join('\n')) return lines.map((line) => now.find((item) => item.text === line) || mine(line));
+  const removed = texts(before).filter((line) => !lines.includes(line));
+  const added = lines.filter((line) => !texts(before).includes(line) && !texts(now).includes(line));
+  return [...(now || []).filter((item) => !removed.includes(item.text)), ...added.map(mine)];
+}
+
 /** Every spelling that counts as this entry. */
 export function formsOf(entry) {
   return [...new Set([entry.head, entry.asLooked, ...(entry.forms || [])].filter(Boolean))];
@@ -86,8 +127,14 @@ export function stateOf(entry) {
  * until it has been written or three tries have failed. A listed word waits until it has been looked up.
  */
 export function needsAi(entry) {
-  return Boolean(entry && entry.made && entry.made.by === 'free' && !entry.retired && !entry.pending && (entry.made.tries || 0) < 3);
+  return Boolean(entry && entry.made && entry.made.by === 'free' && !isLeftAlone(entry) && (entry.made.tries || 0) < 3);
 }
+
+/**
+ * Gemini leaves this word alone: it waits for its lookup, or he marked it as known. A known word whose meaning he
+ * changed is not left alone, because the change cleared what belonged to the old meaning (startOver).
+ */
+export const isLeftAlone = (entry) => Boolean(entry.pending || (entry.retired && !entry.sensePicked));
 
 /** A word from an added list whose lookup has not been done. It is not shown and does not count as saved. */
 export function isListedWaiting(entry) {
@@ -110,6 +157,12 @@ export function orderExamples(list) {
     .map((example, i) => ({ example, i }))
     .sort((a, b) => exampleRank(a.example) - exampleRank(b.example) || a.i - b.i)
     .map(({ example }) => example);
+}
+
+/** The examples to show: in order, without the dictionary's examples of a meaning other than the entry's own. */
+export function shownExamples(entry) {
+  const meaning = entry.sense && entry.sense.text;
+  return orderExamples(entry.examples).filter((example) => !example.of || example.of === meaning);
 }
 
 /** The tile takes its real colours at level 5. */

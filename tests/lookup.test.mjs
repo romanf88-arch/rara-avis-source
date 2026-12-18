@@ -6,7 +6,7 @@ import { parseWiktionary, parseSuggestion } from '../src/sources/wiktionary.js';
 import { parseCommons } from '../src/sources/commons.js';
 import { cleanQuery, lookup, saveEntry } from '../src/sources/lookup.js';
 import { memoryStore } from '../src/data/store.js';
-import { stateOf, validate } from '../src/core/entry.js';
+import { stateOf, validate, shownExamples } from '../src/core/entry.js';
 import { listedEntry } from '../src/core/list.js';
 
 const fixture = (path) => JSON.parse(readFileSync(new URL(`./fixtures/${path}`, import.meta.url), 'utf8'));
@@ -385,4 +385,17 @@ test('a refusal for too many requests is reported, apart from other failures', a
   const got = await lookup('loggia', {}, { fetchJson: net.fetchJson, store: memoryStore(), now: NOW, light: true });
   assert.deepEqual(got.missing, ['wiktionary', 'commons']);
   assert.deepEqual(got.limited, ['wiktionary']);
+});
+
+// ---------- which meaning an example belongs to (examples once used a different meaning) ----------
+
+test('each Free Dictionary example remembers its definition, and only those of the shown meaning are shown', () => {
+  const free = parseFreeDict([{ word: 'sanguine', meanings: [
+    { partOfSpeech: 'noun', definitions: [{ definition: 'Blood colour; red.' }] },
+    { partOfSpeech: 'adjective', definitions: [{ definition: 'Optimistic.', example: "I'm sanguine about the project." }, { definition: 'Having a ruddy face.', example: 'a sanguine innkeeper' }] },
+  ] }]);
+  assert.deepEqual(free.examples.map((e) => e.of), ['Optimistic.', 'Having a ruddy face.']);
+  const entry = { sense: { text: 'Blood colour; red.' }, examples: [...free.examples, { text: 'Mine is sanguine.', src: 'you' }] };
+  assert.deepEqual(shownExamples(entry).map((e) => e.text), ['Mine is sanguine.']);
+  assert.deepEqual(shownExamples({ ...entry, sense: { text: 'Optimistic.' } }).map((e) => e.text), ['Mine is sanguine.', "I'm sanguine about the project."]);
 });

@@ -48,7 +48,7 @@ Part B adds Google sign-in, your words kept the same on all your devices, and a 
 
 ## What goes to Google
 
-When you are signed in, your words, study records, and settings are stored in your Firebase project under your account. Each new word, with the sentence and source you typed, is sent to Gemini to write the entry. A word with no recorded pronunciation is sent to Gemini to be spoken. Sentences you write in a study session are sent to Gemini to be checked. On the free plan, Google may use these requests to improve its products, and its reviewers may read them, so do not type private information. The app's Settings screen says the same.
+When you are signed in, your words, study records, and settings are stored in your Firebase project under your account. Each new word, with the sentence and source you typed, is sent to Gemini to write the entry. Then the word and its meaning are sent again to write its example sentences and to choose its picture from pictures on Wikimedia Commons and Wikipedia. Words you saved before are sent again when the app rewrites their sentences and pictures, and a few saved words a day are sent to write the daily passage. A word with no recorded pronunciation is sent to Gemini to be spoken. Sentences you write in a study session are sent to Gemini to be checked. On the free plan, Google may use these requests to improve its products, and its reviewers may read them, so do not type private information. The app's Settings screen says the same.
 
 ## A known limit
 
