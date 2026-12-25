@@ -314,6 +314,12 @@ img.failed { visibility: hidden; }
 .rows .row.short b { color: var(--text-2); }
 .rows .row.short .placepic img { opacity: 0.5; }
 .placefull { position: relative; flex: none; aspect-ratio: var(--place-aspect, 16 / 9); min-height: min(50vh, 320px); max-height: min(70vh, 640px); background: var(--wash); border-block: 1px solid var(--line); }
+/* On a phone the band takes most of the screen's height, and the place opens filling it (openingZoom), so things
+   are drawn large. The rest of the screen keeps the zoom buttons and the top of the list, where a finger can scroll.
+   A phone held sideways keeps the home's own shape, which is taller there. */
+@media (max-width: 899.98px) and (orientation: portrait) {
+  .placefull { aspect-ratio: auto; max-height: none; height: min(640px, max(min(50vh, 320px), 62vh)); height: min(640px, max(min(50svh, 320px), 62svh)); }
+}
 .placebar { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3) var(--s4) 0; }
 .placepanel { flex: 1; margin: 0; }
 .placego { flex: none; margin: 0; }

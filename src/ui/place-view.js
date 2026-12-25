@@ -6,7 +6,7 @@
 // The reader on the floor moves a little up and down; a new thing drops into place. With reduced motion turned on,
 // nothing moves. Drawing stops while the canvas is off screen, detached, or the page is hidden.
 import art from '../place/art.json';
-import { pickAt } from '../core/place-draw.js';
+import { pickAt, openingZoom } from '../core/place-draw.js';
 
 const BOB_UNITS = 2;
 const BOB_MS = 4000;
@@ -164,12 +164,9 @@ export function placeCanvas({ scene, mode = 'card', label = '', onPick = () => {
     canvas.style.height = `${cssH}px`;
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
-    // On a narrow screen a wide home would be a thin strip, so Look closer opens it as tall as the band
-    // and he drags sideways to see the rest.
-    if (mode === 'full' && !zoomed) {
-      const fitted = scene.height * fit();
-      zoom = fitted < 0.6 * cssH ? Math.min(maxZoom, cssH / fitted) : 1;
-    }
+    // On a narrow screen a home fitted to the width would be a strip, so Look closer opens it as tall as the
+    // band and he drags sideways to see the rest.
+    if (mode === 'full' && !zoomed) zoom = openingZoom({ sceneW: focusW, sceneH: scene.height, boxW: cssW, boxH: cssH, maxZoom });
     clampPan();
     request();
   }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { HOMES } from '../src/place/homes.js';
 import { layoutHome } from '../src/core/place-layout.js';
-import { drawList, pickAt } from '../src/core/place-draw.js';
+import { drawList, pickAt, openingZoom } from '../src/core/place-draw.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../src/place/catalog.json', import.meta.url), 'utf8'));
 const art = new Proxy({}, { get: () => ({ w: 200, h: 200 }) }); // every picture square, for easy sums
@@ -83,4 +83,27 @@ test('a tap finds the topmost thing and never the home itself', () => {
   assert.equal(pickAt(list, 160, 160).key, 'b');
   assert.equal(pickAt(list, 110, 110).key, 'a');
   assert.equal(pickAt(list, 600, 600), null);
+});
+
+// ---------- how close Look closer opens ----------
+// On a phone the house once fitted the screen's width at 259 px tall in a 320 px band, 9% larger than on the Progress
+// card, because the zoom only began when a home filled less than 60% of the band's height.
+
+test('a home narrower than its band opens filling the band\'s height, and he drags sideways for the rest', () => {
+  // The house (1516 x 1006) on a phone: 390 px wide, in a band 520 px tall.
+  const zoom = openingZoom({ sceneW: 1516, sceneH: 1006, boxW: 390, boxH: 520, maxZoom: 3 });
+  const fitted = 1006 * (390 / 1516);
+  assert.ok(Math.abs(fitted * zoom - 520) < 0.5, `drawn ${fitted * zoom} px tall`);
+});
+
+test('the opening zoom never passes the most the home allows', () => {
+  // The apartment (2000 x 508) is so wide that filling the height would need more than its limit.
+  assert.equal(openingZoom({ sceneW: 2000, sceneH: 508, boxW: 390, boxH: 520, maxZoom: 3 }), 3);
+});
+
+test('a home that already fills the band\'s height opens whole', () => {
+  // On a computer the band takes the home's own shape.
+  assert.equal(openingZoom({ sceneW: 1516, sceneH: 1006, boxW: 640, boxH: 640 * (1006 / 1516), maxZoom: 3 }), 1);
+  // A band wider than the home: the height limits the fit, so nothing is cut off at the start.
+  assert.equal(openingZoom({ sceneW: 1516, sceneH: 1006, boxW: 900, boxH: 400, maxZoom: 3 }), 1);
 });

@@ -129,3 +129,13 @@ export function pickAt(list, x, y) {
   }
   return null;
 }
+
+/**
+ * How far Look closer is zoomed in when it opens, against the home fitted whole into the band (box).
+ * A home that leaves a gap above and below opens filling the band's height, so on a phone the things are drawn
+ * large and he drags sideways for the rest. A home that already fills the height opens whole. Never past maxZoom.
+ */
+export function openingZoom({ sceneW, sceneH, boxW, boxH, maxZoom }) {
+  const fitted = sceneH * Math.min(boxW / sceneW, boxH / sceneH);
+  return fitted < boxH - 0.5 ? Math.min(maxZoom, boxH / fitted) : 1;
+}
